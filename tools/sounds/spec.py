@@ -8,6 +8,21 @@ def VALLEY(file, rate, echoes):
     out = [L(file, at=0.0, len=2.0, rate=rate), L(file, at=0.0, len=2.5, rate=rate * 0.5, lp=300, gain=0.5, off=0.05)]
     for off, gain, lp in echoes: out.append(L(file, at=0.0, len=1.6, rate=rate, gain=gain, lp=lp, off=off))
     return out
+SNIPE = "Barrett_M98B_.338_Lapua_2m"
+def SHOT(file, rate=1.0):
+    # the crack, with a low rumble under it
+    return [L(file, at=0.0, len=2.0, rate=rate), L(file, at=0.0, len=2.5, rate=rate * 0.5, lp=300, gain=0.45, off=0.05)]
+def ECHO(file, delay, gain, rate=1.0):
+    # one return from far away: softer, duller, a little lower
+    return L(file, at=0.0, len=2.0, rate=rate * 0.96, gain=gain, lp=1400, off=delay)
+def HOLD(file, secs, level=1.0, rate=1.0):
+    # a dense, darkening tail: many faint copies close together, each quieter and duller, so the shot hangs and fades
+    out, t, i = [], 0.05, 0
+    while t < secs:
+        k = t / secs
+        out.append(L(file, at=0.0, len=1.4, rate=rate * (0.97 - 0.05 * k), gain=level * 0.16 * (1 - k) ** 1.5, lp=int(2600 * (1 - k) + 300), off=t))
+        i += 1; t += 0.045 + 0.035 * ((i * 7919) % 11) / 10
+    return out
 BOOM = "Impact_Boom_Distorted_02"
 SOUNDS = [
  dict(group="Guns", n=1, name="Bolt guns", eg="Boltgun, bolt pistol", opts=[
@@ -31,9 +46,9 @@ SOUNDS = [
   O("Combat shotgun slug, deepened", 1.5, L("SPAS-12_12g_solid_slug_1m", len=1.5, rate=0.88)),
  ]),
  dict(group="Guns", n=5, name="Sniper rifles", eg="Long-las, sniper rifle, marksman rifle", opts=[
-  O("Heavy sniper shot rolling back off valley walls", 4.5, *VALLEY("Barrett_M98B_.338_Lapua_2m", 1.0, [(0.45, .45, 3000), (0.95, .30, 1800), (1.6, .20, 1200), (2.4, .12, 800)]), fade=0.35),
-  O("Sniper shot echoing between two far ridges", 5.0, *VALLEY("Sako_TRG_22_TRG_1m", 1.0, [(0.6, .42, 2500), (1.1, .30, 1800), (1.9, .22, 1100), (2.9, .13, 700), (3.6, .07, 500)]), fade=0.35),
-  O("Deeper sniper shot, valley echo and a real outdoor echo tail", 4.5, *VALLEY("Barrett_M98B_.338_Lapua_2m", 0.88, [(0.5, .40, 2500), (1.2, .25, 1400), (2.1, .15, 900)]), L("Slapbacks_13", at=1.0, len=3.5, gain=0.45, lp=1200, off=0.3), fade=0.35),
+  O("Shot, then one echo back from across the valley", 3.6, *SHOT(SNIPE), ECHO(SNIPE, 1.3, 0.42), fade=0.3),
+  O("Shot that hangs in the air and slowly fades", 5.5, *SHOT(SNIPE), *HOLD(SNIPE, 4.5, 1.5), fade=0.45),
+  O("Shot that hangs and fades, with one echo back", 5.5, *SHOT(SNIPE), *HOLD(SNIPE, 4.5, 1.0), ECHO(SNIPE, 1.5, 0.35), fade=0.45),
  ]),
  dict(group="Guns", n=6, name="Las weapons", eg="Lasgun, hot-shot lasgun, laspistol", opts=[
   O("Energy rifle shot", 1.4, L("Energy Gun - shot_single_2", len=1.4)),
