@@ -520,7 +520,7 @@ function SoundLab({ onClose }) {
   const heardRow = heard && (SOUND_LIST.find(s => s.id === heard.id && flags(s.o) === flags(heard.o)) || SOUND_LIST.find(s => s.id === heard.id));
   const row = (s) => (
     <div key={s.n} data-sound={s.n} style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 0", borderTop: "1px solid var(--raised)" }}>
-      <span style={{ width: 28, flexShrink: 0, fontSize: 13, color: "var(--muted)", fontFamily: "'Rajdhani', sans-serif", fontWeight: 700 }}>#{s.n}</span>
+      <span style={{ width: 28, flexShrink: 0, fontSize: 13, color: "var(--muted)", fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700 }}>#{s.n}</span>
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text)" }}>{s.name}</div>
         <div style={{ fontSize: 12, color: "var(--muted)" }}>{s.eg}</div>
@@ -530,10 +530,10 @@ function SoundLab({ onClose }) {
   );
   const groups = [...new Set(SOUND_LIST.map(s => s.group))];
   return ReactDOM.createPortal(
-    <div role="dialog" aria-modal="true" aria-label="Sound samples" style={{ position: "fixed", inset: 0, zIndex: 9300, background: "var(--bg)", overflowY: "auto", color: "var(--text)", fontFamily: "'Inter', sans-serif" }}>
+    <div role="dialog" aria-modal="true" aria-label="Sound samples" style={{ position: "fixed", inset: 0, zIndex: 9300, background: "var(--bg)", overflowY: "auto", color: "var(--text)", fontFamily: "'Barlow', sans-serif" }}>
       <div style={{ maxWidth: 640, margin: "0 auto", padding: "16px 16px 40px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-          <div style={{ flex: 1, fontSize: 24, fontWeight: 700, color: "var(--accent)", fontFamily: "'Rajdhani', sans-serif", letterSpacing: "0.04em" }}>Sound samples</div>
+          <div style={{ flex: 1, fontSize: 21, fontWeight: 700, color: "var(--accent)", fontFamily: TITLE_FONT, letterSpacing: "0.02em" }}>Sound samples</div>
           <button onClick={onClose} aria-label="Close" style={{ ...bs("var(--muted)"), padding: "8px 10px", display: "inline-flex" }}><Icon name="x" size={18} /></button>
         </div>
         <p style={{ ...mu, fontSize: 14, margin: "0 0 12px" }}>Attack sounds being tuned before they go into the game. Each one has a number, so you can say which ones need work. On an iPhone, turn the silent switch off to hear them.</p>

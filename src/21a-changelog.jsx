@@ -2,6 +2,11 @@
 // The change log players see (Settings > What's new). Newest first, one entry per day something a player would
 // notice changed, in plain words. kind: "new", "better" or "fixed". Add an entry with every such change.
 const CHANGELOG = [
+  { date: "2026-12-11", items: [
+    ["new", "A new look: soot black, bone and brass, carved titles, and datacards laid out like printed datasheets. Buttons and screens are where they were."],
+    ["better", "Team cards show each faction with a small colored mark, and the Imperium, Chaos and Xenos filter is one bar."],
+    ["new", "Prefer the old slate and orange? Pick Slate in Settings, under Appearance."],
+  ] },
   { date: "2026-11-14", items: [
     ["new", "Each saved roster shows its record from the games you've finished with it. Tap the record to see those games."],
     ["better", "The Rosters tab is easier to find your way around: Your rosters, then New roster to pick a team, then building, with a Back button at the top of each step."],
@@ -86,10 +91,10 @@ function WhatsNew({ onClose }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
   return ReactDOM.createPortal(
-    <div role="dialog" aria-modal="true" aria-label="What's new" style={{ position: "fixed", inset: 0, zIndex: 9100, background: "var(--bg)", overflowY: "auto", color: "var(--text)", fontFamily: "'Inter', sans-serif" }}>
+    <div role="dialog" aria-modal="true" aria-label="What's new" style={{ position: "fixed", inset: 0, zIndex: 9100, background: "var(--bg)", overflowY: "auto", color: "var(--text)", fontFamily: "'Barlow', sans-serif" }}>
       <div className="ks-appear" style={{ maxWidth: 560, margin: "0 auto", padding: "16px 16px 40px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-          <div style={{ flex: 1, fontSize: 24, fontWeight: 700, color: "var(--accent)", fontFamily: "'Rajdhani', sans-serif", letterSpacing: "0.04em" }}>What's new</div>
+          <div style={{ flex: 1, fontSize: 21, fontWeight: 700, color: "var(--accent)", fontFamily: TITLE_FONT, letterSpacing: "0.02em" }}>What's new</div>
           <button autoFocus onClick={onClose} aria-label="Close" style={{ ...bs("var(--muted)"), padding: "8px 10px", display: "inline-flex" }}><Icon name="x" size={18} /></button>
         </div>
         <p style={{ ...mu, margin: "0 0 12px" }}>New features and fixes, newest first.</p>
@@ -98,7 +103,7 @@ function WhatsNew({ onClose }) {
             <div style={{ ...h3, color: "var(--text2)", marginBottom: 6 }}>{newsDate(e.date)}</div>
             {e.items.map(([kind, text], i) => (
               <div key={i} style={{ display: "flex", gap: 8, alignItems: "baseline", padding: "4px 0", borderTop: i ? "1px solid var(--raised)" : "none" }}>
-                <span style={{ flexShrink: 0, minWidth: 52, fontSize: 11, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: NEWS_KIND[kind][1], fontFamily: "'Rajdhani', sans-serif" }}>{NEWS_KIND[kind][0]}</span>
+                <span style={{ flexShrink: 0, minWidth: 52, fontSize: 11, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: NEWS_KIND[kind][1], fontFamily: "'Barlow Condensed', sans-serif" }}>{NEWS_KIND[kind][0]}</span>
                 <span style={{ fontSize: 14, color: "var(--text)", lineHeight: 1.45 }}>{text}</span>
               </div>
             ))}
@@ -201,10 +206,10 @@ function MovePanel({ onClose }) {
     </div>
   );
   return ReactDOM.createPortal(
-    <div role="dialog" aria-modal="true" aria-label="Move to killsheet.app" style={{ position: "fixed", inset: 0, zIndex: 9100, background: "var(--bg)", overflowY: "auto", color: "var(--text)", fontFamily: "'Inter', sans-serif" }}>
+    <div role="dialog" aria-modal="true" aria-label="Move to killsheet.app" style={{ position: "fixed", inset: 0, zIndex: 9100, background: "var(--bg)", overflowY: "auto", color: "var(--text)", fontFamily: "'Barlow', sans-serif" }}>
       <div className="ks-appear" style={{ maxWidth: 560, margin: "0 auto", padding: "16px 16px 40px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-          <div style={{ flex: 1, fontSize: 24, fontWeight: 700, color: "var(--accent)", fontFamily: "'Rajdhani', sans-serif", letterSpacing: "0.04em" }}>Move to killsheet.app</div>
+          <div style={{ flex: 1, fontSize: 21, fontWeight: 700, color: "var(--accent)", fontFamily: TITLE_FONT, letterSpacing: "0.02em" }}>Move to killsheet.app</div>
           <button autoFocus onClick={onClose} aria-label="Close" style={{ ...bs("var(--muted)"), padding: "8px 10px", display: "inline-flex" }}><Icon name="x" size={18} /></button>
         </div>
         <p style={{ ...mu, margin: "0 0 12px", lineHeight: 1.5 }}>KillSheet's new address is killsheet.app. Your rosters, games and settings are saved under this address, so the new one starts empty until you bring them across. This address keeps working for now, and your data stays here too.</p>

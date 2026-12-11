@@ -114,7 +114,7 @@ function AddTheirTeam({ onAdd, onClose }) {
     <div onClick={(e) => { if (e.target === e.currentTarget) onClose(); }} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.6)", zIndex: 10000, display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "40px 12px", overflowY: "auto" }}>
       <div role="dialog" aria-modal="true" aria-label="Add enemy roster" style={{ ...cd, width: "100%", maxWidth: 560, padding: 14 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
-          <div style={{ flex: 1, fontSize: 18, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif" }}>{fc ? "Enemy roster: " + fc.name : "Add enemy roster"}</div>
+          <div style={{ flex: 1, fontSize: 18, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>{fc ? "Enemy roster: " + fc.name : "Add enemy roster"}</div>
           <button autoFocus onClick={onClose} aria-label="Close" style={{ ...bs("var(--muted)"), padding: "6px 10px", display: "inline-flex" }}><Icon name="x" size={16} /></button>
         </div>
         {!fc ? (
@@ -124,8 +124,8 @@ function AddTheirTeam({ onAdd, onClose }) {
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: 6, maxHeight: "55vh", overflowY: "auto" }}>
               {teams.map(x => (
                 <button key={x.id} onClick={() => { setFidPick(x.id); setCounts({}); }} style={{ ...cd, marginBottom: 0, padding: "8px 10px", textAlign: "left", cursor: "pointer", borderLeft: "3px solid " + x.color }}>
-                  <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.08em", color: x.color, fontFamily: "'Rajdhani', sans-serif" }}>{x.badge}</div>
-                  <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif" }}>{x.name}</div>
+                  <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.08em", color: x.color, fontFamily: "'Barlow Condensed', sans-serif" }}>{x.badge}</div>
+                  <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>{x.name}</div>
                 </button>
               ))}
             </div>
@@ -149,11 +149,11 @@ function AddTheirTeam({ onAdd, onClose }) {
                 return (
                   <div key={op.id} style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 0", borderTop: "1px solid var(--raised)" }}>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ fontSize: 14, fontWeight: 700, color: n ? "var(--text)" : "var(--text2)", fontFamily: "'Rajdhani', sans-serif" }}>{op.name}</div>
+                      <div style={{ fontSize: 14, fontWeight: 700, color: n ? "var(--text)" : "var(--text2)", fontFamily: "'Barlow Condensed', sans-serif" }}>{op.name}</div>
                       <div style={{ fontSize: 12, color: "var(--muted)" }}>{op.wounds}W {"·"} {op.save} {"·"} APL {op.apl}</div>
                     </div>
                     <button aria-label={"One fewer " + op.name} disabled={!n} onClick={() => bump(op.id, -1)} className="compact-btn" style={{ ...bs("var(--muted)"), width: 34, height: 34, padding: 0, fontSize: 18, opacity: n ? 1 : 0.4 }}>−</button>
-                    <span style={{ minWidth: 18, textAlign: "center", fontSize: 16, fontWeight: 700, color: n ? "var(--accent)" : "var(--dim)", fontFamily: "'Rajdhani', sans-serif" }}>{n}</span>
+                    <span style={{ minWidth: 18, textAlign: "center", fontSize: 16, fontWeight: 700, color: n ? "var(--accent)" : "var(--dim)", fontFamily: "'Barlow Condensed', sans-serif" }}>{n}</span>
                     <button aria-label={"Add " + op.name} disabled={!canAdd(op.id)} onClick={() => bump(op.id, 1)} className="compact-btn" style={{ ...bs("var(--accent)"), width: 34, height: 34, padding: 0, fontSize: 18, opacity: canAdd(op.id) ? 1 : 0.35 }}>+</button>
                   </div>
                 );
@@ -206,7 +206,7 @@ const helpButton = (open, onClick) => (
 const vsCard = (col, right, out) => ({ ...cd, marginBottom: 0, padding: 10, position: "relative", opacity: out ? 0.55 : 1,
   [right ? "borderRight" : "borderLeft"]: "3px solid " + col,
   background: "linear-gradient(" + (right ? "200deg" : "160deg") + ", " + al(col, "2E") + " 0%, transparent 62%), var(--card)" });
-const vsName = { fontSize: 18, fontWeight: 700, lineHeight: 1.1, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif", overflowWrap: "break-word", hyphens: "auto" };
+const vsName = { fontSize: 18, fontWeight: 700, lineHeight: 1.1, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif", overflowWrap: "break-word", hyphens: "auto" };
 function VsPair({ kind, children }) {
   return (
     <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginBottom: 12, position: "relative" }}>
@@ -230,7 +230,7 @@ const DIE_LOOK = {
 // The button style for a die. kind: crit, hit (or norm), fail, set, or null (not rolled yet: an empty dashed outline).
 function dieStyle(kind, size, opts = {}) {
   const look = DIE_LOOK[kind === "norm" ? "hit" : kind];
-  const base = { width: size, height: size, padding: 0, borderRadius: Math.round(size / 5), display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0, cursor: opts.onClick ? "pointer" : "default", opacity: opts.faded ? 0.35 : 1, fontFamily: "'Rajdhani', sans-serif", fontWeight: 700, fontSize: Math.round(size / 2), boxShadow: opts.pressed ? "0 0 0 2px var(--text)" : "none" };
+  const base = { width: size, height: size, padding: 0, borderRadius: Math.round(size / 5), display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0, cursor: opts.onClick ? "pointer" : "default", opacity: opts.faded ? 0.35 : 1, fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, fontSize: Math.round(size / 2), boxShadow: opts.pressed ? "0 0 0 2px var(--text)" : "none" };
   if (!look) return { ...base, border: "2px dashed var(--line)", background: "transparent", color: "var(--muted)" };
   return { ...base, color: look.col, border: "2px " + (opts.rerolled ? "dashed " : "solid ") + look.col,
     background: look.tint ? "color-mix(in srgb, " + look.col + " " + look.tint + "%, var(--raised))" : "var(--raised)" };
@@ -330,7 +330,7 @@ function FightScreen({ fight, dropped, enemies, defWeapons, sideColor, onAct, on
       <div key={key} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 1 }}>
         <button data-die={"f:" + role + ":" + key} data-v={v == null ? "" : v + (opts.dashed ? "r" : "")} disabled={!opts.onClick} onClick={opts.onClick} aria-label={opts.aria} aria-pressed={opts.pressed}
           className="compact-btn" style={dieStyle(kind, 30, { onClick: opts.onClick, faded: opts.faded, pressed: opts.pressed, rerolled: opts.dashed })}>{dieFace(v, kind, 30)}</button>
-        {opts.note && <span style={{ fontSize: 9, fontWeight: 700, letterSpacing: "0.04em", color: "var(--muted)", textTransform: "uppercase", fontFamily: "'Rajdhani', sans-serif" }}>{opts.note}</span>}
+        {opts.note && <span style={{ fontSize: 9, fontWeight: 700, letterSpacing: "0.04em", color: "var(--muted)", textTransform: "uppercase", fontFamily: "'Barlow Condensed', sans-serif" }}>{opts.note}</span>}
       </div>
     );
     if (f.slots && f.stage !== "roll") {
@@ -375,7 +375,7 @@ function FightScreen({ fight, dropped, enemies, defWeapons, sideColor, onAct, on
       <div key={role + ":" + (s.op && s.op.id)} data-fight-card={role} style={vsCard(col, role === "def", hp <= 0)}>
         <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginBottom: 2 }}>
           <div style={{ ...h3, marginBottom: 0, color: col, flex: 1, minWidth: 0 }}>{role === "atk" ? "Attacking" : "Fights back"}{f.online && mine(role) ? " (you)" : ""}</div>
-          <span style={{ fontSize: 14, fontWeight: 700, fontFamily: "'Rajdhani', sans-serif", color: hp <= 0 ? "#B8341C" : hp < s.op.max / 2 ? "var(--gold)" : "var(--text)" }}>{hp}/{s.op.max}W</span>
+          <span style={{ fontSize: 14, fontWeight: 700, fontFamily: "'Barlow Condensed', sans-serif", color: hp <= 0 ? "#B8341C" : hp < s.op.max / 2 ? "var(--gold)" : "var(--text)" }}>{hp}/{s.op.max}W</span>
         </div>
         <div data-vs-slam={role}>
           {photoOf && photoOf(s.op, s.side) && <button className="compact-btn" data-vs-photo={role} onClick={() => showPhoto(photoOf(s.op, s.side), opLabel(s.op))} aria-label={"Show the photo of " + opLabel(s.op)} style={{ display: "block", padding: 0, background: "none", border: "none", cursor: "zoom-in", margin: "4px 0" }}><img src={photoOf(s.op, s.side)} alt="" style={{ display: "block", width: 64, height: 64, borderRadius: 8, objectFit: "cover", border: "2px solid " + col, opacity: hp <= 0 ? 0.5 : 1 }} /></button>}
@@ -385,7 +385,7 @@ function FightScreen({ fight, dropped, enemies, defWeapons, sideColor, onAct, on
           ? <div style={{ fontSize: 12, color: "var(--muted)", marginTop: 2 }}>{s.weapon.name} {"·"} {s.weapon.atk} {"·"} {s.weapon.hit} {"·"} {s.weapon.dmg}{s.weapon.wr && s.weapon.wr !== "-" ? " · " + s.weapon.wr : ""}{s.op.injured ? " · injured: hits on 1 worse" : ""}</div>
           : <div style={{ fontSize: 12, color: "var(--muted)", marginTop: 2 }}>Picking a weapon</div>}
         {dice(role)}
-        {pop && pop.role === role && <span key={pop.key} className="ks-pop" style={{ position: "absolute", right: 10, top: 8, fontSize: 20, fontWeight: 700, color: "#E0664A", fontFamily: "'Rajdhani', sans-serif", pointerEvents: "none", ...(pop.text ? { color: "#9FDCFF", letterSpacing: "0.06em" } : {}) }}>{pop.text ? pop.text.toUpperCase() : "-" + pop.amount}</span>}
+        {pop && pop.role === role && <span key={pop.key} className="ks-pop" style={{ position: "absolute", right: 10, top: 8, fontSize: 20, fontWeight: 700, color: "#E0664A", fontFamily: "'Barlow Condensed', sans-serif", pointerEvents: "none", ...(pop.text ? { color: "#9FDCFF", letterSpacing: "0.06em" } : {}) }}>{pop.text ? pop.text.toUpperCase() : "-" + pop.amount}</span>}
       </div>
     );
   };
@@ -404,7 +404,7 @@ function FightScreen({ fight, dropped, enemies, defWeapons, sideColor, onAct, on
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: 6 }}>
           {enemies.map(e => (
             <button key={e.op.id} onClick={() => onAct({ type: "target", def: newFightSide(e.side, e.info) })} style={{ ...cd, marginBottom: 0, padding: "8px 10px", textAlign: "left", cursor: "pointer", borderLeft: "3px solid " + sideColor(e.side), display: "flex", alignItems: "baseline", gap: 6 }}>
-              <span style={{ flex: 1, minWidth: 0, fontSize: 14, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif" }}>{opLabel(e.op)}</span>
+              <span style={{ flex: 1, minWidth: 0, fontSize: 14, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>{opLabel(e.op)}</span>
               <span style={{ fontSize: 13, color: "var(--muted)" }}>{e.info.start}/{e.info.max}</span>
             </button>
           ))}
@@ -417,7 +417,7 @@ function FightScreen({ fight, dropped, enemies, defWeapons, sideColor, onAct, on
         <div style={{ ...mu, fontSize: 14, marginBottom: 8 }}>{f.online ? name("atk") + " is fighting your " + name("def") + ". " : ""}Pick the melee weapon {name("def")} fights back with.</div>
         {defWeapons.length ? defWeapons.map((w, i) => (
           <button key={i} onClick={() => onAct({ type: "weapon", weapon: { name: w.name, atk: w.atk, hit: w.hit, dmg: w.dmg, wr: w.wr || "-" } })} style={{ ...cd, marginBottom: 6, padding: "8px 10px", width: "100%", textAlign: "left", cursor: "pointer", display: "flex", gap: 8, alignItems: "baseline", flexWrap: "wrap" }}>
-            <span style={{ flex: 1, minWidth: 0, fontSize: 14, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif" }}>{w.name}</span>
+            <span style={{ flex: 1, minWidth: 0, fontSize: 14, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>{w.name}</span>
             <span style={{ fontSize: 13, color: "var(--muted)" }}>{w.atk} {"·"} {w.hit} {"·"} {w.dmg}{w.wr && w.wr !== "-" ? " · " + w.wr : ""}</span>
           </button>
         )) : <div style={{ ...mu, fontSize: 14 }}>{name("def")} has no melee weapon on its datacard. Ask your opponent which one it uses.</div>}
@@ -444,7 +444,7 @@ function FightScreen({ fight, dropped, enemies, defWeapons, sideColor, onAct, on
     const brutal = /\bBrutal\b/.test(f[them].weapon.wr || "") && use === "norm" && theirLeft.length;
     body = mine(me) ? (
       <div>
-        <div style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif", marginBottom: 2 }}>{f.online ? "Your turn" : name(me) + "'s turn"}: use one success</div>
+        <div style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif", marginBottom: 2 }}>{f.online ? "Your turn" : name(me) + "'s turn"}: use one success</div>
         <div style={{ fontSize: 12, color: "var(--muted)", marginBottom: 8 }}>Using the {use === "crit" ? "crit" : "normal success"} with the white outline. Tap another of your bright dice to use that instead.</div>
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
           <button onClick={() => onAct({ type: "act", role: me, kind: "strike", i: pick })} style={{ ...bs("#E0664A"), ...big, background: "#B8341C30" }}><Icon name="melee" size={14} /> Strike: {fightDmg(f[me].weapon, use)} damage</button>
@@ -457,7 +457,7 @@ function FightScreen({ fight, dropped, enemies, defWeapons, sideColor, onAct, on
     const out = ["atk", "def"].filter(r => fightHp(f, r) <= 0);
     body = (
       <div>
-        <div style={{ fontSize: 16, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif" }}>Fight over</div>
+        <div style={{ fontSize: 16, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>Fight over</div>
         <div style={{ ...mu, fontSize: 14, margin: "4px 0 10px" }}>
           {name("atk")} took {f.dmg.atk} damage and {name("def")} took {f.dmg.def}.{out.length ? " " + out.map(name).join(" and ") + (out.length > 1 ? " are" : " is") + " incapacitated." : ""}
         </div>
@@ -477,7 +477,7 @@ function FightScreen({ fight, dropped, enemies, defWeapons, sideColor, onAct, on
     <div onClick={outside} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.6)", zIndex: 10000, display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "40px 12px", overflowY: "auto" }}>
       <div role="dialog" aria-modal="true" aria-label="Fight" style={{ ...cd, width: "100%", maxWidth: 620, padding: 14, borderTop: "3px solid #D0573A" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
-          <div style={{ fontSize: 14, fontWeight: 700, color: "#E0664A", fontFamily: "'Rajdhani', sans-serif", letterSpacing: "0.06em", display: "inline-flex", alignItems: "center", gap: 6 }}><Icon name="melee" size={14} /> FIGHT{f.online ? " (ONLINE)" : ""}{helpButton(help, () => setHelp(!help))}</div>
+          <div style={{ fontSize: 14, fontWeight: 700, color: "#E0664A", fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.06em", display: "inline-flex", alignItems: "center", gap: 6 }}><Icon name="melee" size={14} /> FIGHT{f.online ? " (ONLINE)" : ""}{helpButton(help, () => setHelp(!help))}</div>
           {f.stage !== "done" && <button autoFocus onClick={() => onAct({ type: "cancel" })} style={{ ...bs("var(--muted)"), fontSize: 11, padding: "3px 8px" }}><Icon name="x" size={12} /> {live ? "Cancel" : "Stop fight"}</button>}
         </div>
         <AttackHelp kind="fight" open={help} />

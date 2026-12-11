@@ -1,17 +1,19 @@
 /* ═══ STYLES: V2 DESIGN SYSTEM ═══ */
-const cd = { background: "var(--card)", border: "1px solid var(--line)", borderRadius: 6, padding: 16, marginBottom: 12, boxShadow: "0 4px 16px rgba(0,0,0,0.35)" };
-const mu = { fontSize: 13, color: "var(--muted)", lineHeight: 1.5, fontFamily: "'Inter', sans-serif" };
-const h3 = { fontSize: 11, fontWeight: 600, color: "var(--muted)", marginBottom: 8, letterSpacing: "0.14em", fontFamily: "'Rajdhani', sans-serif", textTransform: "uppercase" };
+// Screen titles: carved Roman capitals. Wider than the label font, so titles are set a little smaller.
+const TITLE_FONT = "'Cinzel', Georgia, serif";
+const cd = { background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: 16, marginBottom: 12, boxShadow: "0 4px 16px rgba(0,0,0,0.35)" };
+const mu = { fontSize: 13, color: "var(--muted)", lineHeight: 1.5, fontFamily: "'Barlow', sans-serif" };
+const h3 = { fontSize: 11, fontWeight: 600, color: "var(--muted)", marginBottom: 8, letterSpacing: "0.14em", fontFamily: "'Barlow Condensed', sans-serif", textTransform: "uppercase" };
 const dv = { height: 1, background: "var(--line)", margin: "14px 0" };
-const pl = { display: "inline-block", fontSize: 11, padding: "3px 8px", borderRadius: 4, background: "var(--raised)", color: "var(--text)", marginRight: 4, marginBottom: 4, fontFamily: "'Inter', sans-serif" };
+const pl = { display: "inline-block", fontSize: 11, padding: "3px 8px", borderRadius: 4, background: "var(--raised)", color: "var(--text)", marginRight: 4, marginBottom: 4, fontFamily: "'Barlow', sans-serif" };
 // Adds an alpha (two hex digits) to a color. Works for hex colors and for theme variables like var(--accent).
 const al = (c, a) => c && c[0] === "#" ? c + a : "color-mix(in srgb, " + c + " " + Math.round(parseInt(a, 16) / 2.55) + "%, transparent)";
-const bg = (c) => ({ display: "inline-block", fontSize: 11, fontWeight: 600, letterSpacing: "0.14em", padding: "4px 10px", borderRadius: 4, background: al(c, "18"), color: c, border: "1px solid " + al(c, "40"), textTransform: "uppercase", fontFamily: "'Rajdhani', sans-serif" });
-const bs = (c) => ({ padding: "8px 14px", border: "1px solid " + al((c || "var(--accent)"), "60"), borderRadius: 4, background: "transparent", color: c || "var(--accent)", cursor: "pointer", fontSize: 12, fontWeight: 600, letterSpacing: "0.08em", fontFamily: "'Rajdhani', sans-serif", textTransform: "uppercase" });
+const bg = (c) => ({ display: "inline-block", fontSize: 11, fontWeight: 600, letterSpacing: "0.14em", padding: "4px 10px", borderRadius: 2, background: al(c, "22"), color: c, textTransform: "uppercase", fontFamily: "'Barlow Condensed', sans-serif" });
+const bs = (c) => ({ padding: "8px 14px", border: "1px solid " + al((c || "var(--accent)"), "60"), borderRadius: 2, background: "transparent", color: c || "var(--accent)", cursor: "pointer", fontSize: 12, fontWeight: 600, letterSpacing: "0.08em", fontFamily: "'Barlow Condensed', sans-serif", textTransform: "uppercase" });
 
 /* ═══════════════════════════════════════════════════════════════
    NEW DESIGN SYSTEM v2 (preview)
-   Rust + neutral grays + UI-tuned faction colors. Inter body, Rajdhani display.
+   Theme colors + UI-tuned faction colors. Barlow body, Barlow Condensed labels and numbers, Cinzel titles.
    See spec in chat. This is additive and won't replace old styles until approved.
    ═══════════════════════════════════════════════════════════════ */
 const DS = {
@@ -30,15 +32,28 @@ const DS = {
   threat: "#B8341C",
   success: "#3D6B3F",
   // Type
-  fontDisplay: "'Rajdhani', 'Segoe UI', sans-serif",
-  fontBody: "'Inter', 'Segoe UI', sans-serif",
+  fontDisplay: "'Barlow Condensed', 'Segoe UI', sans-serif",
+  fontBody: "'Barlow', 'Segoe UI', sans-serif",
 };
+
+// A team's faction: a small diamond in the team color, then the faction name in quiet capitals (no outlined pill).
+function FactionMark({ color, children, style }) {
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--muted)", fontFamily: "'Barlow Condensed', sans-serif", lineHeight: 1.2, ...style }}>
+      <span aria-hidden="true" style={{ width: 7, height: 7, flexShrink: 0, background: color, transform: "rotate(45deg)" }} />
+      <span style={{ minWidth: 0 }}>{children}</span>
+    </div>
+  );
+}
+// The First game? note: parchment and ink in every theme.
+const PARCHMENT = "#D8CBAA", INK = "#2B2216";
 
 /* ═══ APPEARANCE (themes) ═══ */
 // Each theme is a set of CSS variables on :root. Dice, wound, damage and team colors stay fixed in every theme;
 // gold and blue only darken in Light so they stay readable on white.
 const THEMES = {
-  default: { name: "Default", desc: "Dark slate, orange", vars: { bg: "#0E0F13", card: "#1A1D24", raised: "#262A33", line: "#3A4150", text: "#F1F2F5", text2: "#C8CDD3", muted: "#9AA5B1", muted2: "#8B95A1", dim: "#5A6470", accent: "#C9772E", gold: "#FFB627", blue: "#6B9BF7", hit: "#6AAE45", miss: "#D9603F" } },
+  default: { name: "Grimdark", desc: "Soot, bone, brass", vars: { bg: "#0B0A08", card: "#17140F", raised: "#231F18", line: "#3B3226", text: "#E6DDC9", text2: "#CFC5B0", muted: "#A89D88", muted2: "#988E7C", dim: "#5E5546", accent: "#B0834A", gold: "#FFB627", blue: "#6B9BF7", hit: "#6AAE45", miss: "#D0573A" } },
+  slate: { name: "Slate", desc: "Dark slate, orange", vars: { bg: "#0E0F13", card: "#1A1D24", raised: "#262A33", line: "#3A4150", text: "#F1F2F5", text2: "#C8CDD3", muted: "#9AA5B1", muted2: "#8B95A1", dim: "#5A6470", accent: "#C9772E", gold: "#FFB627", blue: "#6B9BF7", hit: "#6AAE45", miss: "#D9603F" } },
   midnight: { name: "Midnight", desc: "Navy, teal", vars: { bg: "#0B1018", card: "#141C28", raised: "#1E2836", line: "#2C3A4F", text: "#EEF3F8", text2: "#C3CEDB", muted: "#93A3B8", muted2: "#8494A9", dim: "#4F5F75", accent: "#4FB8C9", gold: "#FFB627", blue: "#6B9BF7", hit: "#6AAE45", miss: "#D0573A" } },
   desert: { name: "Desert", desc: "Warm brown, bone", vars: { bg: "#15110D", card: "#221C16", raised: "#2C251D", line: "#43382C", text: "#F3EBDD", text2: "#D3C7B3", muted: "#B3A48D", muted2: "#A2937D", dim: "#6A5D4C", accent: "#CDBB94", gold: "#FFB627", blue: "#6B9BF7", hit: "#7AB050", miss: "#D8603F" } },
   violet: { name: "Violet", desc: "Deep purple, lilac", vars: { bg: "#110E17", card: "#1C1726", raised: "#262033", line: "#3B3150", text: "#F2EEF8", text2: "#D0C8DC", muted: "#A79CB8", muted2: "#988CA9", dim: "#5E5270", accent: "#A98BEA", gold: "#FFB627", blue: "#6B9BF7", hit: "#6AAE45", miss: "#D0573A" } },
@@ -219,7 +234,7 @@ class ErrorBoundary extends React.Component {
     return (
       <div role="alert" style={{ maxWidth: 560, margin: "32px auto", padding: "0 16px" }}>
         <div style={{ ...cd, borderLeft: "3px solid #B8341C", padding: 16 }}>
-          <div style={{ fontSize: 18, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif" }}>Something went wrong</div>
+          <div style={{ fontSize: 18, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>Something went wrong</div>
           <p style={{ ...mu, fontSize: 14, margin: "6px 0 12px" }}>{where ? "The " + where + " tab" : "KillSheet"} hit an error. Your rosters and games are still saved on this device. If you're worried, back them up first, then reload.</p>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             <button onClick={() => window.location.reload()} style={{ ...bs("var(--accent)"), padding: "10px 16px", fontSize: 14 }}>Reload</button>

@@ -138,7 +138,7 @@ function RuleTip({ term, text, link, children, style, label, tkey, refs }) {
         onPointerLeave={(e) => { if (e.pointerType === "mouse") leaveSoon(); }}
         style={{ position: "fixed", zIndex: 9600, left, width, boxSizing: "border-box", ...(above ? { bottom: window.innerHeight - r.top + 6 } : { top: r.bottom + 6 }),
           background: "var(--card)", border: "1px solid color-mix(in srgb, var(--accent) 44%, transparent)", borderRadius: 6, padding: "10px 12px", boxShadow: "0 8px 24px rgba(0,0,0,0.6)",
-          fontFamily: "'Inter', 'Segoe UI', sans-serif", fontSize: 13, fontWeight: 400, lineHeight: 1.45, color: "var(--text)", textAlign: "left", textTransform: "none", letterSpacing: "normal", whiteSpace: "normal" }}>
+          fontFamily: "'Barlow', 'Segoe UI', sans-serif", fontSize: 13, fontWeight: 400, lineHeight: 1.45, color: "var(--text)", textAlign: "left", textTransform: "none", letterSpacing: "normal", whiteSpace: "normal" }}>
         {trail.length > 0 && (
           <button className="link-btn" onClick={() => setTrail(t => t.slice(0, -1))} style={{ display: "block", background: "none", border: "none", padding: 0, marginBottom: 6, cursor: "pointer", color: "var(--muted)", fontSize: 13 }}><Back size={13} /> Back to {trail.length > 1 ? trail[trail.length - 2].term : term}</button>
         )}

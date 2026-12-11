@@ -112,7 +112,7 @@ function App() {
 
   return (
     <FeatureCtx.Provider value={featureCtx}>
-    <div style={{ background: "var(--bg)", color: "var(--text)", fontFamily: "'Inter', 'Segoe UI', sans-serif", fontSize: 14 }}>
+    <div style={{ background: "var(--bg)", color: "var(--text)", fontFamily: "'Barlow', 'Segoe UI', sans-serif", fontSize: 14 }}>
       {features === null && !returning && !showAdmin && !showSounds && <Welcome />}
       {showFeatures && <FeaturesPage focus={showFeatures} onClose={() => setShowFeatures(false)} onNews={openNews} onFeedback={() => setShowFeedback(true)} account={account} onAccount={accountsOn() ? () => setShowAccount(true) : null} />}
       {(showAccount || panelNote) && <AccountPanel account={account} setAccount={setAccount} note={panelNote} onClose={() => { setShowAccount(false); setPanelNote(null); }} />}
@@ -149,7 +149,7 @@ function App() {
             flex: 1, padding: mobile ? "10px 2px" : "16px 8px", border: "none", cursor: "pointer",
             display: "flex", flexDirection: mobile ? "column" : "row", alignItems: "center", justifyContent: "center", gap: mobile ? 3 : 6, minWidth: 0,
             fontSize: mobile ? 11 : 13, fontWeight: 600, letterSpacing: mobile ? "0.04em" : "0.08em", textTransform: "uppercase",
-            fontFamily: "'Rajdhani', 'Segoe UI', sans-serif",
+            fontFamily: "'Barlow Condensed', 'Segoe UI', sans-serif",
             background: tab === id ? "var(--raised)" : "transparent",
             color: tab === id ? "var(--accent)" : "var(--muted)",
             borderBottom: tab === id ? "2px solid var(--accent)" : "2px solid transparent",
@@ -168,7 +168,7 @@ function App() {
           borderBottom: "1px solid " + (mp.status === "connected" ? "#3D6B3F" : mp.status === "error" ? "#B8341C" : "var(--accent)"),
           padding: "6px 12px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap"
         }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 11, fontFamily: "'Rajdhani', sans-serif", letterSpacing: "0.06em" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 11, fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.06em" }}>
             <span style={{ color: mp.status === "connected" ? "#3D6B3F" : mp.status === "error" ? "#B8341C" : "var(--accent)", fontWeight: 700 }}>
               <MPIcon name={mpIconFor(mp.status)} size={11} />
             </span>
@@ -218,7 +218,7 @@ function MapCompare() {
   const svgs = useMapSvgs(list.map(x => x.id), true);
   return (
     <div style={{ padding: 16, maxWidth: 1400, margin: "0 auto", color: "var(--text)" }}>
-      <h1 style={{ fontFamily: "'Rajdhani', sans-serif", fontSize: 24, marginBottom: 4 }}>Mission maps: new diagram and original page</h1>
+      <h1 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 24, marginBottom: 4 }}>Mission maps: new diagram and original page</h1>
       <p style={{ ...mu, marginBottom: 16 }}>{list.length} map pages. <a href="./" style={{ color: "var(--accent)" }}>Back to the app</a></p>
       {list.map((x, i) => (
         <div key={x.id} style={{ ...cd, padding: 12 }}>

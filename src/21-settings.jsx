@@ -101,7 +101,7 @@ function ModeChoice({ mode, onPick, full }) {
     const on = mode === id;
     return (
       <button key={id} onClick={() => onPick(id)} aria-pressed={on} style={{ display: "block", width: "100%", textAlign: "left", padding: "12px 14px", marginBottom: 8, borderRadius: 6, cursor: "pointer", border: "1px solid " + (on ? "var(--accent)" : "var(--line)"), background: on ? "color-mix(in srgb, var(--accent) 8%, transparent)" : "var(--card)" }}>
-        <div style={{ fontSize: 18, fontWeight: 700, color: on ? "var(--accent)" : "var(--text)", fontFamily: "'Rajdhani', sans-serif" }}>{title}</div>
+        <div style={{ fontSize: 18, fontWeight: 700, color: on ? "var(--accent)" : "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>{title}</div>
         <div style={{ fontSize: 13, color: "var(--text2)", lineHeight: 1.45, marginTop: 2 }}>{text}</div>
         {full && offText && <div style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.45, marginTop: 6 }}>{offText}</div>}
       </button>
@@ -119,10 +119,10 @@ function ModeChoice({ mode, onPick, full }) {
 function Welcome() {
   const { setMode } = React.useContext(FeatureCtx);
   return ReactDOM.createPortal(
-    <div role="dialog" aria-modal="true" aria-label="New to Kill Team?" style={{ position: "fixed", inset: 0, zIndex: 9500, background: "rgba(8,9,12,0.85)", overflowY: "auto", display: "flex", padding: "24px 16px", color: "var(--text)", fontFamily: "'Inter', 'Segoe UI', sans-serif" }}>
+    <div role="dialog" aria-modal="true" aria-label="New to Kill Team?" style={{ position: "fixed", inset: 0, zIndex: 9500, background: "rgba(8,9,12,0.85)", overflowY: "auto", display: "flex", padding: "24px 16px", color: "var(--text)", fontFamily: "'Barlow', 'Segoe UI', sans-serif" }}>
       <div className="ks-appear" style={{ ...cd, margin: "auto", width: "100%", maxWidth: 480, padding: 18, boxSizing: "border-box" }}>
         <div style={{ display: "flex", justifyContent: "center", marginBottom: 12 }}><Logo size={20} /></div>
-        <div style={{ fontSize: 24, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif" }}>New to Kill Team?</div>
+        <div style={{ fontSize: 21, fontWeight: 700, color: "var(--text)", fontFamily: TITLE_FONT }}>New to Kill Team?</div>
         <p style={{ ...mu, fontSize: 14, margin: "4px 0 14px" }}>Pick how much KillSheet shows. You can change it any time.</p>
         <ModeChoice mode={null} onPick={setMode} full />
       </div>
@@ -147,14 +147,14 @@ function AppearancePicker() {
           return (
             <button key={k} role="radio" aria-checked={on} aria-label={t.name} onClick={() => pick(k)} style={{ textAlign: "left", padding: 6, borderRadius: 8, cursor: "pointer", background: "var(--card)", border: "2px solid " + (on ? "var(--accent)" : "var(--line)") }}>
               <div aria-hidden="true" style={{ background: v.bg, border: "1px solid " + v.line, borderRadius: 5, padding: 6 }}>
-                <div style={{ fontFamily: "'Rajdhani', sans-serif", fontWeight: 700, fontSize: 12, letterSpacing: "0.06em", color: v.text }}>KILL<span style={{ color: v.accent }}>SHEET</span></div>
+                <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, fontSize: 12, letterSpacing: "0.06em", color: v.text }}>KILL<span style={{ color: v.accent }}>SHEET</span></div>
                 <div style={{ background: v.card, border: "1px solid " + v.line, borderLeft: "3px solid #3B6FD4", borderRadius: 3, padding: "4px 6px", marginTop: 4, display: "flex", alignItems: "center", gap: 6 }}>
                   <span style={{ flex: 1, height: 4, borderRadius: 2, background: v.muted, opacity: 0.6 }} />
-                  <span style={{ fontSize: 9, fontWeight: 700, color: v.accent, border: "1px solid " + v.accent, borderRadius: 3, padding: "0 4px", fontFamily: "'Rajdhani', sans-serif" }}>ROLL</span>
+                  <span style={{ fontSize: 9, fontWeight: 700, color: v.accent, border: "1px solid " + v.accent, borderRadius: 3, padding: "0 4px", fontFamily: "'Barlow Condensed', sans-serif" }}>ROLL</span>
                 </div>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 6 }}>
-                <span style={{ flex: 1, fontSize: 14, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif" }}>{t.name}</span>
+                <span style={{ flex: 1, fontSize: 14, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>{t.name}</span>
                 {on && <span style={{ color: "var(--accent)", display: "inline-flex" }}><Icon name="check" size={14} /></span>}
               </div>
               <div style={{ fontSize: 12, color: "var(--muted)" }}>{t.desc}</div>
@@ -163,7 +163,7 @@ function AppearancePicker() {
         })}
       </div>
       <div style={{ padding: "12px 0 0", marginTop: 10, borderTop: "1px solid var(--raised)" }}>
-        <div style={{ fontSize: 16, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif" }}>Text size</div>
+        <div style={{ fontSize: 16, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>Text size</div>
         <div style={{ fontSize: 13, color: "var(--text2)", lineHeight: 1.45, marginTop: 2 }}>Bigger text for reading across the table. Every screen follows it.</div>
         <div role="radiogroup" aria-label="Text size" style={{ display: "flex", gap: 8, marginTop: 8, flexWrap: "wrap" }}>
           {[["normal", "Normal"], ["large", "Large"], ["larger", "Larger"]].map(([k, label]) => {
@@ -171,7 +171,7 @@ function AppearancePicker() {
             return (
               <button key={k} role="radio" aria-checked={on} aria-label={label} onClick={() => setAppearance(a => ({ ...a, text: k }))}
                 style={{ flex: "1 1 90px", padding: "8px 10px", borderRadius: 8, cursor: "pointer", background: on ? "color-mix(in srgb, var(--accent) 12%, var(--card))" : "var(--card)", border: "2px solid " + (on ? "var(--accent)" : "var(--line)"), color: "var(--text)", display: "flex", flexDirection: "column", alignItems: "center", gap: 2 }}>
-                <span aria-hidden="true" style={{ fontFamily: "'Rajdhani', sans-serif", fontWeight: 700, fontSize: Math.round(16 * TEXT_SIZES[k] / TEXT_SCALE), lineHeight: 1.1 }}>Aa</span>
+                <span aria-hidden="true" style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, fontSize: Math.round(16 * TEXT_SIZES[k] / TEXT_SCALE), lineHeight: 1.1 }}>Aa</span>
                 <span style={{ fontSize: 13, fontWeight: 600, color: on ? "var(--accent)" : "var(--text2)" }}>{label}</span>
               </button>
             );
@@ -180,7 +180,7 @@ function AppearancePicker() {
       </div>
       <div style={{ display: "flex", gap: 12, alignItems: "flex-start", padding: "12px 0", marginTop: 10, borderTop: "1px solid var(--raised)" }}>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontSize: 16, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif" }}>Match my team</div>
+          <div style={{ fontSize: 16, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>Match my team</div>
           <div style={{ fontSize: 13, color: "var(--text2)", lineHeight: 1.45, marginTop: 2 }}>On the Rosters and Battle tabs, buttons and highlights take your team's color, on top of your theme. A few team colors are adjusted so they stay readable and don't look like dice or damage colors.</div>
           {/* What the switch does right now, with a sample Battle-tab button in the color it gives. */}
           <div data-match-preview="true" style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 8, flexWrap: "wrap" }}>
@@ -220,7 +220,7 @@ function FeaturesPage({ onClose, focus, onNews, onFeedback, account, onAccount }
       <div key={key} id={"feat-" + key} style={{ padding: "12px 0", borderTop: "1px solid var(--raised)" }}>
         <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontSize: 16, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif" }}>{name}</div>
+            <div style={{ fontSize: 16, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>{name}</div>
             <div style={{ fontSize: 13, color: "var(--text2)", lineHeight: 1.45, marginTop: 2 }}>{desc}</div>
             {key === "fx" && on && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches && <div style={{ fontSize: 12, color: "var(--gold)", marginTop: 4 }}>This device is set to reduce motion right now, so attacks show the red glow.</div>}
             {ex && <button className="link-btn" aria-expanded={!!explain[key]} onClick={() => setExplain(x => ({ ...x, [key]: !x[key] }))} style={{ background: "none", border: "none", padding: 0, marginTop: 4, cursor: "pointer", color: "var(--accent)", fontSize: 13, fontWeight: 600, textDecoration: "underline" }}>{explain[key] ? "Hide" : "What is this?"}</button>}
@@ -238,10 +238,10 @@ function FeaturesPage({ onClose, focus, onNews, onFeedback, account, onAccount }
     );
   };
   return ReactDOM.createPortal(
-    <div role="dialog" aria-modal="true" aria-label="Settings" style={{ position: "fixed", inset: 0, zIndex: 9000, background: "var(--bg)", overflowY: "auto", color: "var(--text)", fontFamily: "'Inter', 'Segoe UI', sans-serif" }}>
+    <div role="dialog" aria-modal="true" aria-label="Settings" style={{ position: "fixed", inset: 0, zIndex: 9000, background: "var(--bg)", overflowY: "auto", color: "var(--text)", fontFamily: "'Barlow', 'Segoe UI', sans-serif" }}>
       <div className="ks-appear" style={{ maxWidth: 560, margin: "0 auto", padding: "16px 16px 40px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <div style={{ flex: 1, fontSize: 24, fontWeight: 700, color: "var(--accent)", fontFamily: "'Rajdhani', sans-serif", letterSpacing: "0.04em" }}>Settings</div>
+          <div style={{ flex: 1, fontSize: 21, fontWeight: 700, color: "var(--accent)", fontFamily: TITLE_FONT, letterSpacing: "0.02em" }}>Settings</div>
           <button onClick={onClose} aria-label="Close" style={{ ...bs("var(--muted)"), padding: "8px 10px", display: "inline-flex" }}><Icon name="x" size={18} /></button>
         </div>
         {onNews && <button onClick={onNews} style={{ ...bs("var(--blue)"), width: "100%", marginTop: 12, padding: "10px 12px", fontSize: 14, display: "flex", alignItems: "center", gap: 8, textAlign: "left" }}><span style={{ flex: 1 }}>What's new</span><span style={{ fontSize: 12, color: "var(--muted)", textTransform: "none", letterSpacing: 0 }}>{newsDate(CHANGELOG[0].date)}</span></button>}

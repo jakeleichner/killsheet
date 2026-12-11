@@ -146,7 +146,7 @@ function PhotoPreview() {
   return ReactDOM.createPortal(
     <div role="dialog" aria-modal="true" aria-label={"Photo of " + shown.label} onClick={() => setShown(null)} style={{ position: "fixed", inset: 0, zIndex: 10050, background: "rgba(0,0,0,0.85)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: 16, cursor: "zoom-out" }}>
       <img src={shown.url} alt={"Photo of " + shown.label} className="ks-appear" style={{ width: "min(92vw, 80vh, 640px)", height: "auto", borderRadius: 10, boxShadow: "0 12px 40px rgba(0,0,0,0.6)" }} />
-      <div style={{ marginTop: 12, fontSize: 18, fontWeight: 700, color: "#F1F2F5", fontFamily: "'Rajdhani', sans-serif", textAlign: "center" }}>{shown.label}</div>
+      <div style={{ marginTop: 12, fontSize: 18, fontWeight: 700, color: "#F1F2F5", fontFamily: "'Barlow Condensed', sans-serif", textAlign: "center" }}>{shown.label}</div>
       <div style={{ marginTop: 4, fontSize: 12, color: "#9AA5B1" }}>Tap anywhere to close</div>
     </div>,
     document.body

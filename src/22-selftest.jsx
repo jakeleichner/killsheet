@@ -37,7 +37,7 @@ async function runSelfTest(hooks) {
   };
   const panel = document.createElement("div");
   panel.setAttribute("role", "status");
-  panel.style.cssText = "position:fixed;left:8px;right:8px;top:8px;z-index:100000;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;color:var(--text);font:13px Inter,sans-serif;max-height:85vh;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.6)";
+  panel.style.cssText = "position:fixed;left:8px;right:8px;top:8px;z-index:100000;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;color:var(--text);font:13px Barlow,sans-serif;max-height:85vh;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.6)";
   panel.textContent = "Self-test running...";
   document.body.appendChild(panel);
   const progress = (t) => { panel.textContent = "Self-test running: " + t; };
@@ -731,7 +731,7 @@ async function runSelfTest(hooks) {
     if (getComputedStyle(document.documentElement).getPropertyValue("--ts").trim() !== "1.25") throw new Error("the page's own text sizes didn't follow");
     await click(document.querySelector("[role=radio][aria-label='Normal']"), "Normal text");
     if (px() !== normal) throw new Error("Normal didn't put the text back");
-    await click(page.querySelector("[role=radio][aria-label='Default']"), "Default theme");
+    await click(page.querySelector("[role=radio][aria-label='" + THEMES.default.name + "']"), "default theme");
     await click(page.querySelector("[aria-label='Close']"), "close Settings");
     return Object.keys(THEMES).length + " themes, " + Object.keys(FACTIONS).length + " team colors checked in each, text size scales";
   });
@@ -1615,7 +1615,7 @@ async function runSelfTest(hooks) {
   window.__ksSelfTest = { passed, failed: results.length - passed, results };
   panel.innerHTML = "";
   const head = document.createElement("div");
-  head.style.cssText = "font:700 16px Rajdhani,sans-serif;margin-bottom:8px;color:" + (passed === results.length ? "#5A9C3A" : "#E0664A");
+  head.style.cssText = "font:700 16px 'Barlow Condensed',sans-serif;margin-bottom:8px;color:" + (passed === results.length ? "#5A9C3A" : "#E0664A");
   head.textContent = "Self-test: " + passed + " of " + results.length + " passed";
   panel.appendChild(head);
   results.forEach(r => {

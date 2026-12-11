@@ -4,28 +4,28 @@ function WeaponBox({ w, tag, wtype, local, requestAttack }) {
   const { feat } = React.useContext(FeatureCtx);
   const color = wtype === "melee" ? "#D0573A" : "var(--accent)";
   return (
-    <div style={{ background: "var(--raised)", borderRadius: 6, padding: "8px 10px", marginBottom: 6, borderLeft: "3px solid " + al(color, "70") }}>
+    <div style={{ background: "var(--raised)", borderRadius: 2, padding: "8px 10px", marginBottom: 4 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 6, flex: "1 1 140px", minWidth: 0 }}>
           <Icon name={wtype === "melee" ? "melee" : "ranged"} size={14} color={color} />
-          <span style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif", letterSpacing: "0.02em" }}>{w.name}</span>
+          <span style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.02em" }}>{w.name}</span>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: "6px 12px", flexWrap: "wrap", minWidth: 0 }}>
           {[["ATK", w.atk], ["HIT", w.hit], ["DMG", w.dmg]].map(([label, val]) => (
             <span key={label} style={{ display: "inline-flex", alignItems: "baseline", gap: 4 }}>
-              <Term k={label} style={{ fontSize: 13, fontFamily: "'Rajdhani', sans-serif", letterSpacing: "0.06em", fontWeight: 600 }}>{label}</Term>
-              <span style={{ fontSize: 19, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif" }}>{val}</span>
+              <Term k={label} style={{ fontSize: 13, fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.06em", fontWeight: 600 }}>{label}</Term>
+              <span style={{ fontSize: 19, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>{val}</span>
             </span>
           ))}
           {feat.dice && requestAttack && <button onClick={(e) => { e.stopPropagation(); requestAttack(); }} aria-label={(wtype === "melee" ? "Fight with " : "Shoot with ") + w.name}
-            style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 12, padding: "6px 10px", border: "1px solid " + al(color, "80"), borderRadius: 6, background: al(color, "18"), color, cursor: "pointer", fontWeight: 600, fontFamily: "'Rajdhani', sans-serif", letterSpacing: "0.06em" }}>
+            style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: 12, padding: "6px 10px", border: "1px solid " + al(color, "80"), borderRadius: 2, background: al(color, "18"), color, cursor: "pointer", fontWeight: 600, fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.06em" }}>
             <Icon name={wtype === "melee" ? "melee" : "ranged"} size={14} />{wtype === "melee" ? "Fight" : "Shoot"}
           </button>}
         </div>
       </div>
       {(tag || (w.wr && w.wr !== "-")) && (
         <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginTop: 6, alignItems: "center" }}>
-          {tag && <span style={{ fontSize: 11, padding: "2px 8px", borderRadius: 4, background: "color-mix(in srgb, var(--accent) 8%, transparent)", color: "var(--accent)", border: "1px solid color-mix(in srgb, var(--accent) 19%, transparent)" }}>{tag}</span>}
+          {tag && <span style={{ fontSize: 11, padding: "2px 8px", borderRadius: 2, background: "color-mix(in srgb, var(--accent) 14%, transparent)", color: "var(--accent)" }}>{tag}</span>}
           {w.wr && w.wr !== "-" && w.wr.split(", ").map((r, i) => (
             <Tip key={i} k={r} local={local}><span style={{ ...pl, fontSize: 12, marginBottom: 0, color: "inherit" }}>{r}</span></Tip>
           ))}
@@ -36,6 +36,8 @@ function WeaponBox({ w, tag, wtype, local, requestAttack }) {
 }
 
 /* ═══ DATACARD ═══ */
+// Section headings (Ranged, Melee, Abilities, Equipment): a band across the card, like a printed datasheet.
+const SECTION_BAND = { fontFamily: "'Barlow Condensed', sans-serif", fontSize: 12, fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", padding: "4px 8px", marginBottom: 6, borderRadius: 2, background: "color-mix(in srgb, var(--line) 55%, transparent)" };
 // ── Limited uses (Limited x weapons, once-per-battle abilities, shared grenades) ──
 const limitedMax = (wr) => { const m = /Limited (\d)/.exec(wr || ""); return m ? Number(m[1]) : 0; };
 const isOncePerBattle = (text) => /once per battle/i.test(text || "") && !/once per battle (each|per|for each)|each (option|ploy|weapon)?\s*(only )?once per battle/i.test(text || "");
@@ -99,7 +101,7 @@ function gameRecap(log, vpByTp) {
 }
 function GameRecap({ recap }) {
   if (!recap) return null;
-  const cell = { padding: "3px 6px", textAlign: "center", fontFamily: "'Rajdhani', sans-serif", fontWeight: 700, fontSize: 14 };
+  const cell = { padding: "3px 6px", textAlign: "center", fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, fontSize: 14 };
   const sign = (n) => n > 0 ? "+" + n : n < 0 ? String(n) : "0";
   const { best } = recap;
   return (
@@ -122,7 +124,7 @@ function GameRecap({ recap }) {
       <div style={{ ...h3, margin: "10px 0 4px" }}>Taken out</div>
       {recap.kills.length ? recap.kills.map((x, i) => (
         <div key={i} style={{ fontSize: 13, color: "var(--text2)", padding: "2px 0", display: "flex", gap: 6, alignItems: "baseline" }}>
-          <span style={{ fontSize: 11, color: "var(--muted)", fontFamily: "'Rajdhani', sans-serif", fontWeight: 700, minWidth: 28 }}>TP{x.tp}</span>
+          <span style={{ fontSize: 11, color: "var(--muted)", fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, minWidth: 28 }}>TP{x.tp}</span>
           <span><span style={{ color: x.theirs ? "#5A9C3A" : "#E0664A", fontWeight: 600 }}>{x.theirs ? "Their " : "Your "}{x.target}</span>{x.by ? ", by " + x.by : ""}</span>
         </div>
       )) : <div style={{ fontSize: 13, color: "var(--muted)" }}>Nobody was taken out.</div>}
@@ -177,7 +179,7 @@ function HitBubble({ n, tail, animate, onOpen, onDismiss }) {
   }, []);
   return (
     <div ref={ref} data-hit-note={n.id} role="button" tabIndex={0} aria-label={n.text + ". Open the battle log"} onClick={() => onOpen(n.id)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOpen(n.id); } }}
-      style={{ pointerEvents: "auto", position: "relative", width: "100%", transformOrigin: "top right", opacity: n.leaving ? 0 : 1, transition: "opacity 0.3s", cursor: "pointer", fontFamily: "'Inter', sans-serif", background: "var(--card)", border: "1px solid var(--line)", borderLeft: "3px solid var(--miss)", borderRadius: 8, padding: "8px 34px 8px 10px", boxShadow: "0 6px 18px rgba(0,0,0,0.45)" }}>
+      style={{ pointerEvents: "auto", position: "relative", width: "100%", transformOrigin: "top right", opacity: n.leaving ? 0 : 1, transition: "opacity 0.3s", cursor: "pointer", fontFamily: "'Barlow', sans-serif", background: "var(--card)", border: "1px solid var(--line)", borderLeft: "3px solid var(--miss)", borderRadius: 8, padding: "8px 34px 8px 10px", boxShadow: "0 6px 18px rgba(0,0,0,0.45)" }}>
       {tail != null && <span aria-hidden="true" style={{ position: "absolute", top: -6, right: tail, width: 10, height: 10, background: "var(--card)", borderTop: "1px solid var(--line)", borderLeft: "1px solid var(--line)", transform: "rotate(45deg)" }} />}
       <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text)", lineHeight: 1.35 }}>{n.text}</div>
       <div style={{ fontSize: 12, color: "var(--muted)", marginTop: 2 }}>{n.sub}</div>
@@ -264,7 +266,7 @@ function Datacard({ side, op, preview, onRename, photo, onPhoto, onRemovePhoto, 
   );
 
   return (
-    <div className="datacard-print" data-side={side || "mine"} style={{ background: DS.bgCard, borderRadius: 6, marginBottom: collapsed ? 8 : 12, boxShadow: "0 4px 16px rgba(0,0,0,0.35)", overflow: "hidden", opacity: cardOpacity, position: "relative", display: "flex", fontFamily: DS.fontBody }}>
+    <div className="datacard-print" data-side={side || "mine"} style={{ background: DS.bgCard, border: "1px solid " + DS.divider, borderRadius: 3, marginBottom: collapsed ? 8 : 12, boxShadow: "0 4px 16px rgba(0,0,0,0.35)", overflow: "hidden", opacity: cardOpacity, position: "relative", display: "flex", fontFamily: DS.fontBody }}>
       {/* Battle damage (Attack animations): marks from hits until it's back to full wounds, and a bandage while injured. */}
       {/* The marks sit behind the text and buttons, faint; the full-strength ones play on the attack screen. */}
       {feat.fx && cw < maxW && (scars || []).length > 0 && (
@@ -274,8 +276,6 @@ function Datacard({ side, op, preview, onRename, photo, onPhoto, onRemovePhoto, 
         </div>
       )}
       {feat.fx && rawInjured && !incapacitated && <span aria-hidden="true" data-bandage="true" style={{ position: "absolute", left: 0, top: collapsed ? 4 : 8, zIndex: 2, pointerEvents: "none", lineHeight: 0 }} dangerouslySetInnerHTML={{ __html: BANDAGE_SVG }} />}
-      {/* Faction color accent stripe */}
-      <div style={{ width: 4, background: incapacitated ? DS.textTertiary : fc, flexShrink: 0 }} />
       <div style={{ flex: 1, minWidth: 0, position: "relative", zIndex: 1 }}>
         {incapacitated && !collapsed && (
           <div style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, display: "flex", alignItems: "center", justifyContent: "center", zIndex: 2, pointerEvents: "none" }}>
@@ -284,17 +284,17 @@ function Datacard({ side, op, preview, onRename, photo, onPhoto, onRemovePhoto, 
         )}
 
         {/* Header: clickable */}
-        <div role="button" tabIndex={0} onClick={onToggle} style={{ padding: collapsed ? "10px 12px" : "14px 16px 12px", cursor: "pointer", userSelect: "none", opacity: isActivated ? 0.55 : 1 }}>
+        <div role="button" tabIndex={0} onClick={onToggle} style={{ padding: collapsed ? "10px 12px" : "14px 16px 12px", cursor: "pointer", userSelect: "none", opacity: isActivated ? 0.55 : 1, background: "linear-gradient(90deg, " + al(incapacitated ? DS.textTertiary : fc, "2E") + ", transparent 75%)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: collapsed ? "center" : "flex-start", gap: 10 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 10, flex: 1, minWidth: 0 }}>
               {photo && <button className="compact-btn" data-op-photo="true" onClick={(e) => { e.stopPropagation(); showPhoto(photo, opLabel(op)); }} aria-label={"Show the photo of " + opLabel(op)} style={{ padding: 0, background: "none", border: "none", cursor: "zoom-in", flexShrink: 0, display: "flex" }}><img src={photo} alt="" style={{ width: collapsed ? 32 : 40, height: collapsed ? 32 : 40, borderRadius: "50%", objectFit: "cover", border: "2px solid " + fc }} /></button>}
               <div style={{ minWidth: 0, flex: 1 }}>
-                <div style={{ fontFamily: DS.fontDisplay, fontSize: 18, fontWeight: 600, color: DS.textPrimary, lineHeight: 1.15, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", textDecoration: isActivated ? "line-through" : "none" }}>{opLabel(op)}{op.nick && <span style={{ fontSize: 13, fontWeight: 500, color: "var(--muted)", marginLeft: 6 }}>{op.name}</span>}</div>
+                <div style={{ fontFamily: TITLE_FONT, fontSize: 16, fontWeight: 700, color: DS.textPrimary, lineHeight: 1.2, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", textDecoration: isActivated ? "line-through" : "none" }}>{opLabel(op)}{op.nick && <span style={{ fontSize: 13, fontWeight: 500, color: "var(--muted)", marginLeft: 6 }}>{op.name}</span>}</div>
                 {!collapsed && <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 3, minWidth: 0 }}>
                   <div style={{ fontFamily: DS.fontDisplay, fontSize: 11, fontWeight: 500, color: fc, letterSpacing: "0.14em", textTransform: "uppercase", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", minWidth: 0 }}>{op.kw || "OPERATIVE"}</div>
-                  {onRename && <button className="compact-btn link-btn" onClick={(e) => { e.stopPropagation(); onRename(); }} aria-label={(op.nick ? "Rename " : "Name ") + opLabel(op)} style={{ background: "none", border: "none", padding: 0, cursor: "pointer", color: "var(--accent)", fontSize: 12, fontFamily: "'Inter', sans-serif", textDecoration: "underline", flexShrink: 0 }}>{op.nick ? "Rename" : "Name it"}</button>}
-                  {onPhoto && <button className="compact-btn link-btn" onClick={(e) => { e.stopPropagation(); onPhoto(); }} aria-label={(photo ? "Change the photo of " : "Add a photo of ") + op.name} style={{ background: "none", border: "none", padding: 0, cursor: "pointer", color: "var(--accent)", fontSize: 12, fontFamily: "'Inter', sans-serif", textDecoration: "underline", flexShrink: 0 }}>{photo ? "Change photo" : "Add photo"}</button>}
-                  {onPhoto && photo && onRemovePhoto && <button className="compact-btn link-btn" onClick={(e) => { e.stopPropagation(); onRemovePhoto(); }} aria-label={"Remove the photo of " + op.name} style={{ background: "none", border: "none", padding: 0, cursor: "pointer", color: "var(--muted)", fontSize: 12, fontFamily: "'Inter', sans-serif", textDecoration: "underline", flexShrink: 0 }}>Remove</button>}
+                  {onRename && <button className="compact-btn link-btn" onClick={(e) => { e.stopPropagation(); onRename(); }} aria-label={(op.nick ? "Rename " : "Name ") + opLabel(op)} style={{ background: "none", border: "none", padding: 0, cursor: "pointer", color: "var(--accent)", fontSize: 12, fontFamily: "'Barlow', sans-serif", textDecoration: "underline", flexShrink: 0 }}>{op.nick ? "Rename" : "Name it"}</button>}
+                  {onPhoto && <button className="compact-btn link-btn" onClick={(e) => { e.stopPropagation(); onPhoto(); }} aria-label={(photo ? "Change the photo of " : "Add a photo of ") + op.name} style={{ background: "none", border: "none", padding: 0, cursor: "pointer", color: "var(--accent)", fontSize: 12, fontFamily: "'Barlow', sans-serif", textDecoration: "underline", flexShrink: 0 }}>{photo ? "Change photo" : "Add photo"}</button>}
+                  {onPhoto && photo && onRemovePhoto && <button className="compact-btn link-btn" onClick={(e) => { e.stopPropagation(); onRemovePhoto(); }} aria-label={"Remove the photo of " + op.name} style={{ background: "none", border: "none", padding: 0, cursor: "pointer", color: "var(--muted)", fontSize: 12, fontFamily: "'Barlow', sans-serif", textDecoration: "underline", flexShrink: 0 }}>Remove</button>}
                 </div>}
               </div>
               {collapsed && !mobile && statsInline}
@@ -323,7 +323,7 @@ function Datacard({ side, op, preview, onRename, photo, onPhoto, onRemovePhoto, 
         {!collapsed && (
           <div>
             {/* Bold stat block: 4 up */}
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", borderTop: "1px solid " + DS.divider, borderBottom: "1px solid " + DS.divider, background: DS.bgCard }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", borderTop: "1px solid " + DS.divider, borderBottom: "1px solid " + DS.divider, background: DS.bgBase, boxShadow: "inset 0 2px 6px rgba(0,0,0,0.45)" }}>
               {[
                 { label: "APL", k: "APL", val: op.apl, color: DS.textPrimary },
                 { label: "MOVE", k: "Move", val: moveDisplay, color: injured ? DS.threat : DS.textPrimary },
@@ -350,12 +350,12 @@ function Datacard({ side, op, preview, onRename, photo, onPhoto, onRemovePhoto, 
             {/* Body */}
             <div style={{ padding: "16px 18px 18px" }}>
               {rawInjured && !incapacitated && !ignoreInjured && (
-                <div style={{ fontFamily: DS.fontDisplay, fontSize: 11, color: DS.threat, background: al(DS.threat, "14"), padding: "8px 12px", borderRadius: 4, marginBottom: 12, borderLeft: "3px solid " + DS.threat, fontWeight: 500, letterSpacing: "0.06em" }}>
+                <div style={{ fontFamily: DS.fontDisplay, fontSize: 11, color: DS.threat, background: al(DS.threat, "14"), padding: "8px 12px", borderRadius: 2, marginBottom: 12, fontWeight: 500, letterSpacing: "0.06em" }}>
                   <Icon name="warning" size={13} /> Injured: {"\u2212"}2" Move, {"\u2212"}1 Hit
                 </div>
               )}
               {rawInjured && !incapacitated && ignoreInjured && (
-                <div style={{ fontFamily: DS.fontDisplay, fontSize: 11, color: DS.success, background: al(DS.success, "14"), padding: "8px 12px", borderRadius: 4, marginBottom: 12, borderLeft: "3px solid " + DS.success, fontWeight: 500, letterSpacing: "0.06em" }}>
+                <div style={{ fontFamily: DS.fontDisplay, fontSize: 11, color: DS.success, background: al(DS.success, "14"), padding: "8px 12px", borderRadius: 2, marginBottom: 12, fontWeight: 500, letterSpacing: "0.06em" }}>
                   <Icon name="check" size={13} /> Below half wounds, but equipment ignores the injury penalties
                 </div>
               )}
@@ -381,22 +381,22 @@ function Datacard({ side, op, preview, onRename, photo, onPhoto, onRemovePhoto, 
               )}
               {allRanged.length > 0 && (
                 <div style={{ marginBottom: allMelee.length > 0 || op.abilities.length > 0 || equipEffects.length > 0 ? 14 : 0 }}>
-                  <div style={{ fontFamily: DS.fontDisplay, fontSize: 11, fontWeight: 600, color: DS.textSecondary, letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 8 }}>Ranged</div>
+                  <div style={{ ...SECTION_BAND, color: DS.textSecondary }}>Ranged</div>
                   {allRanged.map((w, i) => (<React.Fragment key={"r" + i}><WeaponBox w={w} tag={w.note || null} wtype="ranged" requestAttack={requestShoot ? () => requestShoot(op, w) : undefined} local={opRules} />{weaponUses(w)}</React.Fragment>))}
                 </div>
               )}
               {allMelee.length > 0 && (
                 <div style={{ marginBottom: op.abilities.length > 0 || equipEffects.length > 0 ? 14 : 0 }}>
-                  <div style={{ fontFamily: DS.fontDisplay, fontSize: 11, fontWeight: 600, color: DS.textSecondary, letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 8 }}>Melee</div>
+                  <div style={{ ...SECTION_BAND, color: DS.textSecondary }}>Melee</div>
                   {allMelee.map((w, i) => (<React.Fragment key={"m" + i}><WeaponBox w={w} tag={w.note || null} wtype="melee" requestAttack={requestFight ? () => requestFight(op, w) : undefined} local={opRules} />{weaponUses(w)}</React.Fragment>))}
                 </div>
               )}
               {op.abilities.length > 0 && (
                 <div style={{ marginBottom: equipEffects.length > 0 ? 14 : 0 }}>
-                  <div style={{ fontFamily: DS.fontDisplay, fontSize: 11, fontWeight: 600, color: DS.textSecondary, letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 8 }}>Abilities</div>
+                  <div style={{ ...SECTION_BAND, color: DS.textSecondary }}>Abilities</div>
                   {op.abilities.map((a, i) => (
                     <React.Fragment key={i}>
-                      <div style={{ fontSize: 13, color: DS.textPrimary, lineHeight: 1.5, paddingLeft: 12, borderLeft: "2px solid " + al(fc, "40"), marginBottom: 6 }}>{abilityText(a, f)}</div>
+                      <div style={{ display: "flex", gap: 8, fontSize: 13, color: DS.textPrimary, lineHeight: 1.5, marginBottom: 6 }}><span aria-hidden="true" style={{ width: 6, height: 6, flexShrink: 0, marginTop: 7, background: fc, transform: "rotate(45deg)" }} /><div style={{ minWidth: 0 }}>{abilityText(a, f)}</div></div>
                       {uses && isOncePerBattle(a) && <UsePips label="Once per battle" used={uses[op.id + "|a|" + i] || 0} max={1} onSet={(n) => setUse(op.id + "|a|" + i, n)} />}
                     </React.Fragment>
                   ))}
@@ -404,9 +404,9 @@ function Datacard({ side, op, preview, onRename, photo, onPhoto, onRemovePhoto, 
               )}
               {equipEffects.length > 0 && (
                 <div>
-                  <div style={{ fontFamily: DS.fontDisplay, fontSize: 11, fontWeight: 600, color: DS.rust, letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 8 }}>Equipment</div>
+                  <div style={{ ...SECTION_BAND, color: DS.rust }}>Equipment</div>
                   {equipEffects.map((e, i) => (
-                    <div key={i} style={{ fontSize: 12, color: DS.textPrimary, background: al(DS.rust, "12"), padding: "6px 10px", borderRadius: 4, marginBottom: 4, borderLeft: "3px solid " + al(DS.rust, "70") }}>{e}</div>
+                    <div key={i} style={{ fontSize: 12, color: DS.textPrimary, background: al(DS.rust, "12"), padding: "6px 10px", borderRadius: 2, marginBottom: 4 }}>{e}</div>
                   ))}
                 </div>
               )}

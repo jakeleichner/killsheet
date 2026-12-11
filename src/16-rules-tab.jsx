@@ -31,7 +31,7 @@ const ruleText = (it) => [it.name, it.summary, ...(it.steps || []), ...[].concat
 function StepList({ items }) {
   return items.map((s, i) => (
     <div key={i} style={{ display: "flex", gap: 8, marginTop: 6 }}>
-      <div style={{ width: 20, height: 20, borderRadius: "50%", background: "color-mix(in srgb, var(--accent) 13%, transparent)", color: "var(--accent)", fontSize: 11, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontFamily: "'Rajdhani', sans-serif" }}>{i + 1}</div>
+      <div style={{ width: 20, height: 20, borderRadius: "50%", background: "color-mix(in srgb, var(--accent) 13%, transparent)", color: "var(--accent)", fontSize: 11, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontFamily: "'Barlow Condensed', sans-serif" }}>{i + 1}</div>
       <div style={mu}>{s}</div>
     </div>
   ));
@@ -44,7 +44,7 @@ function RuleItem({ item, open, onToggle }) {
     <div role={more ? "button" : undefined} tabIndex={more ? 0 : undefined} aria-expanded={more ? open : undefined} onClick={more ? onToggle : undefined} style={{ ...cd, padding: 12, marginBottom: 8, cursor: more ? "pointer" : "default", borderLeft: "3px solid " + (open ? "var(--accent)" : "var(--line)") }}>
       <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
         {item.swatch && <div style={{ width: 10, height: 10, borderRadius: 2, background: item.swatch, flexShrink: 0 }} />}
-        <span style={{ flex: 1, minWidth: 0, fontSize: 15, fontWeight: 700, fontFamily: "'Rajdhani', sans-serif", letterSpacing: "0.03em", color: open ? "var(--accent)" : "var(--text)" }}>{item.name}</span>
+        <span style={{ flex: 1, minWidth: 0, fontSize: 15, fontWeight: 700, fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.03em", color: open ? "var(--accent)" : "var(--text)" }}>{item.name}</span>
         {item.tag && <span style={bg(item.tagColor || "#B8341C")}>{item.tag}</span>}
         {more && <Arrow open={open} />}
       </div>
@@ -59,8 +59,8 @@ function RuleItem({ item, open, onToggle }) {
               <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 4 }}>
                 {[["ATK", item.stats.atk], ["HIT", item.stats.hit], ["DMG", item.stats.dmg]].map(([label, val]) => (
                   <div key={label}>
-                    <div style={{ fontSize: 11, color: "var(--muted)", fontFamily: "'Rajdhani', sans-serif", letterSpacing: "0.1em" }}>{label}</div>
-                    <div style={{ fontSize: 15, fontWeight: 700, color: "var(--accent)", fontFamily: "'Rajdhani', sans-serif" }}>{val}</div>
+                    <div style={{ fontSize: 11, color: "var(--muted)", fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.1em" }}>{label}</div>
+                    <div style={{ fontSize: 15, fontWeight: 700, color: "var(--accent)", fontFamily: "'Barlow Condensed', sans-serif" }}>{val}</div>
                   </div>
                 ))}
               </div>
@@ -102,7 +102,7 @@ function Rules({ search, tutorialOpen, openTutorial, closeTutorial }) {
     <div style={{ ...cd, padding: "4px 12px" }}>
       {rows.map((g, i) => (
         <div key={g.term} style={{ display: "flex", gap: 10, padding: "8px 0", borderBottom: i < rows.length - 1 ? "1px solid var(--raised)" : "none" }}>
-          <div style={{ width: 96, flexShrink: 0, fontSize: 14, fontWeight: 700, color: "var(--accent)", fontFamily: "'Rajdhani', sans-serif" }}>{g.term}</div>
+          <div style={{ width: 96, flexShrink: 0, fontSize: 14, fontWeight: 700, color: "var(--accent)", fontFamily: "'Barlow Condensed', sans-serif" }}>{g.term}</div>
           <div style={{ ...mu, flex: 1 }}>{g.def}</div>
         </div>
       ))}
@@ -116,13 +116,13 @@ function Rules({ search, tutorialOpen, openTutorial, closeTutorial }) {
   if (tutorialOpen) return <Tutorial onExit={closeTutorial} />;
   return (
     <div style={{ maxWidth: 900, margin: "0 auto", padding: "20px 16px" }}>
-      <div style={{ fontSize: 22, fontWeight: 700, color: "var(--accent)", fontFamily: "'Rajdhani', sans-serif", marginBottom: 4, letterSpacing: "0.04em" }}>Rules Reference</div>
+      <div style={{ fontSize: 20, fontWeight: 700, color: "var(--accent)", fontFamily: TITLE_FONT, marginBottom: 4, letterSpacing: "0.04em" }}>Rules Reference</div>
       <p style={mu}>Cards with an arrow open for more detail.</p>
       {sec === "play" && !q && (
         <button onClick={openTutorial} style={{ ...cd, width: "100%", display: "flex", alignItems: "center", gap: 12, padding: "12px 14px", margin: "12px 0 0", cursor: "pointer", textAlign: "left", borderLeft: "3px solid var(--gold)" }}>
           <span style={{ color: "var(--gold)", display: "inline-flex" }}><Icon name="play" size={20} /></span>
           <span style={{ flex: 1, minWidth: 0 }}>
-            <span style={{ display: "block", fontSize: 16, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif" }}>New to Kill Team? Play the tutorial</span>
+            <span style={{ display: "block", fontSize: 16, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>New to Kill Team? Play the tutorial</span>
             <span style={{ display: "block", fontSize: 13, color: "var(--text2)" }}>Two short parts: a turning point against a bot, then objectives, scoring and ploys.</span>
           </span>
           <span style={{ color: "var(--muted)", display: "inline-flex" }}><Fwd size={20} /></span>
@@ -139,7 +139,7 @@ function Rules({ search, tutorialOpen, openTutorial, closeTutorial }) {
           return <button key={sc.id} onClick={() => { setSec(sc.id); setQuery(""); }} style={{ ...bs(on ? "var(--accent)" : "var(--muted)"), background: on ? "color-mix(in srgb, var(--accent) 13%, transparent)" : "transparent", padding: "7px 12px", fontSize: 12 }}>{sc.label}</button>;
         })}
       </div>
-      <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search all rules" style={{ width: "100%", boxSizing: "border-box", background: "var(--card)", border: "1px solid var(--line)", borderRadius: 6, color: "var(--text)", padding: "9px 12px", fontSize: 14, fontFamily: "'Inter', sans-serif", marginBottom: 4 }} />
+      <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search all rules" style={{ width: "100%", boxSizing: "border-box", background: "var(--card)", border: "1px solid var(--line)", borderRadius: 6, color: "var(--text)", padding: "9px 12px", fontSize: 14, fontFamily: "'Barlow', sans-serif", marginBottom: 4 }} />
 
       {q ? (
         <div>

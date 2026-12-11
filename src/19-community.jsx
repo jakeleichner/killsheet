@@ -17,7 +17,7 @@ function CommunityRosters() {
   ];
   return (
     <div style={{ maxWidth: 900, margin: "0 auto", padding: "20px 16px" }}>
-      <div style={{ fontSize: 22, fontWeight: 700, color: "var(--accent)", fontFamily: "'Rajdhani', sans-serif", letterSpacing: "0.04em", marginBottom: 4 }}>Community Rosters</div>
+      <div style={{ fontSize: 20, fontWeight: 700, color: "var(--accent)", fontFamily: TITLE_FONT, letterSpacing: "0.02em", marginBottom: 4 }}>Community Rosters</div>
       <p style={mu}>A shared board where players post rosters, browse by team, and vote for the ones that work.</p>
 
       <div style={{ ...cd, padding: 14, marginTop: 14, borderLeft: "3px solid var(--gold)" }}>
@@ -31,9 +31,9 @@ function CommunityRosters() {
       <div style={{ display: "grid", gridTemplateColumns: mobile ? "1fr" : "repeat(4, minmax(0, 1fr))", gap: 8 }}>
         {steps.map(([title, text], i) => (
           <div key={i} style={{ ...cd, padding: 12, marginBottom: 0, display: "flex", gap: 10, alignItems: "flex-start" }}>
-            <div style={{ width: 26, height: 26, borderRadius: "50%", background: "color-mix(in srgb, var(--accent) 13%, transparent)", color: "var(--accent)", fontSize: 14, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontFamily: "'Rajdhani', sans-serif" }}>{i + 1}</div>
+            <div style={{ width: 26, height: 26, borderRadius: "50%", background: "color-mix(in srgb, var(--accent) 13%, transparent)", color: "var(--accent)", fontSize: 14, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontFamily: "'Barlow Condensed', sans-serif" }}>{i + 1}</div>
             <div>
-              <div style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif" }}>{title}</div>
+              <div style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>{title}</div>
               <div style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.5, marginTop: 2 }}>{text}</div>
             </div>
           </div>
@@ -59,13 +59,13 @@ function CommunityRosters() {
             <div key={i} style={{ ...cd, padding: 0, marginBottom: 8, display: "flex", overflow: "hidden", borderLeft: "3px solid " + f.color }}>
               <div style={{ width: 52, flexShrink: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", background: "var(--bg)", color: "var(--muted)", padding: "10px 0" }}>
                 <Icon name="chevronUp" size={18} />
-                <span style={{ fontSize: 17, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif" }}>{r.votes}</span>
+                <span style={{ fontSize: 17, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>{r.votes}</span>
                 <Icon name="chevronDown" size={18} />
               </div>
               <div style={{ flex: 1, minWidth: 0, padding: "10px 12px" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-                  <span style={{ fontSize: 16, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif" }}>{r.name}</span>
-                  <span style={bg(f.color)}>{f.name}</span>
+                  <span style={{ fontSize: 16, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>{r.name}</span>
+                  <FactionMark color={f.color}>{f.name}</FactionMark>
                 </div>
                 <div style={{ fontSize: 13, color: "var(--text2)", lineHeight: 1.5, marginTop: 4 }}>{r.note}</div>
                 <div style={{ fontSize: 12, color: "var(--muted2)", marginTop: 4 }}>{r.ops} operatives {"·"} example post</div>
@@ -92,7 +92,7 @@ const Logo = ({ size = 22 }) => {
           {!small && <path d="M16 9.5v1.9M16 20.6v1.9M9.5 16h1.9M20.6 16h1.9" />}
         </g>
       </svg>
-      <span aria-hidden="true" style={{ fontFamily: "'Rajdhani', sans-serif", fontWeight: 700, fontSize: Math.round(size * 0.9), letterSpacing: "0.06em" }}>
+      <span aria-hidden="true" style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, fontSize: Math.round(size * 0.9), letterSpacing: "0.06em" }}>
         <span style={{ color: "var(--text)" }}>KILL</span><span style={{ color: "var(--accent)" }}>SHEET</span>
       </span>
     </span>

@@ -169,7 +169,7 @@ function ShootScreen({ shot, dropped, options, others, sideColor, onAct, onClose
       <div key={isAtk ? "atk" : "t:" + s.ti + ":" + op.id} data-shot-card={isAtk ? "atk" : "t"} style={vsCard(col, !isAtk, hp <= 0)}>
         <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginBottom: 2 }}>
           <div style={{ ...h3, marginBottom: 0, color: col, flex: 1, minWidth: 0 }}>{isAtk ? "Shooting" : s.targets.length > 1 ? "Target " + (s.ti + 1) + " of " + s.targets.length : "Target"}{s.online && mine(owner) ? " (you)" : ""}</div>
-          <span style={{ fontSize: 14, fontWeight: 700, fontFamily: "'Rajdhani', sans-serif", color: hp <= 0 ? "#B8341C" : hp < op.max / 2 ? "var(--gold)" : "var(--text)" }}>{hp}/{op.max}W</span>
+          <span style={{ fontSize: 14, fontWeight: 700, fontFamily: "'Barlow Condensed', sans-serif", color: hp <= 0 ? "#B8341C" : hp < op.max / 2 ? "var(--gold)" : "var(--text)" }}>{hp}/{op.max}W</span>
         </div>
         <div data-vs-slam={role}>
           {photoOf && photoOf(op, sideOf(owner)) && <button className="compact-btn" data-vs-photo={role} onClick={() => showPhoto(photoOf(op, sideOf(owner)), opLabel(op))} aria-label={"Show the photo of " + opLabel(op)} style={{ display: "block", padding: 0, background: "none", border: "none", cursor: "zoom-in", margin: "4px 0" }}><img src={photoOf(op, sideOf(owner))} alt="" style={{ display: "block", width: 64, height: 64, borderRadius: 8, objectFit: "cover", border: "2px solid " + col, opacity: hp <= 0 ? 0.5 : 1 }} /></button>}
@@ -180,7 +180,7 @@ function ShootScreen({ shot, dropped, options, others, sideColor, onAct, onClose
             : <>Save {t.save}+{t.cover ? " · in cover" : ""}{t.obscured ? " · obscured" : ""}</>}
         </div>
         {isAtk ? (t && diceRow("a")) : diceRow("d")}
-        {!isAtk && pop && <span key={pop.key} className="ks-pop" style={{ position: "absolute", right: 10, top: 8, fontSize: 20, fontWeight: 700, color: "#E0664A", fontFamily: "'Rajdhani', sans-serif", pointerEvents: "none" }}>-{pop.amount}</span>}
+        {!isAtk && pop && <span key={pop.key} className="ks-pop" style={{ position: "absolute", right: 10, top: 8, fontSize: 20, fontWeight: 700, color: "#E0664A", fontFamily: "'Barlow Condensed', sans-serif", pointerEvents: "none" }}>-{pop.amount}</span>}
       </div>
     );
   };
@@ -209,7 +209,7 @@ function ShootScreen({ shot, dropped, options, others, sideColor, onAct, onClose
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: 6 }}>
           {options.map(o => (
             <button key={o.key} onClick={() => onAct({ type: "target", target: newShotTarget(o.owner, o.info) })} style={{ ...cd, marginBottom: 0, padding: "8px 10px", textAlign: "left", cursor: "pointer", borderLeft: "3px solid " + sideColor(sideOf(o.owner)), display: "flex", alignItems: "baseline", gap: 6 }}>
-              <span style={{ flex: 1, minWidth: 0, fontSize: 14, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif" }}>{o.info.name}</span>
+              <span style={{ flex: 1, minWidth: 0, fontSize: 14, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>{o.info.name}</span>
               <span style={{ fontSize: 13, color: "var(--muted)" }}>{o.info.start}/{o.info.max}</span>
             </button>
           ))}
@@ -283,7 +283,7 @@ function ShootScreen({ shot, dropped, options, others, sideColor, onAct, onClose
     const total = shotTotal(t), dead = t.op.start - total <= 0, more = s.ti + 1 < s.targets.length;
     body = (
       <div>
-        <div style={{ fontSize: 16, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif" }}>{total ? total + " damage to " + opLabel(t.op) : opLabel(t.op) + " takes no damage"}{dead ? ": incapacitated" : ""}</div>
+        <div style={{ fontSize: 16, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>{total ? total + " damage to " + opLabel(t.op) : opLabel(t.op) + " takes no damage"}{dead ? ": incapacitated" : ""}</div>
         {mine(t.owner) && t.dmg != null && <div style={{ display: "flex", alignItems: "center", gap: 6, margin: "6px 0", fontSize: 12, color: "var(--muted)" }}>Another rule changes it?
           <button aria-label="One less damage" disabled={total <= 0} onClick={() => onAct({ type: "adjust", delta: -1 })} className="compact-btn" style={{ ...bs("var(--muted)"), padding: "2px 10px" }}>−</button>
           <button aria-label="One more damage" onClick={() => onAct({ type: "adjust", delta: 1 })} className="compact-btn" style={{ ...bs("var(--muted)"), padding: "2px 10px" }}>+</button></div>}
@@ -294,7 +294,7 @@ function ShootScreen({ shot, dropped, options, others, sideColor, onAct, onClose
     const hot = /\bHot\b/.test(s.atk.weapon.wr || "");
     body = (
       <div>
-        <div style={{ fontSize: 16, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif" }}>Shooting done</div>
+        <div style={{ fontSize: 16, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>Shooting done</div>
         <div style={{ ...mu, fontSize: 14, margin: "4px 0 10px" }}>{s.targets.map(x => opLabel(x.op) + ": " + shotTotal(x) + " damage").join(" · ")}</div>
         {hot && !s.hot && (mine("A")
           ? <button onClick={() => onAct({ type: "hot", v: Math.floor(Math.random() * 6) + 1 })} style={{ ...bs("#E0664A"), ...big, marginBottom: 8 }}>Roll for Hot</button>
@@ -316,7 +316,7 @@ function ShootScreen({ shot, dropped, options, others, sideColor, onAct, onClose
     <div onClick={outside} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.6)", zIndex: 10000, display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "40px 12px", overflowY: "auto" }}>
       <div role="dialog" aria-modal="true" aria-label="Shoot" style={{ ...cd, width: "100%", maxWidth: 620, padding: 14, borderTop: "3px solid var(--accent)" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
-          <div style={{ fontSize: 14, fontWeight: 700, color: "var(--accent)", fontFamily: "'Rajdhani', sans-serif", letterSpacing: "0.06em", display: "inline-flex", alignItems: "center", gap: 6 }}><Icon name="ranged" size={14} /> SHOOT{s.online ? " (ONLINE)" : ""}{helpButton(help, () => setHelp(!help))}</div>
+          <div style={{ fontSize: 14, fontWeight: 700, color: "var(--accent)", fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.06em", display: "inline-flex", alignItems: "center", gap: 6 }}><Icon name="ranged" size={14} /> SHOOT{s.online ? " (ONLINE)" : ""}{helpButton(help, () => setHelp(!help))}</div>
           {s.stage !== "done" && <button autoFocus onClick={() => onAct({ type: "cancel" })} style={{ ...bs("var(--muted)"), fontSize: 11, padding: "3px 8px" }}><Icon name="x" size={12} /> {early ? "Cancel" : "Stop"}</button>}
         </div>
         <AttackHelp kind="shoot" open={help} />

@@ -181,13 +181,13 @@ function AccountPanel({ account, setAccount, note, onClose }) {
   const googleOK = window.__ksShowGoogle || (window.location.hostname === "killsheet.app" && !navigator.standalone);
   const lastAt = readStored("syncLastAt", 0);
   const status = syncState === "syncing" ? "Backing up..." : syncState === "failed" ? "Couldn't back up just now. KillSheet will try again." : syncState === "tooBig" ? "Your backup is too big to save. Delete some old games from your history, then try again." : lastAt ? "Last backed up " + new Date(lastAt).toLocaleString() + "." : "Not backed up yet.";
-  const field = { width: "100%", background: "var(--card)", border: "1px solid var(--line)", borderRadius: 6, color: "var(--text)", padding: "10px 12px", fontSize: 16, fontFamily: "'Inter', sans-serif" };
+  const field = { width: "100%", background: "var(--card)", border: "1px solid var(--line)", borderRadius: 6, color: "var(--text)", padding: "10px 12px", fontSize: 16, fontFamily: "'Barlow', sans-serif" };
   const bad = /^(Couldn|That)/.test(message) || /didn't finish/.test(message);
   return ReactDOM.createPortal(
-    <div role="dialog" aria-modal="true" aria-label="Account" style={{ position: "fixed", inset: 0, zIndex: 9200, background: "var(--bg)", overflowY: "auto", color: "var(--text)", fontFamily: "'Inter', sans-serif" }}>
+    <div role="dialog" aria-modal="true" aria-label="Account" style={{ position: "fixed", inset: 0, zIndex: 9200, background: "var(--bg)", overflowY: "auto", color: "var(--text)", fontFamily: "'Barlow', sans-serif" }}>
       <div className="ks-appear" style={{ maxWidth: 560, margin: "0 auto", padding: "16px 16px 40px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-          <div style={{ flex: 1, fontSize: 24, fontWeight: 700, color: "var(--accent)", fontFamily: "'Rajdhani', sans-serif", letterSpacing: "0.04em" }}>Account</div>
+          <div style={{ flex: 1, fontSize: 21, fontWeight: 700, color: "var(--accent)", fontFamily: TITLE_FONT, letterSpacing: "0.02em" }}>Account</div>
           <button autoFocus onClick={onClose} aria-label="Close" style={{ ...bs("var(--muted)"), padding: "8px 10px", display: "inline-flex" }}><Icon name="x" size={18} /></button>
         </div>
         {message && <p role={bad ? "alert" : "status"} style={{ fontSize: 14, color: bad ? "#E0664A" : "var(--text2)", margin: "0 0 10px", lineHeight: 1.45 }}>{message}</p>}

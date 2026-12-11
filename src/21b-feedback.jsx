@@ -58,17 +58,17 @@ function FeedbackForm({ onClose, tab, error }) {
       .catch(() => setState("failed"))
       .finally(() => { sending.current = false; });
   };
-  const field = { width: "100%", background: "var(--card)", border: "1px solid var(--line)", borderRadius: 6, color: "var(--text)", padding: "10px 12px", fontSize: 16, fontFamily: "'Inter', sans-serif" };
+  const field = { width: "100%", background: "var(--card)", border: "1px solid var(--line)", borderRadius: 6, color: "var(--text)", padding: "10px 12px", fontSize: 16, fontFamily: "'Barlow', sans-serif" };
   return ReactDOM.createPortal(
-    <div role="dialog" aria-modal="true" aria-label="Send feedback" style={{ position: "fixed", inset: 0, zIndex: 9200, background: "var(--bg)", overflowY: "auto", color: "var(--text)", fontFamily: "'Inter', sans-serif" }}>
+    <div role="dialog" aria-modal="true" aria-label="Send feedback" style={{ position: "fixed", inset: 0, zIndex: 9200, background: "var(--bg)", overflowY: "auto", color: "var(--text)", fontFamily: "'Barlow', sans-serif" }}>
       <div className="ks-appear" style={{ maxWidth: 560, margin: "0 auto", padding: "16px 16px 40px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-          <div style={{ flex: 1, fontSize: 24, fontWeight: 700, color: "var(--accent)", fontFamily: "'Rajdhani', sans-serif", letterSpacing: "0.04em" }}>{error ? "Report this problem" : "Send feedback"}</div>
+          <div style={{ flex: 1, fontSize: 21, fontWeight: 700, color: "var(--accent)", fontFamily: TITLE_FONT, letterSpacing: "0.02em" }}>{error ? "Report this problem" : "Send feedback"}</div>
           <button autoFocus onClick={onClose} aria-label="Close" style={{ ...bs("var(--muted)"), padding: "8px 10px", display: "inline-flex" }}><Icon name="x" size={18} /></button>
         </div>
         {state === "sent" ? (
           <div style={{ ...cd, padding: 16, marginTop: 8 }}>
-            <div style={{ fontSize: 18, fontWeight: 700, fontFamily: "'Rajdhani', sans-serif", color: "var(--text)" }}>Thanks, it's sent.</div>
+            <div style={{ fontSize: 18, fontWeight: 700, fontFamily: "'Barlow Condensed', sans-serif", color: "var(--text)" }}>Thanks, it's sent.</div>
             <p style={{ ...mu, fontSize: 14, margin: "6px 0 12px" }}>{contact.trim() ? "If it needs a reply, you'll hear back at the address you gave." : "Every message gets read."}</p>
             <button onClick={onClose} style={{ ...bs("var(--accent)"), padding: "10px 16px", fontSize: 14 }}>Done</button>
           </div>
@@ -119,10 +119,10 @@ function AdminPage({ onClose }) {
   };
   const kindLabel = { ...Object.fromEntries(FEEDBACK_KINDS), crash: "Crash, sent automatically" };
   return ReactDOM.createPortal(
-    <div role="dialog" aria-modal="true" aria-label="Admin" style={{ position: "fixed", inset: 0, zIndex: 9300, background: "var(--bg)", overflowY: "auto", color: "var(--text)", fontFamily: "'Inter', sans-serif" }}>
+    <div role="dialog" aria-modal="true" aria-label="Admin" style={{ position: "fixed", inset: 0, zIndex: 9300, background: "var(--bg)", overflowY: "auto", color: "var(--text)", fontFamily: "'Barlow', sans-serif" }}>
       <div style={{ maxWidth: 720, margin: "0 auto", padding: "16px 16px 40px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
-          <div style={{ flex: 1, fontSize: 24, fontWeight: 700, color: "var(--accent)", fontFamily: "'Rajdhani', sans-serif", letterSpacing: "0.04em" }}>Admin: feedback</div>
+          <div style={{ flex: 1, fontSize: 21, fontWeight: 700, color: "var(--accent)", fontFamily: TITLE_FONT, letterSpacing: "0.02em" }}>Admin: feedback</div>
           <button onClick={onClose} aria-label="Close" style={{ ...bs("var(--muted)"), padding: "8px 10px", display: "inline-flex" }}><Icon name="x" size={18} /></button>
         </div>
         <form onSubmit={e => { e.preventDefault(); load(); }} style={{ display: "flex", gap: 8, marginBottom: 10 }}>
@@ -135,7 +135,7 @@ function AdminPage({ onClose }) {
         {items && items.map(m => (
           <div key={m.id} data-feedback={m.id} style={{ ...cd, padding: 12, marginBottom: 8, borderLeft: "3px solid " + (m.kind === "problem" || m.kind === "crash" ? "#E0664A" : m.kind === "idea" ? "var(--blue)" : "var(--line)") }}>
             <div style={{ display: "flex", gap: 8, alignItems: "baseline", flexWrap: "wrap" }}>
-              <span style={{ fontSize: 12, fontWeight: 700, color: "var(--text2)", textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: "'Rajdhani', sans-serif" }}>{kindLabel[m.kind] || m.kind}</span>
+              <span style={{ fontSize: 12, fontWeight: 700, color: "var(--text2)", textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: "'Barlow Condensed', sans-serif" }}>{kindLabel[m.kind] || m.kind}</span>
               <span style={{ fontSize: 12, color: "var(--muted)", flex: 1 }}>{new Date(m.created_at).toLocaleString()}</span>
               <button onClick={() => remove(m)} style={{ ...bs("#E0664A"), padding: "4px 10px", fontSize: 12 }}>Delete</button>
             </div>

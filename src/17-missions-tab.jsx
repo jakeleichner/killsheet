@@ -113,7 +113,7 @@ function MapImages({ ids, diagram, mode }) {
                 : svgs[i] === null ? <div style={{ aspectRatio: "30 / 22" }} />
                 : page(id, { width: "100%", display: "block", borderRadius: 4 })}
             </button>
-            {svgs[i] && <button className="link-btn" onClick={() => show(i, true)} style={{ background: "none", border: "none", padding: "6px 0 0", color: "var(--muted)", fontSize: 12, cursor: "pointer", textDecoration: "underline", fontFamily: "'Inter', sans-serif" }}>View original page</button>}
+            {svgs[i] && <button className="link-btn" onClick={() => show(i, true)} style={{ background: "none", border: "none", padding: "6px 0 0", color: "var(--muted)", fontSize: 12, cursor: "pointer", textDecoration: "underline", fontFamily: "'Barlow', sans-serif" }}>View original page</button>}
           </div>
         ))}
       </div>
@@ -149,15 +149,15 @@ function NpoCard({ npo, open, onToggle }) {
   return (
     <div role="button" tabIndex={0} onClick={onToggle} style={{ ...cd, padding: 12, marginBottom: 8, cursor: "pointer", borderLeft: "3px solid " + (open ? "var(--accent)" : "var(--line)") }}>
       <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-        <span style={{ flex: 1, minWidth: 0, fontSize: 15, fontWeight: 700, fontFamily: "'Rajdhani', sans-serif", letterSpacing: "0.03em", color: open ? "var(--accent)" : "var(--text)" }}>{npo.name}</span>
-        {npo.base && <span style={{ fontSize: 11, color: "var(--muted)", fontFamily: "'Rajdhani', sans-serif" }}>{npo.base}</span>}
+        <span style={{ flex: 1, minWidth: 0, fontSize: 15, fontWeight: 700, fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.03em", color: open ? "var(--accent)" : "var(--text)" }}>{npo.name}</span>
+        {npo.base && <span style={{ fontSize: 11, color: "var(--muted)", fontFamily: "'Barlow Condensed', sans-serif" }}>{npo.base}</span>}
         <Arrow open={open} />
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 6, marginTop: 8 }}>
         {stats.map(([l, v]) => (
           <div key={l} style={{ background: "var(--bg)", borderRadius: 4, padding: "4px 6px", textAlign: "center" }}>
-            <div style={{ fontSize: 11, color: "var(--muted)", fontFamily: "'Rajdhani', sans-serif", letterSpacing: "0.1em" }}>{l}</div>
-            <div style={{ fontSize: String(v).length > 4 ? 12 : 18, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif" }}>{v}</div>
+            <div style={{ fontSize: 11, color: "var(--muted)", fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.1em" }}>{l}</div>
+            <div style={{ fontSize: String(v).length > 4 ? 12 : 18, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>{v}</div>
           </div>
         ))}
       </div>
@@ -168,7 +168,7 @@ function NpoCard({ npo, open, onToggle }) {
             <div key={i} style={{ padding: "6px 0", borderTop: "1px solid var(--raised)" }}>
               <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
                 <span style={{ flex: 1, minWidth: 0, fontSize: 13, fontWeight: 600, color: "var(--text)" }}>{w.name} <span style={{ fontSize: 11, color: w.type === "ranged" ? "var(--blue)" : "#B8341C" }}>{w.type}</span></span>
-                <span style={{ fontSize: 13, color: "var(--accent)", fontFamily: "'Rajdhani', sans-serif", fontWeight: 700, whiteSpace: "nowrap" }}>{[["ATK", w.atk], ["HIT", w.hit], ["DMG", w.dmg]].map(([l, v]) => <span key={l} style={{ marginLeft: 8 }}><span style={{ color: "var(--muted)", fontWeight: 600, fontSize: 11 }}>{l} </span>{v}</span>)}</span>
+                <span style={{ fontSize: 13, color: "var(--accent)", fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, whiteSpace: "nowrap" }}>{[["ATK", w.atk], ["HIT", w.hit], ["DMG", w.dmg]].map(([l, v]) => <span key={l} style={{ marginLeft: 8 }}><span style={{ color: "var(--muted)", fontWeight: 600, fontSize: 11 }}>{l} </span>{v}</span>)}</span>
               </div>
               {w.wr && w.wr !== "-" && (
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 2, marginTop: 4 }}>
@@ -203,14 +203,14 @@ function ActivationTable({ title, rows }) {
   return (
     <div style={{ ...cd, padding: 12 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: 8 }}>
-        <span style={{ flex: 1, minWidth: 0, fontSize: 15, fontWeight: 700, fontFamily: "'Rajdhani', sans-serif", color: "var(--text)" }}>{title}</span>
+        <span style={{ flex: 1, minWidth: 0, fontSize: 15, fontWeight: 700, fontFamily: "'Barlow Condensed', sans-serif", color: "var(--text)" }}>{title}</span>
         <button onClick={draw} style={{ ...bs("var(--accent)"), padding: "6px 12px", fontSize: 12 }}>Draw card</button>
         <button onClick={() => { setLeft(all); setCard(null); }} style={{ ...bs("var(--muted)"), padding: "6px 12px", fontSize: 12 }}>Reshuffle</button>
       </div>
       {card != null && <div style={{ ...mu, marginBottom: 8 }}>Drew <span style={{ color: "var(--gold)", fontWeight: 700, fontSize: 16 }}>{card}</span>. {left.length} card{left.length === 1 ? "" : "s"} left in the deck.</div>}
       {rows.map((r, i) => (
         <div key={i} style={{ display: "flex", gap: 10, padding: "6px 8px", borderRadius: 4, background: inRow(r.roll) ? "color-mix(in srgb, var(--gold) 9%, transparent)" : "transparent", border: "1px solid " + (inRow(r.roll) ? "color-mix(in srgb, var(--gold) 38%, transparent)" : "transparent") }}>
-          <div style={{ width: 44, flexShrink: 0, fontSize: 14, fontWeight: 700, color: "var(--accent)", fontFamily: "'Rajdhani', sans-serif" }}>{r.roll}</div>
+          <div style={{ width: 44, flexShrink: 0, fontSize: 14, fontWeight: 700, color: "var(--accent)", fontFamily: "'Barlow Condensed', sans-serif" }}>{r.roll}</div>
           <div style={{ ...mu, flex: 1 }}>{r.effect}</div>
         </div>
       ))}
@@ -235,19 +235,19 @@ function CardDeck({ deck }) {
   return (
     <div style={{ ...cd, padding: 12 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-        <span style={{ flex: 1, minWidth: 0, fontSize: 15, fontWeight: 700, fontFamily: "'Rajdhani', sans-serif", color: "var(--text)" }}>{deck.name} <span style={{ fontSize: 12, color: "var(--muted)" }}>({deck.cards.length})</span></span>
+        <span style={{ flex: 1, minWidth: 0, fontSize: 15, fontWeight: 700, fontFamily: "'Barlow Condensed', sans-serif", color: "var(--text)" }}>{deck.name} <span style={{ fontSize: 12, color: "var(--muted)" }}>({deck.cards.length})</span></span>
         <button onClick={draw} style={{ ...bs("var(--accent)"), padding: "6px 12px", fontSize: 12 }}>Draw card</button>
         <button onClick={() => { setLeft(all); setDrawn(null); }} style={{ ...bs("var(--muted)"), padding: "6px 12px", fontSize: 12 }}>Shuffle back</button>
       </div>
       {deck.note && <div style={{ ...mu, fontSize: 12, marginTop: 4 }}>{deck.note}</div>}
       {card && (
         <div style={{ marginTop: 10, padding: 10, borderRadius: 6, background: "color-mix(in srgb, var(--gold) 7%, transparent)", border: "1px solid color-mix(in srgb, var(--gold) 31%, transparent)" }}>
-          <div style={{ fontSize: 15, fontWeight: 700, color: "var(--gold)", fontFamily: "'Rajdhani', sans-serif" }}>{card.name}</div>
+          <div style={{ fontSize: 15, fontWeight: 700, color: "var(--gold)", fontFamily: "'Barlow Condensed', sans-serif" }}>{card.name}</div>
           <div style={{ ...mu, color: "var(--text)", marginTop: 2 }}>{card.effect}</div>
           <div style={{ ...mu, fontSize: 12, marginTop: 4 }}>{left.length} card{left.length === 1 ? "" : "s"} left.</div>
         </div>
       )}
-      <button onClick={() => setShowAll(!showAll)} style={{ background: "none", border: "none", color: "var(--muted)", cursor: "pointer", padding: "8px 0 0", fontSize: 13, fontFamily: "'Inter', sans-serif", display: "flex", alignItems: "center", gap: 6 }}>
+      <button onClick={() => setShowAll(!showAll)} style={{ background: "none", border: "none", color: "var(--muted)", cursor: "pointer", padding: "8px 0 0", fontSize: 13, fontFamily: "'Barlow', sans-serif", display: "flex", alignItems: "center", gap: 6 }}>
         <Arrow open={showAll} /> {showAll ? "Hide" : "Show"} all cards
       </button>
       {showAll && deck.cards.map((c, i) => (
@@ -311,8 +311,8 @@ function MissionPanel({ mref, npoUnits, setNpoUnits }) {
       <div style={{ ...cd, padding: 12, marginBottom: 10, borderLeft: "3px solid " + modeColor(mission.mode) }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontSize: 11, color: "var(--muted)", fontFamily: "'Rajdhani', sans-serif", letterSpacing: "0.12em", textTransform: "uppercase" }}>{pack.name} {"·"} {missionLabel(mission)}</div>
-            <div style={{ fontSize: 17, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif" }}>{mission.name}</div>
+            <div style={{ fontSize: 11, color: "var(--muted)", fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.12em", textTransform: "uppercase" }}>{pack.name} {"·"} {missionLabel(mission)}</div>
+            <div style={{ fontSize: 17, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>{mission.name}</div>
           </div>
           <span style={bg(modeColor(mission.mode))}>{mission.mode}</span>
         </div>
@@ -322,7 +322,7 @@ function MissionPanel({ mref, npoUnits, setNpoUnits }) {
             {mission.victory.map((v, i) => <div key={i} style={{ ...mu, color: "var(--text2)", marginBottom: 2 }}>{mission.victory.length > 1 ? "• " : ""}{v}</div>)}
           </div>
         )}
-        <button onClick={() => setShowAll(!showAll)} style={{ background: "none", border: "none", color: "var(--accent)", cursor: "pointer", padding: "10px 0 0", fontSize: 13, fontFamily: "'Inter', sans-serif", display: "flex", alignItems: "center", gap: 6 }}>
+        <button onClick={() => setShowAll(!showAll)} style={{ background: "none", border: "none", color: "var(--accent)", cursor: "pointer", padding: "10px 0 0", fontSize: 13, fontFamily: "'Barlow', sans-serif", display: "flex", alignItems: "center", gap: 6 }}>
           <Arrow open={showAll} /> {showAll ? "Hide mission details" : "Map, mission rules and actions"}
         </button>
         {showAll && (
@@ -359,14 +359,14 @@ function NpoTracker({ pack, units, setUnits }) {
       <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
         <button onClick={() => setCollapsed(!collapsed)} style={{ flex: 1, minWidth: 0, background: "none", border: "none", padding: 0, cursor: "pointer", textAlign: "left", display: "flex", alignItems: "center", gap: 6 }}>
           <Arrow open={!collapsed} />
-          <span style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif" }}>{pack.id === "titus" ? "Operatives" : "Enemies (NPOs)"}</span>
+          <span style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>{pack.id === "titus" ? "Operatives" : "Enemies (NPOs)"}</span>
         </button>
         <span style={{ fontSize: 12, color: "var(--muted)" }}>{alive.length} on the table {"·"} {alive.reduce((t, u) => t + u.max, 0)} starting wounds</span>
       </div>
       {!collapsed && (
         <div>
           <div style={{ display: "flex", gap: 6, marginTop: 10, flexWrap: "wrap" }}>
-            <select value={type} onChange={e => setType(e.target.value)} style={{ flex: "1 1 160px", minWidth: 0, background: "var(--raised)", border: "1px solid var(--line)", borderRadius: 4, color: "var(--text)", fontSize: 13, padding: "7px 8px", fontFamily: "'Inter', sans-serif" }}>
+            <select value={type} onChange={e => setType(e.target.value)} style={{ flex: "1 1 160px", minWidth: 0, background: "var(--raised)", border: "1px solid var(--line)", borderRadius: 4, color: "var(--text)", fontSize: 13, padding: "7px 8px", fontFamily: "'Barlow', sans-serif" }}>
               {pack.npos.map(n => <option key={n.name} value={n.name}>{n.name} ({n.wounds}W)</option>)}
             </select>
             <button onClick={add} style={{ ...bs("var(--accent)"), padding: "6px 14px", fontSize: 12 }}>+ Add</button>
@@ -384,11 +384,11 @@ function NpoTracker({ pack, units, setUnits }) {
                 <div style={{ display: "flex", alignItems: "center", gap: 6, background: "var(--bg)", borderRadius: 6, padding: "6px 8px" }}>
                   <button onClick={() => setOpenCard(isOpen ? null : u.uid)} style={{ flex: 1, minWidth: 0, background: "none", border: "none", padding: 0, cursor: "pointer", textAlign: "left", display: "flex", alignItems: "center", gap: 6 }}>
                     <Arrow open={isOpen} />
-                    <span style={{ fontSize: 14, fontWeight: 700, color: dead ? "var(--muted)" : "var(--text)", fontFamily: "'Rajdhani', sans-serif", textDecoration: dead ? "line-through" : "none", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{u.label}</span>
+                    <span style={{ fontSize: 14, fontWeight: 700, color: dead ? "var(--muted)" : "var(--text)", fontFamily: "'Barlow Condensed', sans-serif", textDecoration: dead ? "line-through" : "none", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{u.label}</span>
                     {injured && <span style={{ fontSize: 11, color: "var(--gold)" }}>injured</span>}
                   </button>
                   <button onClick={() => setW(u.uid, u.wounds - 1)} aria-label="Lose a wound" style={{ width: 32, height: 32, border: "1px solid #B8341C60", borderRadius: 4, background: "transparent", color: "#E0664A", cursor: "pointer", fontSize: 16 }}>{"−"}</button>
-                  <span style={{ minWidth: 48, textAlign: "center", fontSize: 15, fontWeight: 700, color: dead ? "#B8341C" : injured ? "var(--gold)" : "var(--text)", fontFamily: "'Rajdhani', sans-serif" }}>{u.wounds}/{u.max}</span>
+                  <span style={{ minWidth: 48, textAlign: "center", fontSize: 15, fontWeight: 700, color: dead ? "#B8341C" : injured ? "var(--gold)" : "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>{u.wounds}/{u.max}</span>
                   <button onClick={() => setW(u.uid, u.wounds + 1)} aria-label="Regain a wound" style={{ width: 32, height: 32, border: "1px solid #3D6B3F80", borderRadius: 4, background: "transparent", color: "#5A9C3A", cursor: "pointer", fontSize: 16 }}>+</button>
                   <button onClick={() => remove(u.uid)} aria-label="Remove" style={{ width: 32, height: 32, border: "1px solid var(--line)", borderRadius: 4, background: "transparent", color: "var(--muted)", cursor: "pointer", fontSize: 13 }}>{"✕"}</button>
                 </div>
@@ -423,13 +423,13 @@ function Missions({ campaign, startCampaign }) {
   const campaignCard = feat.campaign && (
     <div style={{ ...cd, padding: 14, borderLeft: "3px solid var(--blue)", display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
       <div style={{ flex: "1 1 240px", minWidth: 0 }}>
-        <div style={{ fontSize: 17, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif" }}>Ctesiphus Expedition campaign</div>
+        <div style={{ fontSize: 17, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>Ctesiphus Expedition campaign</div>
         <div style={{ ...mu, fontSize: 13 }}>Link your games into a campaign on a hex map: explore, manage Supply, set up camps and race the threat level. Works solo, co-op or with a group.</div>
       </div>
       <button onClick={startCampaign} style={{ ...bs("var(--blue)"), background: "color-mix(in srgb, var(--blue) 13%, transparent)", padding: "10px 16px", fontSize: 14 }}>{campaign ? "Continue your campaign" : "Start a campaign"} <Fwd /></button>
     </div>
   );
-  const heading = <div style={{ fontSize: 22, fontWeight: 700, color: "var(--accent)", fontFamily: "'Rajdhani', sans-serif", marginBottom: 4, letterSpacing: "0.04em" }}>Missions</div>;
+  const heading = <div style={{ fontSize: 20, fontWeight: 700, color: "var(--accent)", fontFamily: TITLE_FONT, marginBottom: 4, letterSpacing: "0.04em" }}>Missions</div>;
 
   // Not added yet: present mission packs as an optional extra, say what they are and how to add them.
   if (!feat.missions) return (
@@ -437,7 +437,7 @@ function Missions({ campaign, startCampaign }) {
       {heading}
       <div style={{ ...cd, padding: 14, borderLeft: "3px solid var(--accent)", marginTop: 10 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-          <div style={{ fontSize: 17, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif" }}>Mission packs</div>
+          <div style={{ fontSize: 17, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>Mission packs</div>
           <span style={bg("var(--accent)")}>Optional extra</span>
         </div>
         <div style={{ ...mu, fontSize: 14, marginTop: 4 }}>When you want more than a standard game, try a mission. You don't need one to play.</div>
@@ -465,12 +465,12 @@ function Missions({ campaign, startCampaign }) {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 10 }}>
             {shown.map(p => (
               <div key={p.id} role="button" tabIndex={0} onClick={() => go(p.id, null)} style={{ ...cd, padding: 14, marginBottom: 0, cursor: "pointer", minWidth: 0 }}>
-                <div style={{ fontSize: 17, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif", letterSpacing: "0.03em" }}>{p.name}</div>
+                <div style={{ fontSize: 17, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.03em" }}>{p.name}</div>
                 <div style={{ display: "flex", gap: 4, flexWrap: "wrap", margin: "6px 0" }}>
                   {p.modes.map(m => <span key={m} style={bg(modeColor(m))}>{m}</span>)}
                 </div>
                 <div style={{ ...mu, fontSize: 13 }}>{p.summary}</div>
-                <div style={{ fontSize: 12, color: "var(--muted)", marginTop: 8, fontFamily: "'Rajdhani', sans-serif", letterSpacing: "0.06em" }}>
+                <div style={{ fontSize: 12, color: "var(--muted)", marginTop: 8, fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.06em" }}>
                   {p.missions.filter(m => typeof m.num === "number").length ? p.missions.filter(m => typeof m.num === "number").length + " MISSIONS · " : ""}{p.kind.toUpperCase()}
                 </div>
               </div>
@@ -484,7 +484,7 @@ function Missions({ campaign, startCampaign }) {
       {pack && !mission && (
         <div>
           {back("All packs", () => go(null, null))}
-          <div style={{ fontSize: 24, fontWeight: 700, color: "var(--accent)", fontFamily: "'Rajdhani', sans-serif", letterSpacing: "0.04em" }}>{pack.name}</div>
+          <div style={{ fontSize: 21, fontWeight: 700, color: "var(--accent)", fontFamily: TITLE_FONT, letterSpacing: "0.02em" }}>{pack.name}</div>
           <div style={{ display: "flex", gap: 4, flexWrap: "wrap", margin: "6px 0 8px" }}>
             {pack.modes.map(m => <span key={m} style={bg(modeColor(m))}>{m}</span>)}
             <span style={bg("var(--muted)")}>{pack.killzone}</span>
@@ -495,8 +495,8 @@ function Missions({ campaign, startCampaign }) {
           {pack.missions.map((m, i) => (
             <div key={i} role="button" tabIndex={0} onClick={() => go(pack.id, i)} style={{ ...cd, padding: 12, marginBottom: 8, cursor: "pointer", display: "flex", alignItems: "center", gap: 10 }}>
               <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontSize: 11, color: "var(--muted)", fontFamily: "'Rajdhani', sans-serif", letterSpacing: "0.12em", textTransform: "uppercase" }}>{missionLabel(m)}</div>
-                <div style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif" }}>{m.name}</div>
+                <div style={{ fontSize: 11, color: "var(--muted)", fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.12em", textTransform: "uppercase" }}>{missionLabel(m)}</div>
+                <div style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>{m.name}</div>
                 <div style={{ ...mu, fontSize: 13, marginTop: 2 }}>{m.summary}</div>
               </div>
               <span style={bg(modeColor(m.mode))}>{m.mode}</span>
@@ -525,8 +525,8 @@ function Missions({ campaign, startCampaign }) {
       {mission && (
         <div>
           {back(pack.name, () => go(pack.id, null))}
-          <div style={{ fontSize: 11, color: "var(--muted)", fontFamily: "'Rajdhani', sans-serif", letterSpacing: "0.12em", textTransform: "uppercase" }}>{pack.name} {"·"} {missionLabel(mission)}</div>
-          <div style={{ fontSize: 24, fontWeight: 700, color: "var(--accent)", fontFamily: "'Rajdhani', sans-serif", letterSpacing: "0.04em" }}>{mission.name}</div>
+          <div style={{ fontSize: 11, color: "var(--muted)", fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.12em", textTransform: "uppercase" }}>{pack.name} {"·"} {missionLabel(mission)}</div>
+          <div style={{ fontSize: 21, fontWeight: 700, color: "var(--accent)", fontFamily: TITLE_FONT, letterSpacing: "0.02em" }}>{mission.name}</div>
           <div style={{ display: "flex", gap: 4, flexWrap: "wrap", margin: "6px 0 8px" }}><span style={bg(modeColor(mission.mode))}>{mission.mode}</span></div>
           <p style={mu}>{mission.summary}</p>
 

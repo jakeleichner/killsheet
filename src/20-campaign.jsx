@@ -169,8 +169,8 @@ function CampaignMap({ c, selected, onTap, labels }) {
           <g key={n} role="button" tabIndex={0} aria-label={"Hex " + n + ", " + kind + (explored && h.loc ? ", " + CTE_RULES[h.loc].name : "")} onClick={() => onTap(n)} style={{ cursor: "pointer" }}>
             <polygon points={corners(x, y)} fill={fill} stroke={selected === n ? "#C9772E" : label ? "#FFB627" : "#5A6273"} strokeWidth={selected === n ? 3 : label ? 2 : 1} strokeDasharray={label && selected !== n ? "4 3" : undefined} />
             {kind === "tomb" && <polygon points={corners(x, y).split(" ").map(p => { const [px, py] = p.split(",").map(Number); return (x + (px - x) * 0.8).toFixed(1) + "," + (y + (py - y) * 0.8).toFixed(1); }).join(" ")} fill="none" stroke="#5E7A8C" strokeWidth="1" strokeDasharray="2 2" />}
-            <text x={x} y={y - 9} textAnchor="middle" fontSize="12" fontWeight="700" fill={kind === "blocked" ? "#5A6273" : "#F1F2F5"} fontFamily="Rajdhani, sans-serif">{String(n).padStart(2, "0")}</text>
-            {label && <text x={x} y={y + 7} textAnchor="middle" fontSize="11" fontWeight="700" fill="#FFB627" fontFamily="Rajdhani, sans-serif">{label}</text>}
+            <text x={x} y={y - 9} textAnchor="middle" fontSize="12" fontWeight="700" fill={kind === "blocked" ? "#5A6273" : "#F1F2F5"} fontFamily="'Barlow Condensed', sans-serif">{String(n).padStart(2, "0")}</text>
+            {label && <text x={x} y={y + 7} textAnchor="middle" fontSize="11" fontWeight="700" fill="#FFB627" fontFamily="'Barlow Condensed', sans-serif">{label}</text>}
             {n === c.base && <path d={`M${x - 23} ${y + 5}v-12l9 3-9 3`} fill="#FFB627" stroke="#FFB627" strokeWidth="1.5" strokeLinejoin="round" />}
             {c.camps.includes(n) && <path d={`M${x - 23} ${y + 5}v-12l9 3-9 3`} fill="var(--accent)" stroke="var(--accent)" strokeWidth="1.5" strokeLinejoin="round" />}
             {(opp.base || opp.camp) && <path d={`M${x + 14} ${y + 5}v-12l9 3-9 3`} fill="#E0664A" stroke="#E0664A" strokeWidth="1.5" strokeLinejoin="round" />}
@@ -192,7 +192,7 @@ class CampaignBoundary extends React.Component {
     if (!this.state.failed) return this.props.children;
     return (
       <div style={{ ...cd, padding: 14, borderLeft: "3px solid #E0664A" }}>
-        <div style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif" }}>The campaign card hit a problem</div>
+        <div style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>The campaign card hit a problem</div>
         <div style={{ ...mu, fontSize: 13, marginTop: 4 }}>Your campaign is still saved. Try again, and if it keeps happening, back up from the ⋯ menu and let us know.</div>
         <button onClick={() => this.setState({ failed: false })} style={{ ...bs("var(--muted)"), marginTop: 8, padding: "8px 14px", fontSize: 13 }}>Try again</button>
       </div>
@@ -220,11 +220,11 @@ function CampaignCard({ c, setC, mobile, f, showToast, playing }) {
   const here = c.hexes[c.at] || {};
   const hereRule = here.loc ? CTE_RULES[here.loc] : null;
   const phases = [["move", "Move"], ["battle", "Battle"], ["action", "Action"], ["threat", "Threat"]];
-  const chip = { fontSize: 13, padding: "4px 10px", borderRadius: 6, background: "var(--raised)", color: "var(--text2)", fontFamily: "'Rajdhani', sans-serif", fontWeight: 700 };
+  const chip = { fontSize: 13, padding: "4px 10px", borderRadius: 6, background: "var(--raised)", color: "var(--text2)", fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700 };
   const btn = (color, on = true) => ({ ...bs(color), padding: "8px 12px", fontSize: 13, opacity: on ? 1 : 0.4, cursor: on ? "pointer" : "not-allowed" });
   const ruleBox = (code) => code && CTE_RULES[code] ? (
     <div style={{ marginTop: 6, padding: "8px 10px", borderRadius: 6, background: "var(--bg)", borderLeft: "3px solid " + (code[1] === "C" ? "var(--blue)" : "var(--accent)") }}>
-      <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif" }}>{CTE_RULES[code].name}</div>
+      <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>{CTE_RULES[code].name}</div>
       <div style={{ fontSize: 13, color: "var(--text2)", lineHeight: 1.5 }}>{CTE_RULES[code].text}</div>
     </div>
   ) : null;
@@ -314,7 +314,7 @@ function CampaignCard({ c, setC, mobile, f, showToast, playing }) {
     return (
       <div className="ks-appear" style={{ ...cd, padding: 14, borderLeft: "3px solid var(--blue)" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <div style={{ flex: 1, fontSize: 18, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif" }}>New Ctesiphus Expedition</div>
+          <div style={{ flex: 1, fontSize: 18, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>New Ctesiphus Expedition</div>
           <button onClick={() => setC(null)} style={btn("var(--muted)")}>Cancel</button>
         </div>
         <div style={{ ...h3, margin: "12px 0 6px" }}>How you're playing</div>
@@ -344,7 +344,7 @@ function CampaignCard({ c, setC, mobile, f, showToast, playing }) {
     <div className="ks-appear" style={{ ...cd, padding: 0, overflow: "hidden", borderLeft: "3px solid var(--blue)" }}>
       <div role="button" tabIndex={0} aria-expanded={open} onClick={() => setOpen(!open)} style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 12px", cursor: "pointer" }}>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif" }}>Ctesiphus Expedition {c.phase === "over" ? "· finished" : "· round " + c.round + " · " + (phases.find(p => p[0] === c.phase) || ["", ""])[1]}</div>
+          <div style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>Ctesiphus Expedition {c.phase === "over" ? "· finished" : "· round " + c.round + " · " + (phases.find(p => p[0] === c.phase) || ["", ""])[1]}</div>
           <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 4 }}>
             <span style={chip}>{cpTotal} CP</span>
             <span style={chip}>{c.sp}/10 SP</span>
@@ -358,7 +358,7 @@ function CampaignCard({ c, setC, mobile, f, showToast, playing }) {
         <div style={{ padding: "0 12px 12px" }}>
           {c.phase !== "over" && (
             <div style={{ display: "flex", gap: 4, marginBottom: 10 }}>
-              {phases.map(([id, label]) => <div key={id} style={{ flex: 1, textAlign: "center", padding: "6px 0", borderRadius: 4, fontSize: 12, fontWeight: 700, fontFamily: "'Rajdhani', sans-serif", letterSpacing: "0.06em", background: c.phase === id ? "color-mix(in srgb, var(--blue) 15%, transparent)" : "var(--card)", color: c.phase === id ? "var(--text)" : "var(--muted2)", border: "1px solid " + (c.phase === id ? "var(--blue)" : "var(--raised)") }}>{label}</div>)}
+              {phases.map(([id, label]) => <div key={id} style={{ flex: 1, textAlign: "center", padding: "6px 0", borderRadius: 4, fontSize: 12, fontWeight: 700, fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.06em", background: c.phase === id ? "color-mix(in srgb, var(--blue) 15%, transparent)" : "var(--card)", color: c.phase === id ? "var(--text)" : "var(--muted2)", border: "1px solid " + (c.phase === id ? "var(--blue)" : "var(--raised)") }}>{label}</div>)}
             </div>
           )}
 
@@ -448,12 +448,12 @@ function CampaignCard({ c, setC, mobile, f, showToast, playing }) {
 
           {c.phase === "over" && (
             <div>
-              <div style={{ fontSize: 16, fontWeight: 700, color: c.mode === "solo" ? (cpTotal >= 10 ? "#5A9C3A" : "#E0664A") : "var(--text)", fontFamily: "'Rajdhani', sans-serif" }}>
+              <div style={{ fontSize: 16, fontWeight: 700, color: c.mode === "solo" ? (cpTotal >= 10 ? "#5A9C3A" : "#E0664A") : "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>
                 {c.mode === "solo" ? (cpTotal >= 10 ? "Expedition succeeded with " + cpTotal + " Campaign points." : "The expedition withdrew with " + cpTotal + " Campaign points (10 needed).") : "Campaign over: " + cpTotal + " Campaign points. Compare with your group for Warlord and the other titles."}
               </div>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))", gap: 6, marginTop: 8 }}>
                 {[["Pioneer", "SP spent", c.stats.spent], ["Explorer", "Hexes explored", c.stats.explored], ["Trooper", "Games played", c.stats.played], ["Warrior", "Games won", c.stats.won], ["Headhunter", "Enemies taken out", c.stats.incap]].map(([t, l, v]) => (
-                  <div key={t} style={{ background: "var(--bg)", borderRadius: 6, padding: "8px 10px" }}><div style={{ fontSize: 12, color: "var(--muted)" }}>{t}: {l}</div><div style={{ fontSize: 20, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif" }}>{v}</div></div>
+                  <div key={t} style={{ background: "var(--bg)", borderRadius: 6, padding: "8px 10px" }}><div style={{ fontSize: 12, color: "var(--muted)" }}>{t}: {l}</div><div style={{ fontSize: 20, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>{v}</div></div>
                 ))}
               </div>
               <button onClick={() => setC(null)} style={{ ...btn("var(--muted)"), marginTop: 10 }}>Close the campaign</button>
@@ -476,7 +476,7 @@ function CampaignCard({ c, setC, mobile, f, showToast, playing }) {
           {sel != null && (
             <div className="ks-appear" style={{ marginTop: 10, padding: 10, borderRadius: 6, background: "var(--bg)", border: "1px solid var(--raised)" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <div style={{ flex: 1, fontSize: 15, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif" }}>Hex {sel} {"·"} {kind === "blocked" ? "Blocked" : kind === "tomb" ? "Tomb" : "Surface"}{sel === c.base ? " · your base" : c.camps.includes(sel) ? " · your camp" : ""}</div>
+                <div style={{ flex: 1, fontSize: 15, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>Hex {sel} {"·"} {kind === "blocked" ? "Blocked" : kind === "tomb" ? "Tomb" : "Surface"}{sel === c.base ? " · your base" : c.camps.includes(sel) ? " · your camp" : ""}</div>
                 <button onClick={() => setSel(null)} aria-label="Close hex" style={{ background: "none", border: "none", color: "var(--muted)", cursor: "pointer", width: 36, height: 36, display: "flex", alignItems: "center", justifyContent: "center" }}><Icon name="x" size={18} /></button>
               </div>
               {hex.loc ? <div>{ruleBox(hex.loc)}{ruleBox(hex.cond)}</div> : sel !== c.base && kind !== "blocked" && <div style={{ ...mu, fontSize: 13 }}>Not explored yet.</div>}

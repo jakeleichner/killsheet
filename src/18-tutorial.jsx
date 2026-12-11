@@ -180,8 +180,8 @@ function OrderGrid() {
       </div>
     );
   };
-  const head = (t) => <div style={{ fontSize: 12, fontWeight: 700, color: "var(--muted)", textAlign: "center", fontFamily: "'Rajdhani', sans-serif", letterSpacing: "0.06em" }}>{t}</div>;
-  const rowHead = (t, col) => <div style={{ fontSize: 14, fontWeight: 700, color: col, fontFamily: "'Rajdhani', sans-serif", alignSelf: "center" }}>{t}</div>;
+  const head = (t) => <div style={{ fontSize: 12, fontWeight: 700, color: "var(--muted)", textAlign: "center", fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.06em" }}>{t}</div>;
+  const rowHead = (t, col) => <div style={{ fontSize: 14, fontWeight: 700, color: col, fontFamily: "'Barlow Condensed', sans-serif", alignSelf: "center" }}>{t}</div>;
   return (
     <div role="img" aria-label="An Engage operative can be shot whenever it's visible. A Conceal operative can't be shot while it's in cover, but can be shot in the open." style={{ display: "grid", gridTemplateColumns: "58px 1fr 1fr", gap: 6, marginBottom: 12, maxWidth: 520 }}>
       <div />{head("In the open")}{head("In cover")}
@@ -240,8 +240,8 @@ function Tutorial({ onExit }) {
     return (
       <div style={{ ...cd, padding: "10px 12px", marginBottom: 8, borderLeft: "3px solid " + col, opacity: w <= 0 ? 0.5 : 1 }}>
         <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
-          <span style={{ flex: 1, minWidth: 0, fontSize: 15, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif", textDecoration: w <= 0 ? "line-through" : "none" }}>{u.name}</span>
-          <span style={{ fontSize: 15, fontWeight: 700, color: w <= 0 ? "#B8341C" : w < u.wounds / 2 ? "var(--gold)" : col, fontFamily: "'Rajdhani', sans-serif" }}>{Math.max(0, w)}/{u.wounds}W</span>
+          <span style={{ flex: 1, minWidth: 0, fontSize: 15, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif", textDecoration: w <= 0 ? "line-through" : "none" }}>{u.name}</span>
+          <span style={{ fontSize: 15, fontWeight: 700, color: w <= 0 ? "#B8341C" : w < u.wounds / 2 ? "var(--gold)" : col, fontFamily: "'Barlow Condensed', sans-serif" }}>{Math.max(0, w)}/{u.wounds}W</span>
         </div>
         <div style={{ fontSize: 13, color: "var(--muted)", marginTop: 2 }}>APL {u.apl} {"·"} Move {u.move} {"·"} Save {u.save} {"·"} {u.weapon}</div>
         <div style={{ height: 4, background: "var(--bg)", borderRadius: 2, marginTop: 6 }}><div style={{ height: 4, width: pct + "%", background: col, borderRadius: 2, transition: "width 0.4s" }} /></div>
@@ -317,7 +317,7 @@ function Tutorial({ onExit }) {
             <React.Fragment key={t}>
               {i > 0 && <div style={{ alignSelf: "center", color: "var(--muted)" }}><Fwd /></div>}
               <div style={{ flex: 1, background: al(col, "14"), border: "1px solid " + col, borderRadius: 6, padding: "8px 10px" }}>
-                <div style={{ fontSize: 14, fontWeight: 700, color: col, fontFamily: "'Rajdhani', sans-serif" }}>{t}</div>
+                <div style={{ fontSize: 14, fontWeight: 700, color: col, fontFamily: "'Barlow Condensed', sans-serif" }}>{t}</div>
                 <div style={{ fontSize: 12, color: "var(--text2)", lineHeight: 1.4 }}>{s}</div>
               </div>
             </React.Fragment>
@@ -381,7 +381,7 @@ function Tutorial({ onExit }) {
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 12 }}>
           {[["engage", "Engage", "#C9772E", "Can Shoot. Can be shot whenever he's visible."], ["conceal", "Conceal", "#6B9BF7", "Can't be shot behind the wall. Can't Shoot."]].map(([id, label, col, txt]) => (
             <button key={id} onClick={() => setOrder(id)} style={{ textAlign: "left", padding: 12, borderRadius: 6, cursor: "pointer", border: "2px solid " + (order === id ? col : "var(--line)"), background: order === id ? al(col, "18") : "var(--card)" }}>
-              <div style={{ fontSize: 16, fontWeight: 700, color: col, fontFamily: "'Rajdhani', sans-serif" }}>{label}</div>
+              <div style={{ fontSize: 16, fontWeight: 700, color: col, fontFamily: "'Barlow Condensed', sans-serif" }}>{label}</div>
               <div style={{ fontSize: 13, color: "var(--text2)", lineHeight: 1.5, marginTop: 2 }}>{txt}</div>
             </button>
           ))}
@@ -529,7 +529,7 @@ function Tutorial({ onExit }) {
     <div style={{ maxWidth: 760, margin: "0 auto", padding: "20px 16px" }}>
       {onExit && <button onClick={onExit} style={{ ...bs("var(--muted)"), padding: "6px 12px", fontSize: 12, marginBottom: 12 }}><Back /> Rules</button>}
       <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-        <div style={{ flex: 1, fontSize: 22, fontWeight: 700, color: "var(--accent)", fontFamily: "'Rajdhani', sans-serif", letterSpacing: "0.04em" }}>Tutorial</div>
+        <div style={{ flex: 1, fontSize: 20, fontWeight: 700, color: "var(--accent)", fontFamily: TITLE_FONT, letterSpacing: "0.02em" }}>Tutorial</div>
         {step > 0 && <button onClick={restart} style={{ ...bs("var(--muted)"), padding: "8px 12px", fontSize: 12, display: "inline-flex", alignItems: "center", gap: 6 }}><Icon name="reset" size={13} /> Restart</button>}
       </div>
       <p style={{ ...mu, marginBottom: 12 }}>One turning point against a bot, with real datacards. You roll the dice. <button className="link-btn" onClick={() => { setPart(2); window.scrollTo(0, 0); }} style={{ background: "none", border: "none", padding: 0, color: "var(--accent)", cursor: "pointer", textDecoration: "underline", font: "inherit" }}>Part 2: objectives, scoring and ploys</button></p>
@@ -541,7 +541,7 @@ function Tutorial({ onExit }) {
           <span style={bg(pc)}>{phase === "Intro" ? "Tutorial" : phase + " phase"}</span>
           <span style={{ fontSize: 13, color: "var(--muted)" }}>Step {step + 1} of {TUT_STEPS.length}</span>
         </div>
-        <div style={{ fontSize: 24, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif", letterSpacing: "0.02em", marginBottom: 12 }}>{TUT_STEPS[step][1]}</div>
+        <div style={{ fontSize: 21, fontWeight: 700, color: "var(--text)", fontFamily: TITLE_FONT, letterSpacing: "0.02em", marginBottom: 12 }}>{TUT_STEPS[step][1]}</div>
         {body[step]()}
       </div>
       {step > 0 && step < TUT_STEPS.length - 1 && <button onClick={() => go(step - 1)} className="link-btn" style={{ background: "none", border: "none", color: "var(--muted)", cursor: "pointer", fontSize: 13, marginTop: 10, padding: 0 }}><Back /> Back a step</button>}
@@ -677,7 +677,7 @@ function TutorialPart2({ onExit, onPart1 }) {
           <div>
             <ObjScene markers={[{ label: "A", ids: q }]} />
             <div style={{ fontSize: 13, color: "var(--muted)", marginBottom: 8 }}>{q.map(k => TUT2_OPS[k].name + " (APL " + TUT2_OPS[k].apl + ")").join(", ")}</div>
-            <div style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", marginBottom: 8, fontFamily: "'Rajdhani', sans-serif" }}>Question {quiz.i + 1} of {TUT2_QUIZ.length}: who controls it?</div>
+            <div style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", marginBottom: 8, fontFamily: "'Barlow Condensed', sans-serif" }}>Question {quiz.i + 1} of {TUT2_QUIZ.length}: who controls it?</div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 8, marginBottom: 10 }}>
               {[["you", "You", "#5A9C3A"], ["them", "The bot", "#D0573A"], ["nobody", "Nobody", "var(--muted)"]].map(([k, label, col]) => (
                 <button key={k} disabled={!!quiz.pick} onClick={() => setQuiz(x => ({ ...x, pick: k, right: x.right + (k === qc.who ? 1 : 0) }))} style={{ ...bs(col), padding: "10px 8px", fontSize: 14, background: quiz.pick === k ? al(col, "20") : "transparent", opacity: quiz.pick && quiz.pick !== k ? 0.5 : 1 }}>{label}</button>
@@ -773,7 +773,7 @@ function TutorialPart2({ onExit, onPart1 }) {
     <div style={{ maxWidth: 760, margin: "0 auto", padding: "20px 16px" }}>
       {onExit && <button onClick={onExit} style={{ ...bs("var(--muted)"), padding: "6px 12px", fontSize: 12, marginBottom: 12 }}><Back /> Rules</button>}
       <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-        <div style={{ flex: 1, fontSize: 22, fontWeight: 700, color: "var(--accent)", fontFamily: "'Rajdhani', sans-serif", letterSpacing: "0.04em" }}>Tutorial, part 2</div>
+        <div style={{ flex: 1, fontSize: 20, fontWeight: 700, color: "var(--accent)", fontFamily: TITLE_FONT, letterSpacing: "0.02em" }}>Tutorial, part 2</div>
         {step > 0 && <button onClick={restart} style={{ ...bs("var(--muted)"), padding: "8px 12px", fontSize: 12, display: "inline-flex", alignItems: "center", gap: 6 }}><Icon name="reset" size={13} /> Restart</button>}
       </div>
       <p style={{ ...mu, marginBottom: 12 }}>Objectives, scoring and ploys. <button className="link-btn" onClick={onPart1} style={{ background: "none", border: "none", padding: 0, color: "var(--accent)", cursor: "pointer", textDecoration: "underline", font: "inherit" }}>Part 1: a turning point</button></p>
@@ -785,7 +785,7 @@ function TutorialPart2({ onExit, onPart1 }) {
           <span style={bg(pc)}>{phase === "Intro" ? "Tutorial" : phase + " phase"}</span>
           <span style={{ fontSize: 13, color: "var(--muted)" }}>Step {step + 1} of {TUT2_STEPS.length}</span>
         </div>
-        <div style={{ fontSize: 24, fontWeight: 700, color: "var(--text)", fontFamily: "'Rajdhani', sans-serif", letterSpacing: "0.02em", marginBottom: 12 }}>{TUT2_STEPS[step][1]}</div>
+        <div style={{ fontSize: 21, fontWeight: 700, color: "var(--text)", fontFamily: TITLE_FONT, letterSpacing: "0.02em", marginBottom: 12 }}>{TUT2_STEPS[step][1]}</div>
         {body[step]()}
       </div>
       {step > 0 && step < TUT2_STEPS.length - 1 && <button onClick={() => go(step - 1)} className="link-btn" style={{ background: "none", border: "none", color: "var(--muted)", cursor: "pointer", fontSize: 13, marginTop: 10, padding: 0 }}>Back a step</button>}
