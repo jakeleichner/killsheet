@@ -8825,13 +8825,13 @@ const SOUND_LIST = [
   { group: "Game moments", n: 26, id: "down", name: "Operative down", eg: "An operative is incapacitated" },
   { group: "Game moments", n: 27, id: "versus", name: "Versus", eg: "The attack screen opens" },
 ];
-// How loud each sound plays, so they come out about even (set from the self-test's loudness readings). Keyed by
+// How loud each sound plays, so they come out about even (set from the self-test's loudness readings; save is held at 1.7 so its peaks stay under SOUND_MAX_PEAK). Keyed by
 // recipe and variant.
 const SOUND_TRIM = {
   bolt: 0.41, auto: 0.53, slug: 0.56, shotgun: 0.4, sniper: 0.69, las: 0.45, plasma: 0.45, melta: 0.58, flame: 0.75,
   grenade: 0.45, "grenade:krak": 0.45, blast: 0.41, electric: 0.59, psychic: 0.56,
   blade: 0.53, "blade:power": 0.52, chain: 0.54, "chain:power": 0.5, heavy: 0.34, "heavy:power": 0.35, "heavy:light": 0.39,
-  hit: 0.36, crit: 0.35, save: 1.9, block: 0.82, hot: 0.58, down: 0.32, versus: 0.34,
+  hit: 0.36, crit: 0.35, save: 1.7, block: 0.82, hot: 0.58, down: 0.32, versus: 0.34,
 };
 const soundTrim = (id, o) => {
   const v = o && (o.krak ? "krak" : o.light ? "light" : o.power ? "power" : "");
