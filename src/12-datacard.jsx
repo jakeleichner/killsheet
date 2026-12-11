@@ -56,7 +56,7 @@ function UsePips({ label, used, max, onSet }) {
   );
 }
 
-const ORDER_STYLE = { engage: { label: "Engage", color: "#C9772E" }, conceal: { label: "Conceal", color: "#6B9BF7" } };
+const ORDER_STYLE = { engage: { label: "Engage", color: "#C4682F" }, conceal: { label: "Conceal", color: "var(--blue)" } };
 function OrderChip({ order, onToggle }) {
   const o = ORDER_STYLE[order] || ORDER_STYLE.conceal;
   return (
@@ -111,7 +111,7 @@ function GameRecap({ recap }) {
         <table style={{ borderCollapse: "collapse", fontSize: 13 }}>
           <thead><tr><th />{recap.vp.map(v => <th key={v.tp} style={{ ...cell, color: "var(--muted)", fontSize: 12 }}>TP{v.tp}</th>)}<th style={{ ...cell, color: "var(--muted)", fontSize: 12 }}>Total</th></tr></thead>
           <tbody>
-            {[["you", "You", "#5A9C3A"], ["them", "Them", "#E0664A"]].map(([k, label, col]) => (
+            {[["you", "You", "#8DAA5E"], ["them", "Them", "#C9603F"]].map(([k, label, col]) => (
               <tr key={k} style={{ borderTop: "1px solid var(--raised)" }}>
                 <td style={{ ...cell, textAlign: "left", color: col, paddingLeft: 0 }}>{label}</td>
                 {recap.vp.map(v => <td key={v.tp} style={{ ...cell, color: v[k] ? "var(--text)" : "var(--dim)" }}>{sign(v[k])}</td>)}
@@ -125,7 +125,7 @@ function GameRecap({ recap }) {
       {recap.kills.length ? recap.kills.map((x, i) => (
         <div key={i} style={{ fontSize: 13, color: "var(--text2)", padding: "2px 0", display: "flex", gap: 6, alignItems: "baseline" }}>
           <span style={{ fontSize: 11, color: "var(--muted)", fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, minWidth: 28 }}>TP{x.tp}</span>
-          <span><span style={{ color: x.theirs ? "#5A9C3A" : "#E0664A", fontWeight: 600 }}>{x.theirs ? "Their " : "Your "}{x.target}</span>{x.by ? ", by " + x.by : ""}</span>
+          <span><span style={{ color: x.theirs ? "#8DAA5E" : "#C9603F", fontWeight: 600 }}>{x.theirs ? "Their " : "Your "}{x.target}</span>{x.by ? ", by " + x.by : ""}</span>
         </div>
       )) : <div style={{ fontSize: 13, color: "var(--muted)" }}>Nobody was taken out.</div>}
       {(best.you || best.them) && <div style={{ ...h3, margin: "10px 0 4px" }}>Most damage dealt</div>}
@@ -238,7 +238,7 @@ function Datacard({ side, op, preview, onRename, photo, onPhoto, onRemovePhoto, 
   const mobile = isMobile || narrow;
   const readyChip = onActivate ? (
     <button onClick={(e) => { e.stopPropagation(); onActivate(); }} title={isActivated ? "Expended: tap to mark ready" : "Ready: tap once it has activated"}
-                style={{ flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 4, padding: "4px 8px", borderRadius: 4, cursor: "pointer", fontFamily: DS.fontDisplay, fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", border: "1px solid " + (isActivated ? "#5A9C3A" : "color-mix(in srgb, var(--muted) 44%, transparent)"), background: isActivated ? "#5A9C3A25" : "transparent", color: isActivated ? "#7CC05C" : "var(--text2)" }}>
+                style={{ flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 4, padding: "4px 8px", borderRadius: 4, cursor: "pointer", fontFamily: DS.fontDisplay, fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", border: "1px solid " + (isActivated ? "#5A9C3A" : "color-mix(in srgb, var(--muted) 44%, transparent)"), background: isActivated ? "#5A9C3A25" : "transparent", color: isActivated ? "#8DAA5E" : "var(--text2)" }}>
                 {isActivated && <Icon name="check" size={12} />}{isActivated ? "Expended" : "Ready"}
               </button>
   ) : null;

@@ -88,8 +88,8 @@ function FeedbackForm({ onClose, tab, error }) {
             <input id="ks-fb-contact" value={contact} maxLength={200} onChange={e => setContact(e.target.value)} placeholder="Email or Reddit name" autoComplete="email" style={field} />
             <input aria-hidden="true" tabIndex={-1} autoComplete="off" value={trap} onChange={e => setTrap(e.target.value)} name="website" style={{ position: "absolute", left: -9999, width: 1, height: 1, opacity: 0 }} />
             <p style={{ ...mu, fontSize: 12, margin: "8px 0 12px" }}>Sent with it: the KillSheet version, your device type and screen size{error ? ", and the error" : ""}. Nothing else.</p>
-            {state === "failed" && <p role="alert" style={{ fontSize: 13, color: "#E0664A", margin: "0 0 10px" }}>Couldn't send it. Check your connection and try again.</p>}
-            {state === "busy" && <p role="alert" style={{ fontSize: 13, color: "#E0664A", margin: "0 0 10px" }}>That's a lot of messages in a short time. Try again in an hour.</p>}
+            {state === "failed" && <p role="alert" style={{ fontSize: 13, color: "#C9603F", margin: "0 0 10px" }}>Couldn't send it. Check your connection and try again.</p>}
+            {state === "busy" && <p role="alert" style={{ fontSize: 13, color: "#C9603F", margin: "0 0 10px" }}>That's a lot of messages in a short time. Try again in an hour.</p>}
             <button onClick={send} disabled={!message.trim() || state === "sending"} style={{ ...bs("var(--accent)"), padding: "10px 18px", fontSize: 14, opacity: !message.trim() || state === "sending" ? 0.5 : 1 }}>{state === "sending" ? "Sending..." : "Send"}</button>
           </>
         )}
@@ -133,15 +133,15 @@ function AdminPage({ onClose }) {
         {note && <p role="status" style={{ ...mu, fontSize: 14, margin: "0 0 10px" }}>{note}</p>}
         {items && items.length === 0 && <p style={{ ...mu, fontSize: 14 }}>No messages.</p>}
         {items && items.map(m => (
-          <div key={m.id} data-feedback={m.id} style={{ ...cd, padding: 12, marginBottom: 8, ...tint((m.kind === "problem" || m.kind === "crash" ? "#E0664A" : m.kind === "idea" ? "var(--blue)" : "var(--line)"))}}>
+          <div key={m.id} data-feedback={m.id} style={{ ...cd, padding: 12, marginBottom: 8, ...tint((m.kind === "problem" || m.kind === "crash" ? "#C9603F" : m.kind === "idea" ? "var(--blue)" : "var(--line)"))}}>
             <div style={{ display: "flex", gap: 8, alignItems: "baseline", flexWrap: "wrap" }}>
               <span style={{ fontSize: 12, fontWeight: 700, color: "var(--text2)", textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: "'Barlow Condensed', sans-serif" }}>{kindLabel[m.kind] || m.kind}</span>
               <span style={{ fontSize: 12, color: "var(--muted)", flex: 1 }}>{new Date(m.created_at).toLocaleString()}</span>
-              <button onClick={() => remove(m)} style={{ ...bs("#E0664A"), padding: "4px 10px", fontSize: 12 }}>Delete</button>
+              <button onClick={() => remove(m)} style={{ ...bs("#C9603F"), padding: "4px 10px", fontSize: 12 }}>Delete</button>
             </div>
             <div style={{ fontSize: 15, lineHeight: 1.5, margin: "6px 0", whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{m.message}</div>
             {m.contact && <div style={{ fontSize: 13, color: "var(--text2)", overflowWrap: "anywhere" }}>Reply to: {m.contact}</div>}
-            {m.error && <div style={{ fontSize: 12, color: "#E0664A", marginTop: 4, overflowWrap: "anywhere" }}>Error: {m.error}</div>}
+            {m.error && <div style={{ fontSize: 12, color: "#C9603F", marginTop: 4, overflowWrap: "anywhere" }}>Error: {m.error}</div>}
             <div style={{ fontSize: 12, color: "var(--muted)", marginTop: 4 }}>{[m.device, m.screen, m.tab && "tab: " + m.tab, m.version && "version " + m.version].filter(Boolean).join(" · ")}</div>
           </div>
         ))}

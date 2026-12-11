@@ -88,7 +88,7 @@ function TutMap({ scene, hp }) {
 // Engage vs Conceal, in the open vs in cover. Used by the tutorial and by Rules (Orders, Cover).
 // ── Rule diagrams (Rules tab, shown when a rule is opened): two small panels each, one where the rule applies and one
 // where it doesn't. Top-down unless noted. Red: an enemy. Blue: your operative. 1" is 16 units. ──
-const DG = { enemy: "#D0573A", mine: "#6B9BF7", inch: 16 };
+const DG = { enemy: "#D0573A", mine: "#8AA3BE", inch: 16 };
 const dgBase = (x, y, col) => <circle cx={x} cy={y} r="6" fill={al(col, "40")} stroke={col} strokeWidth="1.5" />;
 const dgRing = (x, y) => <circle cx={x} cy={y} r={6 + DG.inch} fill="none" stroke="var(--muted2)" strokeWidth="1" strokeDasharray="2 2" />;
 const dgLine = (x1, y1, x2, y2, col) => <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={col || "var(--gold)"} strokeWidth="1.5" strokeDasharray="4 3" />;
@@ -164,7 +164,7 @@ const RULE_DIAGRAMS = {
 
 function OrderGrid() {
   const cell = (order, cover) => {
-    const col = order === "engage" ? "#C9772E" : "#6B9BF7";
+    const col = order === "engage" ? "#C4682F" : "#8AA3BE";
     const safe = order === "conceal" && cover;
     return (
       <div style={{ background: "var(--bg)", border: "1px solid " + (safe ? "var(--blue)" : "var(--raised)"), borderRadius: 6, padding: "6px 6px 8px" }}>
@@ -185,7 +185,7 @@ function OrderGrid() {
   return (
     <div role="img" aria-label="An Engage operative can be shot whenever it's visible. A Conceal operative can't be shot while it's in cover, but can be shot in the open." style={{ display: "grid", gridTemplateColumns: "58px 1fr 1fr", gap: 6, marginBottom: 12, maxWidth: 520 }}>
       <div />{head("In the open")}{head("In cover")}
-      {rowHead("Engage", "#C9772E")}{cell("engage", false)}{cell("engage", true)}
+      {rowHead("Engage", "#C4682F")}{cell("engage", false)}{cell("engage", true)}
       {rowHead("Conceal", "var(--blue)")}{cell("conceal", false)}{cell("conceal", true)}
       <div /><div style={{ gridColumn: "span 2", fontSize: 12, color: "var(--muted)" }}>Left: an enemy shooting. Right: your operative.</div>
     </div>
@@ -379,7 +379,7 @@ function Tutorial({ onExit }) {
         <TutMap scene={order === "engage" ? "move" : "start"} hp={hp} />
         <Say>You activate your <B color="#5A9C3A">Sergeant</B>. He's behind a wall, and the Kommando Boy is out in the open. Pick his order:</Say>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 12 }}>
-          {[["engage", "Engage", "#C9772E", "Can Shoot. Can be shot whenever he's visible."], ["conceal", "Conceal", "#6B9BF7", "Can't be shot behind the wall. Can't Shoot."]].map(([id, label, col, txt]) => (
+          {[["engage", "Engage", "#C4682F", "Can Shoot. Can be shot whenever he's visible."], ["conceal", "Conceal", "#8AA3BE", "Can't be shot behind the wall. Can't Shoot."]].map(([id, label, col, txt]) => (
             <button key={id} onClick={() => setOrder(id)} style={{ textAlign: "left", padding: 12, borderRadius: 6, cursor: "pointer", border: "2px solid " + (order === id ? col : "var(--line)"), background: order === id ? al(col, "18") : "var(--card)" }}>
               <div style={{ fontSize: 16, fontWeight: 700, color: col, fontFamily: "'Barlow Condensed', sans-serif" }}>{label}</div>
               <div style={{ fontSize: 13, color: "var(--text2)", lineHeight: 1.5, marginTop: 2 }}>{txt}</div>

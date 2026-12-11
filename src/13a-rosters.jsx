@@ -6,7 +6,7 @@
 function SavedRosterLibrary({ rosters, games, menuId, setMenuId, onPlay, onEdit, onRename, onCopy, onDelete, locked, onView }) {
   const [gamesOf, setGamesOf] = useState(null);
   if (!rosters.length) return null;
-  const resColor = { win: "#5A9C3A", loss: "#E0664A", draw: "var(--gold)" };
+  const resColor = { win: "#8DAA5E", loss: "#C9603F", draw: "var(--gold)" };
   const small = { ...bs("var(--muted)"), padding: "5px 10px", fontSize: 11 };
   return (
     <div id="ks-saved-rosters" style={{ marginBottom: 12 }}>
@@ -51,7 +51,7 @@ function SavedRosterLibrary({ rosters, games, menuId, setMenuId, onPlay, onEdit,
               <div style={{ display: "flex", gap: 6, marginTop: 8, flexWrap: "wrap" }}>
                 <button onClick={() => onRename(r)} style={small}>Rename</button>
                 <button onClick={() => onCopy(r)} style={small}>Copy code</button>
-                <button onClick={() => onDelete(r)} style={{ ...small, color: "#E0664A", borderColor: "#B8341C60" }}>Delete</button>
+                <button onClick={() => onDelete(r)} style={{ ...small, color: "#C9603F", borderColor: "#B8341C60" }}>Delete</button>
               </div>
             )}
           </div>
@@ -69,7 +69,7 @@ function GameHistoryCard({ games, rosters, open, setOpen, openGame, setOpenGame,
   const tally = (games) => games.reduce((t, g) => ({ ...t, [g.result]: t[g.result] + 1 }), { win: 0, loss: 0, draw: 0 });
   const all = tally(games);
   const byTeam = Object.values(games.reduce((m, g) => { (m[g.f] = m[g.f] || { f: g.f, team: g.team, games: [] }).games.push(g); return m; }, {})).sort((a, b) => b.games.length - a.games.length);
-  const resColor = { win: "#5A9C3A", loss: "#E0664A", draw: "var(--gold)" };
+  const resColor = { win: "#8DAA5E", loss: "#C9603F", draw: "var(--gold)" };
   // Lifetime numbers: win rate (draws count as games), average score, the current run of results, record against each team.
   const winRate = Math.round(100 * all.win / games.length);
   const avg = (k) => { const v = games.reduce((t, g) => t + (Number(g[k]) || 0), 0) / games.length; return Math.round(v * 10) / 10; };
@@ -98,7 +98,7 @@ function GameHistoryCard({ games, rosters, open, setOpen, openGame, setOpenGame,
       {open && (
         <div style={{ padding: "0 12px 12px" }}>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 16px", fontSize: 13, color: "var(--text2)", padding: "2px 0 8px" }}>
-            <span>Average score: <strong style={{ color: "#5A9C3A" }}>You {avg("you")}</strong> {"\u00b7"} <strong style={{ color: "#E0664A" }}>Opponents {avg("them")}</strong></span>
+            <span>Average score: <strong style={{ color: "#5A9C3A" }}>You {avg("you")}</strong> {"\u00b7"} <strong style={{ color: "#C9603F" }}>Opponents {avg("them")}</strong></span>
             {streakText && <span>Streak: <strong style={{ color: resColor[games[0].result] }}>{streakText}</strong></span>}
           </div>
           <div style={{ ...h3, margin: "4px 0 4px" }}>Your teams</div>

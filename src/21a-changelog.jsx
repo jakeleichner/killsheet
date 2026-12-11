@@ -8,6 +8,7 @@ const CHANGELOG = [
     ["new", "Prefer the old slate and orange? Pick Slate in Settings, under Appearance."],
     ["better", "Your rosters, Missions, Rules and Campaign match the new look too."],
     ["better", "During a game, each operative's wounds show as a row of pips, one per wound."],
+    ["better", "Calmer colors to match: notices and the Log button in brass, Conceal and online play in steel blue, Engage in rust, and damage, losses and wins in darker red and green. Dice colors are unchanged."],
     ["better", "About KillSheet at the bottom of each screen starts closed, so short screens show your own things first. Tap it to read it."],
   ] },
   { date: "2026-11-14", items: [

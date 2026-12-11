@@ -190,7 +190,7 @@ function AccountPanel({ account, setAccount, note, onClose }) {
           <div style={{ flex: 1, fontSize: 21, fontWeight: 700, color: "var(--accent)", fontFamily: TITLE_FONT, letterSpacing: "0.02em" }}>Account</div>
           <button autoFocus onClick={onClose} aria-label="Close" style={{ ...bs("var(--muted)"), padding: "8px 10px", display: "inline-flex" }}><Icon name="x" size={18} /></button>
         </div>
-        {message && <p role={bad ? "alert" : "status"} style={{ fontSize: 14, color: bad ? "#E0664A" : "var(--text2)", margin: "0 0 10px", lineHeight: 1.45 }}>{message}</p>}
+        {message && <p role={bad ? "alert" : "status"} style={{ fontSize: 14, color: bad ? "#C9603F" : "var(--text2)", margin: "0 0 10px", lineHeight: 1.45 }}>{message}</p>}
         {account ? (
           <>
             <div style={{ ...cd, padding: 14 }}>
@@ -208,11 +208,11 @@ function AccountPanel({ account, setAccount, note, onClose }) {
                 <>
                   <p style={{ fontSize: 14, color: "var(--text)", margin: "0 0 10px", lineHeight: 1.45 }}>This deletes your account and its cloud backup for good. Other devices will be signed out. What's on this device stays.</p>
                   <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                    <button onClick={deleteIt} disabled={busy} style={{ ...bs("#E0664A"), padding: "10px 14px", fontSize: 13 }}>Delete my account</button>
+                    <button onClick={deleteIt} disabled={busy} style={{ ...bs("#C9603F"), padding: "10px 14px", fontSize: 13 }}>Delete my account</button>
                     <button onClick={() => setConfirmDelete(false)} style={{ ...bs("var(--muted)"), padding: "10px 14px", fontSize: 13 }}>Keep it</button>
                   </div>
                 </>
-              ) : <button onClick={() => setConfirmDelete(true)} style={{ ...bs("#E0664A"), padding: "8px 12px", fontSize: 12 }}>Delete my account</button>}
+              ) : <button onClick={() => setConfirmDelete(true)} style={{ ...bs("#C9603F"), padding: "8px 12px", fontSize: 12 }}>Delete my account</button>}
             </div>
           </>
         ) : (

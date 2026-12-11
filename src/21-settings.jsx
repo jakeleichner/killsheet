@@ -88,7 +88,7 @@ function FeatureHint({ k, text, style }) {
 
 function Switch({ on, onChange, label }) {
   return (
-    <button role="switch" aria-checked={on} aria-label={label} onClick={() => onChange(!on)} style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "6px 12px", borderRadius: 6, cursor: "pointer", flexShrink: 0, border: "1px solid " + (on ? "#5A9C3A" : "var(--line)"), background: on ? "#5A9C3A20" : "transparent", color: on ? "#7CC05C" : "var(--muted)", fontSize: 13, fontWeight: 600 }}>
+    <button role="switch" aria-checked={on} aria-label={label} onClick={() => onChange(!on)} style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "6px 12px", borderRadius: 6, cursor: "pointer", flexShrink: 0, border: "1px solid " + (on ? "#5A9C3A" : "var(--line)"), background: on ? "#5A9C3A20" : "transparent", color: on ? "#8DAA5E" : "var(--muted)", fontSize: 13, fontWeight: 600 }}>
       <span style={{ width: 30, height: 16, borderRadius: 8, background: on ? "#5A9C3A" : "var(--line)", position: "relative", display: "inline-block" }}><span style={{ position: "absolute", top: 2, left: on ? 16 : 2, width: 12, height: 12, borderRadius: "50%", background: "var(--text)", transition: "left 0.15s" }} /></span>
       {on ? "On" : "Off"}
     </button>

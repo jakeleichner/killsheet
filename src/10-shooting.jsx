@@ -180,7 +180,7 @@ function ShootScreen({ shot, dropped, options, others, sideColor, onAct, onClose
             : <>Save {t.save}+{t.cover ? " · in cover" : ""}{t.obscured ? " · obscured" : ""}</>}
         </div>
         {isAtk ? (t && diceRow("a")) : diceRow("d")}
-        {!isAtk && pop && <span key={pop.key} className="ks-pop" style={{ position: "absolute", right: 10, top: 8, fontSize: 20, fontWeight: 700, color: "#E0664A", fontFamily: "'Barlow Condensed', sans-serif", pointerEvents: "none" }}>-{pop.amount}</span>}
+        {!isAtk && pop && <span key={pop.key} className="ks-pop" style={{ position: "absolute", right: 10, top: 8, fontSize: 20, fontWeight: 700, color: "#C9603F", fontFamily: "'Barlow Condensed', sans-serif", pointerEvents: "none" }}>-{pop.amount}</span>}
       </div>
     );
   };
@@ -245,7 +245,7 @@ function ShootScreen({ shot, dropped, options, others, sideColor, onAct, onClose
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 8 }}>
           {toggle(t.obscured, "Obscured", () => onAct({ type: "obscured", v: !t.obscured }), !!t.d.dice)}
         </div>
-        {!t.a.dice ? rollControls("a", count, "Roll " + count + " attack dice", "#E0664A") : (
+        {!t.a.dice ? rollControls("a", count, "Roll " + count + " attack dice", "#C9603F") : (
           <div>
             <div style={{ fontSize: 14, color: "var(--text)", marginBottom: 6 }}>{summary}.{s.stage === "attack" ? " No hits." : ""}</div>
             {!t.d.dice && <div style={{ fontSize: 12, color: "var(--muted)", marginBottom: 6 }}>Tap a die to re-roll it (Balanced, Ceaseless, Relentless, Command Re-roll), until the defender rolls. Each die only once.</div>}
@@ -297,9 +297,9 @@ function ShootScreen({ shot, dropped, options, others, sideColor, onAct, onClose
         <div style={{ fontSize: 16, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>Shooting done</div>
         <div style={{ ...mu, fontSize: 14, margin: "4px 0 10px" }}>{s.targets.map(x => opLabel(x.op) + ": " + shotTotal(x) + " damage").join(" · ")}</div>
         {hot && !s.hot && (mine("A")
-          ? <button onClick={() => onAct({ type: "hot", v: Math.floor(Math.random() * 6) + 1 })} style={{ ...bs("#E0664A"), ...big, marginBottom: 8 }}>Roll for Hot</button>
+          ? <button onClick={() => onAct({ type: "hot", v: Math.floor(Math.random() * 6) + 1 })} style={{ ...bs("#C9603F"), ...big, marginBottom: 8 }}>Roll for Hot</button>
           : wait("Waiting for your opponent's Hot roll."))}
-        {s.hot && <div style={{ fontSize: 14, color: s.hot.dmg ? "#E0664A" : "#5A9C3A", marginBottom: 8 }}>Hot: rolled {s.hot.v}. {s.hot.dmg ? opLabel(s.atk.op) + " takes " + s.hot.dmg + " damage." : "No damage."}</div>}
+        {s.hot && <div style={{ fontSize: 14, color: s.hot.dmg ? "#C9603F" : "#5A9C3A", marginBottom: 8 }}>Hot: rolled {s.hot.v}. {s.hot.dmg ? opLabel(s.atk.op) + " takes " + s.hot.dmg + " damage." : "No damage."}</div>}
         {(!hot || s.hot || !mine("A")) && <button onClick={onClose} style={{ ...bs("var(--accent)"), ...big }}>Close</button>}
       </div>
     );

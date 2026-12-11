@@ -1615,12 +1615,12 @@ async function runSelfTest(hooks) {
   window.__ksSelfTest = { passed, failed: results.length - passed, results };
   panel.innerHTML = "";
   const head = document.createElement("div");
-  head.style.cssText = "font:700 16px 'Barlow Condensed',sans-serif;margin-bottom:8px;color:" + (passed === results.length ? "#5A9C3A" : "#E0664A");
+  head.style.cssText = "font:700 16px 'Barlow Condensed',sans-serif;margin-bottom:8px;color:" + (passed === results.length ? "#5A9C3A" : "#C9603F");
   head.textContent = "Self-test: " + passed + " of " + results.length + " passed";
   panel.appendChild(head);
   results.forEach(r => {
     const line = document.createElement("div");
-    line.style.cssText = "padding:4px 0;border-top:1px solid var(--raised);color:" + (r.ok ? "var(--text2)" : "#E0664A");
+    line.style.cssText = "padding:4px 0;border-top:1px solid var(--raised);color:" + (r.ok ? "var(--text2)" : "#C9603F");
     line.textContent = (r.ok ? "PASS  " : "FAIL  ") + r.name + (r.note ? ": " + r.note : "") + " (" + (r.ms / 1000).toFixed(1) + "s)";
     panel.appendChild(line);
   });

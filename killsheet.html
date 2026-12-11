@@ -74,7 +74,7 @@
     .ks-appear { animation: ksAppear 0.24s ease-out backwards; }
     /* Fight screen: the damage number rises and fades over the struck operative. */
     @keyframes ksPop { 0% { opacity: 0; transform: scale(2.4); } 12% { opacity: 1; transform: scale(0.9); } 22% { transform: scale(1.08); } 32% { transform: scale(1); } 75% { opacity: 1; transform: translateY(-6px); } 100% { opacity: 0; transform: translateY(-22px); } }
-    .ks-pop { animation: ksPop 1.8s cubic-bezier(.2,.8,.3,1) forwards; font-size: calc(26px * var(--ts, 1)) !important; text-shadow: 0 0 10px rgba(224,102,74,0.8), 0 2px 0 #000; z-index: 4; }
+    .ks-pop { animation: ksPop 1.8s cubic-bezier(.2,.8,.3,1) forwards; font-size: calc(26px * var(--ts, 1)) !important; text-shadow: 0 0 10px rgba(201,96,63,0.8), 0 2px 0 #000; z-index: 4; }
     @keyframes ksFade { 0% { opacity: 0; } 15% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
     @media (prefers-reduced-motion: reduce) { .ks-appear { animation: none; } .ks-pop { animation: ksFade 1.6s ease-out forwards; } }
     [role="button"] { cursor: pointer; }
@@ -5884,7 +5884,7 @@ const SEQ_PHASES = [
     ],
     reminders: ["Initiative decides activation order AND simultaneous effect resolution.", "CP from previous turning points carry over, so count any you didn't spend.", "You must pass when you have no more gambits to use or want to save CP.", "Strategy ploy effects last until end of turning point (unless stated otherwise)."],
   },
-  { id: "firefight", name: "Firefight Phase", color: "#E0664A", icon: "\uD83D\uDD25",
+  { id: "firefight", name: "Firefight Phase", color: "#C9603F", icon: "\uD83D\uDD25",
     checks: [
       { text: "Initiative player activates a Ready operative first", detail: "Select one Ready friendly operative to activate." },
       { text: "Determine order: Engage or Conceal", detail: "Engage: can Shoot, Charge, counteract, but targetable. Conceal: not a valid target in cover, but can't Shoot, Charge, or counteract." },
@@ -5905,7 +5905,7 @@ const SEQ_PHASES = [
       { name: "Place Marker", ap: 1, summary: "Place carried marker within control range." },
     ],
   },
-  { id: "shooting", name: "Shooting (reference)", color: "#E0664A", icon: "\uD83C\uDFAF", isRef: true,
+  { id: "shooting", name: "Shooting (reference)", color: "#C9603F", icon: "\uD83C\uDFAF", isRef: true,
     steps: [
       "SELECT WEAPON: Choose one ranged weapon, collect ATK dice.",
       "SELECT TARGET: Valid target, no friendlies in its control range. Engage = visible. Conceal = visible + not in cover.",
@@ -5915,7 +5915,7 @@ const SEQ_PHASES = [
       "RESOLVE ATTACK: Unblocked normal = Normal Dmg. Unblocked crit = Critical Dmg.",
     ],
   },
-  { id: "fighting", name: "Fighting (reference)", color: "#E0664A", icon: "\u2620", isRef: true,
+  { id: "fighting", name: "Fighting (reference)", color: "#C9603F", icon: "\u2620", isRef: true,
     steps: [
       "SELECT ENEMY: Choose enemy in control range. They retaliate.",
       "SELECT WEAPONS: Both players pick melee weapon, collect ATK dice.",
@@ -5998,7 +5998,7 @@ const PARCHMENT = "#D8CBAA", INK = "#2B2216";
 // Each theme is a set of CSS variables on :root. Dice, wound, damage and team colors stay fixed in every theme;
 // gold and blue only darken in Light so they stay readable on white.
 const THEMES = {
-  default: { name: "Grimdark", desc: "Soot, bone, brass", vars: { bg: "#0B0A08", card: "#17140F", raised: "#231F18", line: "#3B3226", text: "#E6DDC9", text2: "#CFC5B0", muted: "#A89D88", muted2: "#988E7C", dim: "#5E5546", accent: "#B0834A", gold: "#FFB627", blue: "#6B9BF7", hit: "#6AAE45", miss: "#D0573A" } },
+  default: { name: "Grimdark", desc: "Soot, bone, brass", vars: { bg: "#0B0A08", card: "#17140F", raised: "#231F18", line: "#3B3226", text: "#E6DDC9", text2: "#CFC5B0", muted: "#A89D88", muted2: "#988E7C", dim: "#5E5546", accent: "#B0834A", gold: "#FFB627", blue: "#8AA3BE", hit: "#6AAE45", miss: "#D0573A" } },
   slate: { name: "Slate", desc: "Dark slate, orange", vars: { bg: "#0E0F13", card: "#1A1D24", raised: "#262A33", line: "#3A4150", text: "#F1F2F5", text2: "#C8CDD3", muted: "#9AA5B1", muted2: "#8B95A1", dim: "#5A6470", accent: "#C9772E", gold: "#FFB627", blue: "#6B9BF7", hit: "#6AAE45", miss: "#D9603F" } },
   midnight: { name: "Midnight", desc: "Navy, teal", vars: { bg: "#0B1018", card: "#141C28", raised: "#1E2836", line: "#2C3A4F", text: "#EEF3F8", text2: "#C3CEDB", muted: "#93A3B8", muted2: "#8494A9", dim: "#4F5F75", accent: "#4FB8C9", gold: "#FFB627", blue: "#6B9BF7", hit: "#6AAE45", miss: "#D0573A" } },
   desert: { name: "Desert", desc: "Warm brown, bone", vars: { bg: "#15110D", card: "#221C16", raised: "#2C251D", line: "#43382C", text: "#F3EBDD", text2: "#D3C7B3", muted: "#B3A48D", muted2: "#A2937D", dim: "#6A5D4C", accent: "#CDBB94", gold: "#FFB627", blue: "#6B9BF7", hit: "#7AB050", miss: "#D8603F" } },
@@ -7170,7 +7170,7 @@ function VsPair({ kind, children }) {
   return (
     <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginBottom: 12, position: "relative" }}>
       {children}
-      <span aria-hidden="true" data-vs={kind} style={{ position: "absolute", left: "50%", top: 22, transform: "translate(-50%, -50%)", width: 26, height: 26, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--bg)", border: "1px solid var(--line)", color: kind === "fight" ? "#E0664A" : "var(--accent)", boxShadow: "0 2px 6px rgba(0,0,0,0.5)", zIndex: 2 }}>
+      <span aria-hidden="true" data-vs={kind} style={{ position: "absolute", left: "50%", top: 22, transform: "translate(-50%, -50%)", width: 26, height: 26, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--bg)", border: "1px solid var(--line)", color: kind === "fight" ? "#C9603F" : "var(--accent)", boxShadow: "0 2px 6px rgba(0,0,0,0.5)", zIndex: 2 }}>
         <Icon name={kind === "fight" ? "swords" : "arrowRight"} size={14} />
       </span>
     </div>
@@ -7344,7 +7344,7 @@ function FightScreen({ fight, dropped, enemies, defWeapons, sideColor, onAct, on
           ? <div style={{ fontSize: 12, color: "var(--muted)", marginTop: 2 }}>{s.weapon.name} {"·"} {s.weapon.atk} {"·"} {s.weapon.hit} {"·"} {s.weapon.dmg}{s.weapon.wr && s.weapon.wr !== "-" ? " · " + s.weapon.wr : ""}{s.op.injured ? " · injured: hits on 1 worse" : ""}</div>
           : <div style={{ fontSize: 12, color: "var(--muted)", marginTop: 2 }}>Picking a weapon</div>}
         {dice(role)}
-        {pop && pop.role === role && <span key={pop.key} className="ks-pop" style={{ position: "absolute", right: 10, top: 8, fontSize: 20, fontWeight: 700, color: "#E0664A", fontFamily: "'Barlow Condensed', sans-serif", pointerEvents: "none", ...(pop.text ? { color: "#9FDCFF", letterSpacing: "0.06em" } : {}) }}>{pop.text ? pop.text.toUpperCase() : "-" + pop.amount}</span>}
+        {pop && pop.role === role && <span key={pop.key} className="ks-pop" style={{ position: "absolute", right: 10, top: 8, fontSize: 20, fontWeight: 700, color: "#C9603F", fontFamily: "'Barlow Condensed', sans-serif", pointerEvents: "none", ...(pop.text ? { color: "#9FDCFF", letterSpacing: "0.06em" } : {}) }}>{pop.text ? pop.text.toUpperCase() : "-" + pop.amount}</span>}
       </div>
     );
   };
@@ -7406,7 +7406,7 @@ function FightScreen({ fight, dropped, enemies, defWeapons, sideColor, onAct, on
         <div style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif", marginBottom: 2 }}>{f.online ? "Your turn" : name(me) + "'s turn"}: use one success</div>
         <div style={{ fontSize: 12, color: "var(--muted)", marginBottom: 8 }}>Using the {use === "crit" ? "crit" : "normal success"} with the white outline. Tap another of your bright dice to use that instead.</div>
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-          <button onClick={() => onAct({ type: "act", role: me, kind: "strike", i: pick })} style={{ ...bs("#E0664A"), ...big, background: "#B8341C30" }}><Icon name="melee" size={14} /> Strike: {fightDmg(f[me].weapon, use)} damage</button>
+          <button onClick={() => onAct({ type: "act", role: me, kind: "strike", i: pick })} style={{ ...bs("#C9603F"), ...big, background: "#B8341C30" }}><Icon name="melee" size={14} /> Strike: {fightDmg(f[me].weapon, use)} damage</button>
           {blocks.map(b => <button key={b.h} onClick={() => onAct({ type: "act", role: me, kind: "block", i: pick, j: b.j })} style={{ ...bs("var(--blue)"), ...big }}>Block their {fightWords(b.h)}</button>)}
         </div>
         {brutal ? <div style={{ fontSize: 12, color: "var(--muted)", marginTop: 6 }}>Their weapon is Brutal: only crits can block it.</div> : null}
@@ -7436,7 +7436,7 @@ function FightScreen({ fight, dropped, enemies, defWeapons, sideColor, onAct, on
     <div onClick={outside} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.6)", zIndex: 10000, display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "40px 12px", overflowY: "auto" }}>
       <div role="dialog" aria-modal="true" aria-label="Fight" style={{ ...cd, width: "100%", maxWidth: 620, padding: 14, borderTop: "3px solid #D0573A" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
-          <div style={{ fontSize: 14, fontWeight: 700, color: "#E0664A", fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.06em", display: "inline-flex", alignItems: "center", gap: 6 }}><Icon name="melee" size={14} /> FIGHT{f.online ? " (ONLINE)" : ""}{helpButton(help, () => setHelp(!help))}</div>
+          <div style={{ fontSize: 14, fontWeight: 700, color: "#C9603F", fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.06em", display: "inline-flex", alignItems: "center", gap: 6 }}><Icon name="melee" size={14} /> FIGHT{f.online ? " (ONLINE)" : ""}{helpButton(help, () => setHelp(!help))}</div>
           {f.stage !== "done" && <button autoFocus onClick={() => onAct({ type: "cancel" })} style={{ ...bs("var(--muted)"), fontSize: 11, padding: "3px 8px" }}><Icon name="x" size={12} /> {live ? "Cancel" : "Stop fight"}</button>}
         </div>
         <AttackHelp kind="fight" open={help} />
@@ -7448,7 +7448,7 @@ function FightScreen({ fight, dropped, enemies, defWeapons, sideColor, onAct, on
           <div style={{ marginTop: 12, padding: "8px 10px", background: "var(--bg)", borderRadius: 6, border: "1px solid var(--raised)" }}>
             {f.log.map((e, i) => (
               <div key={i} style={{ fontSize: 13, color: "var(--text2)", lineHeight: 1.5 }}>
-                {i + 1}. {who(e.role)} {e.kind === "strike" ? <>struck with a {fightWords(e.use)}: <b style={{ color: "#E0664A" }}>{e.dmg} damage</b>.{e.shock ? " Shock: " + name(otherRole(e.role)) + " loses a " + fightWords(e.shock) + "." : ""}</> : <>blocked {name(otherRole(e.role))}'s {fightWords(e.hit)} with a {fightWords(e.use)}.</>}
+                {i + 1}. {who(e.role)} {e.kind === "strike" ? <>struck with a {fightWords(e.use)}: <b style={{ color: "#C9603F" }}>{e.dmg} damage</b>.{e.shock ? " Shock: " + name(otherRole(e.role)) + " loses a " + fightWords(e.shock) + "." : ""}</> : <>blocked {name(otherRole(e.role))}'s {fightWords(e.hit)} with a {fightWords(e.use)}.</>}
               </div>
             ))}
           </div>
@@ -7640,7 +7640,7 @@ function ShootScreen({ shot, dropped, options, others, sideColor, onAct, onClose
             : <>Save {t.save}+{t.cover ? " · in cover" : ""}{t.obscured ? " · obscured" : ""}</>}
         </div>
         {isAtk ? (t && diceRow("a")) : diceRow("d")}
-        {!isAtk && pop && <span key={pop.key} className="ks-pop" style={{ position: "absolute", right: 10, top: 8, fontSize: 20, fontWeight: 700, color: "#E0664A", fontFamily: "'Barlow Condensed', sans-serif", pointerEvents: "none" }}>-{pop.amount}</span>}
+        {!isAtk && pop && <span key={pop.key} className="ks-pop" style={{ position: "absolute", right: 10, top: 8, fontSize: 20, fontWeight: 700, color: "#C9603F", fontFamily: "'Barlow Condensed', sans-serif", pointerEvents: "none" }}>-{pop.amount}</span>}
       </div>
     );
   };
@@ -7705,7 +7705,7 @@ function ShootScreen({ shot, dropped, options, others, sideColor, onAct, onClose
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 8 }}>
           {toggle(t.obscured, "Obscured", () => onAct({ type: "obscured", v: !t.obscured }), !!t.d.dice)}
         </div>
-        {!t.a.dice ? rollControls("a", count, "Roll " + count + " attack dice", "#E0664A") : (
+        {!t.a.dice ? rollControls("a", count, "Roll " + count + " attack dice", "#C9603F") : (
           <div>
             <div style={{ fontSize: 14, color: "var(--text)", marginBottom: 6 }}>{summary}.{s.stage === "attack" ? " No hits." : ""}</div>
             {!t.d.dice && <div style={{ fontSize: 12, color: "var(--muted)", marginBottom: 6 }}>Tap a die to re-roll it (Balanced, Ceaseless, Relentless, Command Re-roll), until the defender rolls. Each die only once.</div>}
@@ -7757,9 +7757,9 @@ function ShootScreen({ shot, dropped, options, others, sideColor, onAct, onClose
         <div style={{ fontSize: 16, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>Shooting done</div>
         <div style={{ ...mu, fontSize: 14, margin: "4px 0 10px" }}>{s.targets.map(x => opLabel(x.op) + ": " + shotTotal(x) + " damage").join(" · ")}</div>
         {hot && !s.hot && (mine("A")
-          ? <button onClick={() => onAct({ type: "hot", v: Math.floor(Math.random() * 6) + 1 })} style={{ ...bs("#E0664A"), ...big, marginBottom: 8 }}>Roll for Hot</button>
+          ? <button onClick={() => onAct({ type: "hot", v: Math.floor(Math.random() * 6) + 1 })} style={{ ...bs("#C9603F"), ...big, marginBottom: 8 }}>Roll for Hot</button>
           : wait("Waiting for your opponent's Hot roll."))}
-        {s.hot && <div style={{ fontSize: 14, color: s.hot.dmg ? "#E0664A" : "#5A9C3A", marginBottom: 8 }}>Hot: rolled {s.hot.v}. {s.hot.dmg ? opLabel(s.atk.op) + " takes " + s.hot.dmg + " damage." : "No damage."}</div>}
+        {s.hot && <div style={{ fontSize: 14, color: s.hot.dmg ? "#C9603F" : "#5A9C3A", marginBottom: 8 }}>Hot: rolled {s.hot.v}. {s.hot.dmg ? opLabel(s.atk.op) + " takes " + s.hot.dmg + " damage." : "No damage."}</div>}
         {(!hot || s.hot || !mine("A")) && <button onClick={onClose} style={{ ...bs("var(--accent)"), ...big }}>Close</button>}
       </div>
     );
@@ -8418,7 +8418,7 @@ function playHotFx(card, fromEl) {
   const ms = fxMs, r = card.getBoundingClientRect(), o = (fromEl || card).getBoundingClientRect();
   const glow = document.createElement("div");
   glow.setAttribute("data-fx", "hot");
-  glow.style.cssText = "position:fixed;left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px;border-radius:6px;opacity:0;pointer-events:none;z-index:10001;background:#B8341C30;box-shadow:inset 0 0 28px #E0664A, 0 0 18px #B8341C";
+  glow.style.cssText = "position:fixed;left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px;border-radius:6px;opacity:0;pointer-events:none;z-index:10001;background:#B8341C30;box-shadow:inset 0 0 28px #C9603F, 0 0 18px #B8341C";
   document.body.appendChild(glow);
   glow.animate([{ opacity: 0 }, { opacity: 1, offset: 0.2 }, { opacity: 0.7, offset: 0.6 }, { opacity: 0 }], { duration: ms(800), fill: "forwards" });
   setTimeout(() => glow.remove(), ms(900));
@@ -9057,7 +9057,7 @@ function UsePips({ label, used, max, onSet }) {
   );
 }
 
-const ORDER_STYLE = { engage: { label: "Engage", color: "#C9772E" }, conceal: { label: "Conceal", color: "#6B9BF7" } };
+const ORDER_STYLE = { engage: { label: "Engage", color: "#C4682F" }, conceal: { label: "Conceal", color: "var(--blue)" } };
 function OrderChip({ order, onToggle }) {
   const o = ORDER_STYLE[order] || ORDER_STYLE.conceal;
   return (
@@ -9112,7 +9112,7 @@ function GameRecap({ recap }) {
         <table style={{ borderCollapse: "collapse", fontSize: 13 }}>
           <thead><tr><th />{recap.vp.map(v => <th key={v.tp} style={{ ...cell, color: "var(--muted)", fontSize: 12 }}>TP{v.tp}</th>)}<th style={{ ...cell, color: "var(--muted)", fontSize: 12 }}>Total</th></tr></thead>
           <tbody>
-            {[["you", "You", "#5A9C3A"], ["them", "Them", "#E0664A"]].map(([k, label, col]) => (
+            {[["you", "You", "#8DAA5E"], ["them", "Them", "#C9603F"]].map(([k, label, col]) => (
               <tr key={k} style={{ borderTop: "1px solid var(--raised)" }}>
                 <td style={{ ...cell, textAlign: "left", color: col, paddingLeft: 0 }}>{label}</td>
                 {recap.vp.map(v => <td key={v.tp} style={{ ...cell, color: v[k] ? "var(--text)" : "var(--dim)" }}>{sign(v[k])}</td>)}
@@ -9126,7 +9126,7 @@ function GameRecap({ recap }) {
       {recap.kills.length ? recap.kills.map((x, i) => (
         <div key={i} style={{ fontSize: 13, color: "var(--text2)", padding: "2px 0", display: "flex", gap: 6, alignItems: "baseline" }}>
           <span style={{ fontSize: 11, color: "var(--muted)", fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, minWidth: 28 }}>TP{x.tp}</span>
-          <span><span style={{ color: x.theirs ? "#5A9C3A" : "#E0664A", fontWeight: 600 }}>{x.theirs ? "Their " : "Your "}{x.target}</span>{x.by ? ", by " + x.by : ""}</span>
+          <span><span style={{ color: x.theirs ? "#8DAA5E" : "#C9603F", fontWeight: 600 }}>{x.theirs ? "Their " : "Your "}{x.target}</span>{x.by ? ", by " + x.by : ""}</span>
         </div>
       )) : <div style={{ fontSize: 13, color: "var(--muted)" }}>Nobody was taken out.</div>}
       {(best.you || best.them) && <div style={{ ...h3, margin: "10px 0 4px" }}>Most damage dealt</div>}
@@ -9239,7 +9239,7 @@ function Datacard({ side, op, preview, onRename, photo, onPhoto, onRemovePhoto, 
   const mobile = isMobile || narrow;
   const readyChip = onActivate ? (
     <button onClick={(e) => { e.stopPropagation(); onActivate(); }} title={isActivated ? "Expended: tap to mark ready" : "Ready: tap once it has activated"}
-                style={{ flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 4, padding: "4px 8px", borderRadius: 4, cursor: "pointer", fontFamily: DS.fontDisplay, fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", border: "1px solid " + (isActivated ? "#5A9C3A" : "color-mix(in srgb, var(--muted) 44%, transparent)"), background: isActivated ? "#5A9C3A25" : "transparent", color: isActivated ? "#7CC05C" : "var(--text2)" }}>
+                style={{ flexShrink: 0, display: "inline-flex", alignItems: "center", gap: 4, padding: "4px 8px", borderRadius: 4, cursor: "pointer", fontFamily: DS.fontDisplay, fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", border: "1px solid " + (isActivated ? "#5A9C3A" : "color-mix(in srgb, var(--muted) 44%, transparent)"), background: isActivated ? "#5A9C3A25" : "transparent", color: isActivated ? "#8DAA5E" : "var(--text2)" }}>
                 {isActivated && <Icon name="check" size={12} />}{isActivated ? "Expended" : "Ready"}
               </button>
   ) : null;
@@ -9620,7 +9620,7 @@ function Stepper({ label, value, color, onMinus, onPlus, compact, term }) {
     <div style={{ display: "flex", alignItems: "center", gap: compact ? 4 : 6, flexShrink: 0 }}>
       {label && (term ? <Term k={term} style={{ fontSize: 11, fontWeight: 700, color, fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.1em", textTransform: "uppercase" }}>{label}</Term>
         : <span style={{ fontSize: 11, fontWeight: 700, color, fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.1em", textTransform: "uppercase" }}>{label}</span>)}
-      <button className="compact-btn" onClick={onMinus} aria-label={"Lower " + (label || "")} style={{ ...btn, color: "#E0664A" }}>{"−"}</button>
+      <button className="compact-btn" onClick={onMinus} aria-label={"Lower " + (label || "")} style={{ ...btn, color: "#C9603F" }}>{"−"}</button>
       <span style={{ fontSize: "24px", fontWeight: 700, color, fontFamily: "'Barlow Condensed', sans-serif", minWidth: 22, textAlign: "center" }}>{value}</span>
       <button className="compact-btn" onClick={onPlus} aria-label={"Raise " + (label || "")} style={{ ...btn, color: "#5A9C3A" }}>+</button>
     </div>
@@ -9638,7 +9638,7 @@ function MissionScoring({ mission, numTPs, tp, score, setScore }) {
   const [at, setAt] = useState(tp);
   React.useEffect(() => { setAt(tp); }, [tp]);
   const defs = mission.scoring;
-  const sides = [["you", "You", "#5A9C3A"], ["opp", mission.mode === "Co-op" ? "NPOs" : "Opp", "#E0664A"]];
+  const sides = [["you", "You", "#5A9C3A"], ["opp", mission.mode === "Co-op" ? "NPOs" : "Opp", "#C9603F"]];
   const slot = (d) => d.when === "tp" ? at : d.when;
   const get = (d, side) => (score[slot(d) + "|" + d.key] || {})[side] || 0;
   const put = (d, side, n) => {
@@ -10199,7 +10199,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
 
     const NumPicker = ({ value, onChange, min, max }) => (
       <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-        <button onClick={() => onChange(Math.max(min, value - 1))} style={{ width: 24, height: 24, border: "1px solid var(--line)", borderRadius: 2, background: "var(--raised)", color: "#E0664A", cursor: "pointer", fontSize: 14, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", padding: 0 }}>{"\u2212"}</button>
+        <button onClick={() => onChange(Math.max(min, value - 1))} style={{ width: 24, height: 24, border: "1px solid var(--line)", borderRadius: 2, background: "var(--raised)", color: "#C9603F", cursor: "pointer", fontSize: 14, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", padding: 0 }}>{"\u2212"}</button>
         <div style={{ fontSize: 16, fontWeight: 700, color: "var(--accent)", fontFamily: "'Barlow Condensed', sans-serif", minWidth: 24, textAlign: "center" }}>{value}</div>
         <button onClick={() => onChange(Math.min(max, value + 1))} style={{ width: 24, height: 24, border: "1px solid var(--line)", borderRadius: 2, background: "var(--raised)", color: "#5A9C3A", cursor: "pointer", fontSize: 14, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", padding: 0 }}>+</button>
       </div>
@@ -11301,7 +11301,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
                   <span style={{ color: "var(--accent)", fontWeight: 700, fontFamily: "monospace", letterSpacing: "0.15em" }}>{mp.roomCode}</span>
                 </div>
               )}
-              {mp.peerError && <div style={{ marginTop: 4, color: "#E0664A", fontSize: 13 }}>{mp.peerError}</div>}
+              {mp.peerError && <div style={{ marginTop: 4, color: "#C9603F", fontSize: 13 }}>{mp.peerError}</div>}
             </div>
 
             {mp.status === "idle" || mp.status === "error" ? (
@@ -11353,7 +11353,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
                       <div style={{ fontSize: 13, color: "var(--muted2)", fontStyle: "italic", textAlign: "center", marginTop: 50 }}>No messages yet.</div>
                     ) : chatHistory.map((m, i) => (
                       <div key={i} style={{ display: "flex", justifyContent: m.from === "me" ? "flex-end" : "flex-start" }}>
-                        <div style={{ maxWidth: "80%", padding: "4px 8px", borderRadius: 6, background: m.from === "me" ? "#3B6FD420" : "#B8341C20", border: "1px solid " + (m.from === "me" ? "#3B6FD440" : "#B8341C40"), fontSize: 13, color: "var(--text)", wordBreak: "break-word" }}>
+                        <div style={{ maxWidth: "80%", padding: "4px 8px", borderRadius: 6, background: m.from === "me" ? "color-mix(in srgb, var(--blue) 13%, transparent)" : "#B8341C20", border: "1px solid " + (m.from === "me" ? "#3B6FD440" : "#B8341C40"), fontSize: 13, color: "var(--text)", wordBreak: "break-word" }}>
                           {m.text}
                         </div>
                       </div>
@@ -11429,7 +11429,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
       )}
 
       {endGame && f && (() => {
-        const res = endGame.you > endGame.them ? ["Win", "#5A9C3A"] : endGame.you < endGame.them ? ["Loss", "#E0664A"] : ["Draw", "var(--gold)"];
+        const res = endGame.you > endGame.them ? ["Win", "#5A9C3A"] : endGame.you < endGame.them ? ["Loss", "#C9603F"] : ["Draw", "var(--gold)"];
         return (
           <div role="dialog" aria-label="End game" className="ks-appear" style={{ ...cd, padding: 14, ...tint("#5A9C3A")}}>
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -11438,7 +11438,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "center", margin: "10px 0" }}>
               <Stepper label="Your VP" value={endGame.you} color="#5A9C3A" onMinus={() => setEndGame({ ...endGame, you: Math.max(0, endGame.you - 1) })} onPlus={() => setEndGame({ ...endGame, you: endGame.you + 1 })} />
-              <Stepper label="Their VP" value={endGame.them} color="#E0664A" onMinus={() => setEndGame({ ...endGame, them: Math.max(0, endGame.them - 1) })} onPlus={() => setEndGame({ ...endGame, them: endGame.them + 1 })} />
+              <Stepper label="Their VP" value={endGame.them} color="#C9603F" onMinus={() => setEndGame({ ...endGame, them: Math.max(0, endGame.them - 1) })} onPlus={() => setEndGame({ ...endGame, them: endGame.them + 1 })} />
             </div>
             <GameRecap recap={gameRecap(battleLog, vpByTp)} />
             <div style={{ height: 10 }} />
@@ -11449,7 +11449,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
             </select>
             {campaign && campaign.phase === "battle" && (
               <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center", marginTop: 10 }}>
-                <Stepper label="Enemies taken out" value={endGame.incap || 0} color="#E0664A" onMinus={() => setEndGame({ ...endGame, incap: Math.max(0, (endGame.incap || 0) - 1) })} onPlus={() => setEndGame({ ...endGame, incap: (endGame.incap || 0) + 1 })} />
+                <Stepper label="Enemies taken out" value={endGame.incap || 0} color="#C9603F" onMinus={() => setEndGame({ ...endGame, incap: Math.max(0, (endGame.incap || 0) - 1) })} onPlus={() => setEndGame({ ...endGame, incap: (endGame.incap || 0) + 1 })} />
                 <span style={{ fontSize: 12, color: "var(--muted)", flex: "1 1 160px" }}>Counts toward your Ctesiphus campaign: 5 or fewer wounds count as 0, 6-10 as 1, 11 or more as 2.</span>
               </div>
             )}
@@ -11457,7 +11457,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
             <div style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.5, marginTop: 10 }}>Saving clears wounds, CP, VP and orders for your next game. Your roster stays. Discard ends the game without recording it and takes you back to picking a team.{campaign && campaign.phase === "battle" ? " It also records the battle in your campaign." : ""}</div>
             <div style={{ display: "flex", gap: 8, marginTop: 10, flexWrap: "wrap" }}>
               <button onClick={saveGame} style={{ ...bs("#5A9C3A"), background: "#5A9C3A20", padding: "10px 18px", fontSize: 14 }}>Save result</button>
-              <button onClick={discardGame} style={{ ...bs("#E0664A"), padding: "10px 16px", fontSize: 13 }}>Discard game</button>
+              <button onClick={discardGame} style={{ ...bs("#C9603F"), padding: "10px 16px", fontSize: 13 }}>Discard game</button>
               <button onClick={() => setEndGame(null)} style={{ ...bs("var(--muted)"), padding: "10px 16px", fontSize: 13 }}>Cancel</button>
             </div>
           </div>
@@ -11619,7 +11619,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
               {!compactBar && <Stepper label="You" term="VP" value={vpYou + computedVpYou} color="#5A9C3A" onMinus={() => setVpYou(v => (v + computedVpYou > 0 ? v - 1 : v))} onPlus={() => setVpYou(vpYou + 1)} />}
               {!compactBar && <Stepper label="Opp" term="VP" value={vpOpp + computedVpOpp} color="#B8341C" onMinus={() => setVpOpp(v => (v + computedVpOpp > 0 ? v - 1 : v))} onPlus={() => setVpOpp(vpOpp + 1)} />}
               {(compactBar || detailScoring) && <button className="compact-btn" onClick={() => setShowScoring(!showScoring)} aria-label={showScoring ? "Hide scoring" : "Show scoring"} style={{ display: "flex", alignItems: "center", gap: 6, height: 38, padding: "0 10px", borderRadius: 6, border: "1px solid " + (showScoring ? "color-mix(in srgb, var(--accent) 38%, transparent)" : "var(--line)"), background: showScoring ? "color-mix(in srgb, var(--accent) 8%, transparent)" : "transparent", cursor: "pointer", flexShrink: 0 }}>
-                {compactBar && <span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, fontSize: "20px" }}><span style={{ color: "#5A9C3A" }}>{vpYou + computedVpYou}</span><span style={{ color: "var(--muted2)" }}>{"–"}</span><span style={{ color: "#E0664A" }}>{vpOpp + computedVpOpp}</span></span>}
+                {compactBar && <span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, fontSize: "20px" }}><span style={{ color: "#5A9C3A" }}>{vpYou + computedVpYou}</span><span style={{ color: "var(--muted2)" }}>{"–"}</span><span style={{ color: "#C9603F" }}>{vpOpp + computedVpOpp}</span></span>}
                 {!tinyBar && <span style={{ fontSize: compactBar ? "11px" : 11, color: "var(--muted)", fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.08em", fontWeight: 700 }}>{compactBar ? "VP" : "SCORING"}</span>}
                 <Arrow open={showScoring} />
               </button>}
@@ -11662,7 +11662,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
 
                 {/* Primary: Opponent */}
                 <div style={{ marginBottom: 8 }}>
-                  <div style={{ fontSize: 11, fontWeight: 700, color: "#E0664A", fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.1em", marginBottom: 4 }}>OPPONENT PRIMARY</div>
+                  <div style={{ fontSize: 11, fontWeight: 700, color: "#C9603F", fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.1em", marginBottom: 4 }}>OPPONENT PRIMARY</div>
                   <div style={{ display: "flex", gap: 4 }}>
                     {Array.from({ length: gc.numTPs }, (_, i) => i).map(tpIdx => (
                       <div key={tpIdx} role="button" tabIndex={0} onClick={() => cyclePrimary(primaryOpp, setPrimaryOpp, tpIdx)} style={{ flex: 1, background: "var(--card)", borderRadius: 2, padding: "4px 2px", border: "1px solid " + (primaryOpp[tpIdx] > 0 ? "#B8341C30" : "var(--raised)"), textAlign: "center", cursor: "pointer" }}>
@@ -11671,8 +11671,8 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
                       </div>
                     ))}
                     <div style={{ width: 36, background: "#B8341C10", borderRadius: 2, padding: "4px 2px", border: "1px solid #B8341C20", textAlign: "center" }}>
-                      <div style={{ fontSize: 11, color: "#E0664A", fontFamily: "'Barlow Condensed', sans-serif" }}>TOTAL</div>
-                      <div style={{ fontSize: 14, fontWeight: 700, color: "#E0664A", fontFamily: "monospace" }}>{primaryOpp.reduce((s, v) => s + v, 0)}</div>
+                      <div style={{ fontSize: 11, color: "#C9603F", fontFamily: "'Barlow Condensed', sans-serif" }}>TOTAL</div>
+                      <div style={{ fontSize: 14, fontWeight: 700, color: "#C9603F", fontFamily: "monospace" }}>{primaryOpp.reduce((s, v) => s + v, 0)}</div>
                     </div>
                   </div>
                 </div>
@@ -11702,7 +11702,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
                     You: {[primarySumYou + (scoreDefs ? " mission" : " primary"), tacOps.length ? tacSum + " tac ops" : null].filter(Boolean).join(" + ")}{vpYou ? (vpYou > 0 ? " + " : " − ") + Math.abs(vpYou) + " by hand" : ""} = <span style={{ color: "#5A9C3A", fontWeight: 700 }}>{vpYou + computedVpYou}VP</span>
                   </div>
                   <div style={{ fontSize: 11, color: "var(--muted)" }}>
-                    {scoreMission && scoreMission.mode === "Co-op" && scoreDefs ? "NPOs" : "Opp"}: {primarySumOpp}{scoreDefs ? " mission" : " primary"}{vpOpp ? (vpOpp > 0 ? " + " : " − ") + Math.abs(vpOpp) + " by hand" : ""} = <span style={{ color: "#E0664A", fontWeight: 700 }}>{vpOpp + computedVpOpp}VP</span>
+                    {scoreMission && scoreMission.mode === "Co-op" && scoreDefs ? "NPOs" : "Opp"}: {primarySumOpp}{scoreDefs ? " mission" : " primary"}{vpOpp ? (vpOpp > 0 ? " + " : " − ") + Math.abs(vpOpp) + " by hand" : ""} = <span style={{ color: "#C9603F", fontWeight: 700 }}>{vpOpp + computedVpOpp}VP</span>
                   </div>
                 </div>
               </div>
@@ -11783,7 +11783,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
                   </div>
                 </div>
                 {v.errors.map((e, i) => (
-                  <div key={"e" + i} style={{ fontSize: 11, color: "#E0664A", paddingLeft: 8, marginBottom: 3, lineHeight: 1.4 }}><Icon name="x" size={12} /> {e}</div>
+                  <div key={"e" + i} style={{ fontSize: 11, color: "#C9603F", paddingLeft: 8, marginBottom: 3, lineHeight: 1.4 }}><Icon name="x" size={12} /> {e}</div>
                 ))}
                 {v.warnings.map((w, i) => (
                   <div key={"w" + i} style={{ fontSize: 11, color: "var(--accent)", paddingLeft: 8, marginBottom: 3, lineHeight: 1.4 }}><Icon name="warning" size={12} /> {w}</div>
@@ -11828,7 +11828,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
                       return (
                         <div key={op.id} style={{ display: "flex", alignItems: "center", gap: mobile ? 10 : 6, padding: mobile ? "6px 2px" : "4px 2px", borderBottom: "1px solid var(--raised)", opacity: !n && blocked ? 0.3 : 1 }}>
                           {nameEl}
-                          <button onClick={() => n && removeOp(op.id)} disabled={!n} aria-label={"Remove " + op.name} style={{ ...btn(!!n), color: "#E0664A" }}>{"\u2212"}</button>
+                          <button onClick={() => n && removeOp(op.id)} disabled={!n} aria-label={"Remove " + op.name} style={{ ...btn(!!n), color: "#C9603F" }}>{"\u2212"}</button>
                           <div style={{ minWidth: 18, textAlign: "center", fontSize: 13, fontWeight: 700, color: n ? f.color : "var(--dim)", fontFamily: "'Barlow Condensed', sans-serif" }}>{n}</div>
                           <button onClick={() => !blocked && addOp(op.id)} disabled={blocked} aria-label={"Add " + op.name} style={{ ...btn(!blocked), color: "#5A9C3A" }}>+</button>
                         </div>
@@ -11887,14 +11887,14 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
                 );
               })}
               <div style={dv} />
-              <div style={{ fontSize: 11, fontWeight: 700, color: "#E0664A", marginBottom: 4, letterSpacing: "0.1em", fontFamily: "'Barlow Condensed', sans-serif" }}>FIREFIGHT (1CP)</div>
+              <div style={{ fontSize: 11, fontWeight: 700, color: "#C9603F", marginBottom: 4, letterSpacing: "0.1em", fontFamily: "'Barlow Condensed', sans-serif" }}>FIREFIGHT (1CP)</div>
               {f.ploys.firefight.map((p, i) => {
                 const used = isPloyUsed("firefight", i);
                 const canUse = used || cp > 0;
                 return (
                   <div key={i} role="button" tabIndex={0} onClick={() => togglePloy("firefight", i)} style={{ marginBottom: 4, padding: "4px 6px", borderRadius: 2, cursor: canUse ? "pointer" : "not-allowed", background: used ? "#B8341C08" : "transparent", border: "1px solid " + (used ? "#B8341C25" : "transparent"), opacity: used ? 0.5 : canUse ? 1 : 0.35 }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                      <div style={{ width: 12, height: 12, borderRadius: 2, border: "1.5px solid " + (used ? "#B8341C" : "var(--raised)"), background: used ? "#B8341C20" : "transparent", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, color: "#E0664A", flexShrink: 0 }}>{used ? <Icon name="check" size={10} /> : ""}</div>
+                      <div style={{ width: 12, height: 12, borderRadius: 2, border: "1.5px solid " + (used ? "#B8341C" : "var(--raised)"), background: used ? "#B8341C20" : "transparent", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, color: "#C9603F", flexShrink: 0 }}>{used ? <Icon name="check" size={10} /> : ""}</div>
                       <div style={{ flex: 1 }}>
                         <div style={{ fontSize: 15, fontWeight: 700, color: used ? "var(--muted)" : "var(--text)", fontFamily: "'Barlow Condensed', sans-serif", textDecoration: used ? "line-through" : "none" }}>{p.name}</div>
                         <div style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.45 }}><RefText text={p.desc} f={f} self={p.name} /></div>
@@ -11912,7 +11912,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
                 <button onClick={() => { if (cp > 0) setCp(cp - 1); }} style={{ ...bs(cp > 0 ? "var(--accent)" : "var(--line)"), fontSize: 11, padding: "2px 6px", opacity: cp > 0 ? 1 : 0.3, cursor: cp > 0 ? "pointer" : "not-allowed" }}>Use (-1CP)</button>
               </div>
               {cp === 0 && (
-                <div style={{ marginTop: 4, fontSize: 11, color: "#E0664A", textAlign: "center", fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.06em" }}><Icon name="warning" size={12} /> No command points left</div>
+                <div style={{ marginTop: 4, fontSize: 11, color: "#C9603F", textAlign: "center", fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.06em" }}><Icon name="warning" size={12} /> No command points left</div>
               )}
             </div>}
 
@@ -11933,7 +11933,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
                   <div>
                     <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
                       <span style={{ fontSize: 11, fontWeight: 600, color: eq[q.id] ? "var(--accent)" : "var(--muted)", fontFamily: "'Barlow Condensed', sans-serif" }}>{q.name}</span>
-                      {q.gw && (<span style={{ fontSize: 11, color: "#E0664A", background: "#B8341C10", padding: "0 4px", borderRadius: 2, border: "1px solid #B8341C20" }}>weapon</span>)}
+                      {q.gw && (<span style={{ fontSize: 11, color: "#C9603F", background: "#B8341C10", padding: "0 4px", borderRadius: 2, border: "1px solid #B8341C20" }}>weapon</span>)}
                     </div>
                     <div style={{ fontSize: 11, color: "var(--muted)", lineHeight: 1.3 }}><RefText text={q.desc} f={f} self={q.name} /></div>
                     {q.gw && <div style={{ fontSize: 12, color: "var(--text2)", lineHeight: 1.4, marginTop: 2, fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 600 }}>{q.gw.name.replace(/ \(equip\)$/, "")}: ATK {q.gw.atk} {"·"} HIT {q.gw.hit} {"·"} DMG {q.gw.dmg}{q.gw.wr && q.gw.wr !== "-" ? " · " + q.gw.wr : ""}</div>}
@@ -11971,7 +11971,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
                         <div style={{ flex: 1 }}>
                           <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
                             <span style={{ fontSize: 11, fontWeight: 600, color: uEq[q.id] ? "var(--text)" : "var(--muted)", fontFamily: "'Barlow Condensed', sans-serif" }}>{q.name}</span>
-                            {q.gw && (<span style={{ fontSize: 11, color: "#E0664A", background: "#B8341C10", padding: "0 4px", borderRadius: 2, border: "1px solid #B8341C20" }}>weapon</span>)}
+                            {q.gw && (<span style={{ fontSize: 11, color: "#C9603F", background: "#B8341C10", padding: "0 4px", borderRadius: 2, border: "1px solid #B8341C20" }}>weapon</span>)}
                           </div>
                           <div style={{ fontSize: 11, color: "var(--muted)", lineHeight: 1.3 }}>{q.desc}</div>
                         </div>
@@ -12080,7 +12080,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
                       {rosterLocked && <button onClick={saveRoster} disabled={!!savedMatch} title={saveTitle} style={{ ...bs(savedMatch ? "#5A9C3A" : "var(--accent)"), fontSize: 11, padding: mobile ? "5px 8px" : "2px 7px", display: "flex", alignItems: "center", gap: 4, opacity: 1, cursor: savedMatch ? "default" : "pointer" }}>
                         {savedMatch ? <Icon name="check" size={11} /> : <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ display: "block" }}><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z" /></svg>}{savedMatch ? "Saved" : editingSaved ? "Save changes" : "Save"}
                       </button>}
-                      {rosterLocked && <button data-logbtn="true" onClick={() => openLog()} aria-label={"Battle log" + (unreadHits ? ", " + unreadHits + " new" : "")} title="Every hit this game" style={{ ...bs("var(--blue)"), fontSize: 11, padding: mobile ? "5px 8px" : "2px 7px", display: "flex", alignItems: "center", gap: 4, position: "relative" }}>
+                      {rosterLocked && <button data-logbtn="true" onClick={() => openLog()} aria-label={"Battle log" + (unreadHits ? ", " + unreadHits + " new" : "")} title="Every hit this game" style={{ ...bs("var(--accent)"), fontSize: 11, padding: mobile ? "5px 8px" : "2px 7px", display: "flex", alignItems: "center", gap: 4, position: "relative" }}>
                         {unreadHits > 0 && <span data-unread={unreadHits} aria-hidden="true" style={{ position: "absolute", top: -7, right: -7, minWidth: 17, height: 17, padding: "0 4px", borderRadius: 9, background: "var(--miss)", color: "#fff", fontSize: 11, fontWeight: 700, lineHeight: "17px", textAlign: "center", fontFamily: "'Barlow Condensed', sans-serif" }}>{unreadHits}</span>}<Icon name="log" size={12} />Log</button>}
                       <div style={{ position: "relative" }}>
                         <button onClick={() => setCardsMenu(!cardsMenu)} aria-label="More roster options" aria-expanded={cardsMenu} style={{ ...bs("var(--muted)"), fontSize: 16, lineHeight: 1, padding: mobile ? "6px 10px" : "2px 8px" }}>{"\u22EF"}</button>
@@ -12132,7 +12132,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
                         }
                       }} style={{ ...bs(importMode === "opponent" ? "#B8341C" : "var(--accent)"), fontSize: 13, padding: "8px 12px" }}>Import</button>
                     </div>
-                    {importError && <div style={{ fontSize: 13, color: "#E0664A", marginTop: 4 }}><Icon name="x" size={12} /> {importError}</div>}
+                    {importError && <div style={{ fontSize: 13, color: "#C9603F", marginTop: 4 }}><Icon name="x" size={12} /> {importError}</div>}
                   </div>
                 )}
                 {[...roster].sort((a, b) => {
@@ -12156,7 +12156,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
                   <div style={{ position: "sticky", top: "calc(" + navH + " + " + barH + "px)", maxHeight: "calc(100vh - " + navH + " - " + (barH + 10) + "px)", overflowY: "auto", overflowX: "hidden" }}>
                     <div style={{ background: "linear-gradient(135deg, " + "#B8341C" + "18, var(--card))", border: "1px solid " + al("#B8341C", "35"), borderRadius: 4, padding: "8px 12px", marginBottom: 6, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                       <div>
-                        <div style={{ fontSize: 14, fontWeight: 700, color: "#E0664A", fontFamily: "'Barlow Condensed', sans-serif" }}>{oppF ? oppF.name : "Opponent"}</div>
+                        <div style={{ fontSize: 14, fontWeight: 700, color: "#C9603F", fontFamily: "'Barlow Condensed', sans-serif" }}>{oppF ? oppF.name : "Opponent"}</div>
                         <div style={{ fontSize: 13, color: "var(--muted)" }}>{oppRoster.operatives.reduce((s, o) => s + getOppWounds(o.id, o.wounds), 0)}W alive {"\u2022"} {oppRoster.operatives.filter(o => getOppWounds(o.id, o.wounds) <= 0).length} dead</div>
                       </div>
                       <div style={{ display: "flex", gap: 4 }}>
@@ -12209,7 +12209,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
                           }
                         }} style={{ ...bs(importMode === "opponent" ? "#B8341C" : "var(--accent)"), fontSize: 13, padding: "8px 12px" }}>Import</button>
                       </div>
-                      {importError && <div style={{ fontSize: 13, color: "#E0664A" }}><Icon name="x" size={12} /> {importError}</div>}
+                      {importError && <div style={{ fontSize: 13, color: "#C9603F" }}><Icon name="x" size={12} /> {importError}</div>}
                     </div>
                   )}
 
@@ -12261,7 +12261,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
 function SavedRosterLibrary({ rosters, games, menuId, setMenuId, onPlay, onEdit, onRename, onCopy, onDelete, locked, onView }) {
   const [gamesOf, setGamesOf] = useState(null);
   if (!rosters.length) return null;
-  const resColor = { win: "#5A9C3A", loss: "#E0664A", draw: "var(--gold)" };
+  const resColor = { win: "#8DAA5E", loss: "#C9603F", draw: "var(--gold)" };
   const small = { ...bs("var(--muted)"), padding: "5px 10px", fontSize: 11 };
   return (
     <div id="ks-saved-rosters" style={{ marginBottom: 12 }}>
@@ -12306,7 +12306,7 @@ function SavedRosterLibrary({ rosters, games, menuId, setMenuId, onPlay, onEdit,
               <div style={{ display: "flex", gap: 6, marginTop: 8, flexWrap: "wrap" }}>
                 <button onClick={() => onRename(r)} style={small}>Rename</button>
                 <button onClick={() => onCopy(r)} style={small}>Copy code</button>
-                <button onClick={() => onDelete(r)} style={{ ...small, color: "#E0664A", borderColor: "#B8341C60" }}>Delete</button>
+                <button onClick={() => onDelete(r)} style={{ ...small, color: "#C9603F", borderColor: "#B8341C60" }}>Delete</button>
               </div>
             )}
           </div>
@@ -12324,7 +12324,7 @@ function GameHistoryCard({ games, rosters, open, setOpen, openGame, setOpenGame,
   const tally = (games) => games.reduce((t, g) => ({ ...t, [g.result]: t[g.result] + 1 }), { win: 0, loss: 0, draw: 0 });
   const all = tally(games);
   const byTeam = Object.values(games.reduce((m, g) => { (m[g.f] = m[g.f] || { f: g.f, team: g.team, games: [] }).games.push(g); return m; }, {})).sort((a, b) => b.games.length - a.games.length);
-  const resColor = { win: "#5A9C3A", loss: "#E0664A", draw: "var(--gold)" };
+  const resColor = { win: "#8DAA5E", loss: "#C9603F", draw: "var(--gold)" };
   // Lifetime numbers: win rate (draws count as games), average score, the current run of results, record against each team.
   const winRate = Math.round(100 * all.win / games.length);
   const avg = (k) => { const v = games.reduce((t, g) => t + (Number(g[k]) || 0), 0) / games.length; return Math.round(v * 10) / 10; };
@@ -12353,7 +12353,7 @@ function GameHistoryCard({ games, rosters, open, setOpen, openGame, setOpenGame,
       {open && (
         <div style={{ padding: "0 12px 12px" }}>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 16px", fontSize: 13, color: "var(--text2)", padding: "2px 0 8px" }}>
-            <span>Average score: <strong style={{ color: "#5A9C3A" }}>You {avg("you")}</strong> {"\u00b7"} <strong style={{ color: "#E0664A" }}>Opponents {avg("them")}</strong></span>
+            <span>Average score: <strong style={{ color: "#5A9C3A" }}>You {avg("you")}</strong> {"\u00b7"} <strong style={{ color: "#C9603F" }}>Opponents {avg("them")}</strong></span>
             {streakText && <span>Streak: <strong style={{ color: resColor[games[0].result] }}>{streakText}</strong></span>}
           </div>
           <div style={{ ...h3, margin: "4px 0 4px" }}>Your teams</div>
@@ -12447,13 +12447,13 @@ function RosterViewer({ entry, onClose }) {
 }
 /* ═══ TERRAIN TYPES ═══ */
 const TERRAIN_TYPES = [
-  { name: "Heavy", color: "#E0664A", desc: "Larger terrain features. Can obscure operatives: if Heavy terrain is intervening between shooter and target (and more than 1\" from both), the target is obscured.", rules: ["Attacker must discard one success when target is obscured.", "All attacker crits become normal successes when target is obscured.", "Cannot obscure if within 1\" of either operative."] },
+  { name: "Heavy", color: "#C9603F", desc: "Larger terrain features. Can obscure operatives: if Heavy terrain is intervening between shooter and target (and more than 1\" from both), the target is obscured.", rules: ["Attacker must discard one success when target is obscured.", "All attacker crits become normal successes when target is obscured.", "Cannot obscure if within 1\" of either operative."] },
   { name: "Light", color: "var(--accent)", desc: "Smaller terrain features. No additional rules on its own, but other rules interact with it differently. Vantage terrain is also Light terrain.", rules: ["Provides cover but does not obscure.", "Operatives on Vantage can ignore Light terrain for targeting Concealed enemies below them."] },
   { name: "Blocking", color: "var(--muted)", desc: "Usually gaps between or underneath terrain. Visibility cannot be drawn through Blocking terrain. For cover and obscured purposes, gaps count as intervening like the terrain around them.", rules: ["Visibility cannot pass through.", "Treated as intervening for cover/obscured.", "Rare. Used to block specific gaps."] },
   { name: "Vantage", color: "var(--blue)", desc: "Upper levels operatives can stand on. Also counts as Light terrain. Provides shooting bonuses and targeting advantages against lower operatives.", rules: ["Shooting target 2\"+ lower with Engage: weapon gains Accurate 1. 4\"+ lower: Accurate 2.", "Targeting Concealed operatives 2\"+ lower: they can't use Light terrain for cover (but keep cover save as crit or get +1 save).", "For obscured, ignore Heavy terrain connected to Vantage the shooter or target is on.", "Operatives can jump from Vantage terrain higher than 2\"."] },
   { name: "Accessible", color: "#5A9C3A", desc: "Operatives can move through this terrain (e.g. doors, open hatches), but it costs an additional 1\" to do so. Only the center of the base needs to pass through.", rules: ["Move through costs +1\" extra.", "Base center determines passage, not full base.", "Takes precedence over normal terrain blocking."] },
   { name: "Insignificant", color: "#D5D6D7", desc: "Very small terrain. Ignored for climbing and dropping purposes. Operatives can move over it without going up and down.", rules: ["Ignore for climbing/dropping.", "Move over freely."] },
-  { name: "Exposed", color: "#E0664A", desc: "Terrain with large gaps or too small to hide behind. Never counts as intervening for cover or obscured purposes.", rules: ["Never provides cover.", "Never obscures.", "Common on fire steps, barricade feet, open hatchways."] },
+  { name: "Exposed", color: "#C9603F", desc: "Terrain with large gaps or too small to hide behind. Never counts as intervening for cover or obscured purposes.", rules: ["Never provides cover.", "Never obscures.", "Common on fire steps, barricade feet, open hatchways."] },
   { name: "Ceiling", color: "#9B59B6", desc: "Operatives with 50mm round bases or 60x35mm oval bases can move underneath regardless of model height. Must finish in a placeable location.", rules: ["Allows movement underneath for smaller-based operatives.", "Must still end action in valid position."] },
 ];
 
@@ -17930,7 +17930,7 @@ function NpoTracker({ pack, units, setUnits }) {
                     <span style={{ fontSize: 14, fontWeight: 700, color: dead ? "var(--muted)" : "var(--text)", fontFamily: "'Barlow Condensed', sans-serif", textDecoration: dead ? "line-through" : "none", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{u.label}</span>
                     {injured && <span style={{ fontSize: 11, color: "var(--gold)" }}>injured</span>}
                   </button>
-                  <button onClick={() => setW(u.uid, u.wounds - 1)} aria-label="Lose a wound" style={{ width: 32, height: 32, border: "1px solid #B8341C60", borderRadius: 4, background: "transparent", color: "#E0664A", cursor: "pointer", fontSize: 16 }}>{"−"}</button>
+                  <button onClick={() => setW(u.uid, u.wounds - 1)} aria-label="Lose a wound" style={{ width: 32, height: 32, border: "1px solid #B8341C60", borderRadius: 4, background: "transparent", color: "#C9603F", cursor: "pointer", fontSize: 16 }}>{"−"}</button>
                   <span style={{ minWidth: 48, textAlign: "center", fontSize: 15, fontWeight: 700, color: dead ? "#B8341C" : injured ? "var(--gold)" : "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>{u.wounds}/{u.max}</span>
                   <button onClick={() => setW(u.uid, u.wounds + 1)} aria-label="Regain a wound" style={{ width: 32, height: 32, border: "1px solid #3D6B3F80", borderRadius: 4, background: "transparent", color: "#5A9C3A", cursor: "pointer", fontSize: 16 }}>+</button>
                   <button onClick={() => remove(u.uid)} aria-label="Remove" style={{ width: 32, height: 32, border: "1px solid var(--line)", borderRadius: 4, background: "transparent", color: "var(--muted)", cursor: "pointer", fontSize: 13 }}>{"✕"}</button>
@@ -18171,7 +18171,7 @@ function TutMap({ scene, hp }) {
 // Engage vs Conceal, in the open vs in cover. Used by the tutorial and by Rules (Orders, Cover).
 // ── Rule diagrams (Rules tab, shown when a rule is opened): two small panels each, one where the rule applies and one
 // where it doesn't. Top-down unless noted. Red: an enemy. Blue: your operative. 1" is 16 units. ──
-const DG = { enemy: "#D0573A", mine: "#6B9BF7", inch: 16 };
+const DG = { enemy: "#D0573A", mine: "#8AA3BE", inch: 16 };
 const dgBase = (x, y, col) => <circle cx={x} cy={y} r="6" fill={al(col, "40")} stroke={col} strokeWidth="1.5" />;
 const dgRing = (x, y) => <circle cx={x} cy={y} r={6 + DG.inch} fill="none" stroke="var(--muted2)" strokeWidth="1" strokeDasharray="2 2" />;
 const dgLine = (x1, y1, x2, y2, col) => <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={col || "var(--gold)"} strokeWidth="1.5" strokeDasharray="4 3" />;
@@ -18247,7 +18247,7 @@ const RULE_DIAGRAMS = {
 
 function OrderGrid() {
   const cell = (order, cover) => {
-    const col = order === "engage" ? "#C9772E" : "#6B9BF7";
+    const col = order === "engage" ? "#C4682F" : "#8AA3BE";
     const safe = order === "conceal" && cover;
     return (
       <div style={{ background: "var(--bg)", border: "1px solid " + (safe ? "var(--blue)" : "var(--raised)"), borderRadius: 6, padding: "6px 6px 8px" }}>
@@ -18268,7 +18268,7 @@ function OrderGrid() {
   return (
     <div role="img" aria-label="An Engage operative can be shot whenever it's visible. A Conceal operative can't be shot while it's in cover, but can be shot in the open." style={{ display: "grid", gridTemplateColumns: "58px 1fr 1fr", gap: 6, marginBottom: 12, maxWidth: 520 }}>
       <div />{head("In the open")}{head("In cover")}
-      {rowHead("Engage", "#C9772E")}{cell("engage", false)}{cell("engage", true)}
+      {rowHead("Engage", "#C4682F")}{cell("engage", false)}{cell("engage", true)}
       {rowHead("Conceal", "var(--blue)")}{cell("conceal", false)}{cell("conceal", true)}
       <div /><div style={{ gridColumn: "span 2", fontSize: 12, color: "var(--muted)" }}>Left: an enemy shooting. Right: your operative.</div>
     </div>
@@ -18462,7 +18462,7 @@ function Tutorial({ onExit }) {
         <TutMap scene={order === "engage" ? "move" : "start"} hp={hp} />
         <Say>You activate your <B color="#5A9C3A">Sergeant</B>. He's behind a wall, and the Kommando Boy is out in the open. Pick his order:</Say>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 12 }}>
-          {[["engage", "Engage", "#C9772E", "Can Shoot. Can be shot whenever he's visible."], ["conceal", "Conceal", "#6B9BF7", "Can't be shot behind the wall. Can't Shoot."]].map(([id, label, col, txt]) => (
+          {[["engage", "Engage", "#C4682F", "Can Shoot. Can be shot whenever he's visible."], ["conceal", "Conceal", "#8AA3BE", "Can't be shot behind the wall. Can't Shoot."]].map(([id, label, col, txt]) => (
             <button key={id} onClick={() => setOrder(id)} style={{ textAlign: "left", padding: 12, borderRadius: 6, cursor: "pointer", border: "2px solid " + (order === id ? col : "var(--line)"), background: order === id ? al(col, "18") : "var(--card)" }}>
               <div style={{ fontSize: 16, fontWeight: 700, color: col, fontFamily: "'Barlow Condensed', sans-serif" }}>{label}</div>
               <div style={{ fontSize: 13, color: "var(--text2)", lineHeight: 1.5, marginTop: 2 }}>{txt}</div>
@@ -19161,8 +19161,8 @@ function CampaignMap({ c, selected, onTap, labels }) {
             {label && <text x={x} y={y + 7} textAnchor="middle" fontSize="11" fontWeight="700" fill="#FFB627" fontFamily="'Barlow Condensed', sans-serif">{label}</text>}
             {n === c.base && <path d={`M${x - 23} ${y + 5}v-12l9 3-9 3`} fill="#FFB627" stroke="#FFB627" strokeWidth="1.5" strokeLinejoin="round" />}
             {c.camps.includes(n) && <path d={`M${x - 23} ${y + 5}v-12l9 3-9 3`} fill="var(--accent)" stroke="var(--accent)" strokeWidth="1.5" strokeLinejoin="round" />}
-            {(opp.base || opp.camp) && <path d={`M${x + 14} ${y + 5}v-12l9 3-9 3`} fill="#E0664A" stroke="#E0664A" strokeWidth="1.5" strokeLinejoin="round" />}
-            {opp.team && <circle cx={x + 19} cy={y + 9} r="4.5" fill="#E0664A" />}
+            {(opp.base || opp.camp) && <path d={`M${x + 14} ${y + 5}v-12l9 3-9 3`} fill="#C9603F" stroke="#C9603F" strokeWidth="1.5" strokeLinejoin="round" />}
+            {opp.team && <circle cx={x + 19} cy={y + 9} r="4.5" fill="#C9603F" />}
             {n === c.at && <circle cx={x} cy={y + 11} r="6.5" fill="#5A9C3A" stroke="var(--bg)" strokeWidth="1.5" />}
           </g>
         );
@@ -19179,7 +19179,7 @@ class CampaignBoundary extends React.Component {
   render() {
     if (!this.state.failed) return this.props.children;
     return (
-      <div className="ks-plate" style={{ ...cd, padding: 14, ...tint("#E0664A")}}>
+      <div className="ks-plate" style={{ ...cd, padding: 14, ...tint("#C9603F")}}>
         <div style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>The campaign card hit a problem</div>
         <div style={{ ...mu, fontSize: 13, marginTop: 4 }}>Your campaign is still saved. Try again, and if it keeps happening, back up from the ⋯ menu and let us know.</div>
         <button onClick={() => this.setState({ failed: false })} style={{ ...bs("var(--muted)"), marginTop: 8, padding: "8px 14px", fontSize: 13 }}>Try again</button>
@@ -19336,7 +19336,7 @@ function CampaignCard({ c, setC, mobile, f, showToast, playing }) {
           <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 4 }}>
             <span style={chip}>{cpTotal} CP</span>
             <span style={chip}>{c.sp}/10 SP</span>
-            <span style={{ ...chip, color: c.threat >= c.maxThreat - 2 ? "#E0664A" : "var(--text2)" }}>Threat {c.threat}/{c.maxThreat}</span>
+            <span style={{ ...chip, color: c.threat >= c.maxThreat - 2 ? "#C9603F" : "var(--text2)" }}>Threat {c.threat}/{c.maxThreat}</span>
           </div>
           {!open && c.phase === "battle" && here.cond && <div style={{ fontSize: 13, color: "var(--text2)", marginTop: 6 }}>Battle condition: <span style={{ color: "var(--text)", fontWeight: 600 }}>{CTE_RULES[here.cond].name}</span>. {CTE_RULES[here.cond].text}</div>}
         </div>
@@ -19368,13 +19368,13 @@ function CampaignCard({ c, setC, mobile, f, showToast, playing }) {
               {c.mode === "group" && <div style={{ ...mu, fontSize: 12, marginTop: 4 }}>If you and your opponent are in different hexes, use the hex of whoever doesn't have initiative during set up.</div>}
               <div style={{ fontSize: 13, color: "var(--text2)", marginTop: 10 }}>Record the result with End game (in the ⋯ menu) to save it to your history too, or here:</div>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center", margin: "8px 0" }}>
-                <Stepper label="Enemies taken out" value={incap} color="#E0664A" onMinus={() => setIncap(Math.max(0, incap - 1))} onPlus={() => setIncap(incap + 1)} />
+                <Stepper label="Enemies taken out" value={incap} color="#C9603F" onMinus={() => setIncap(Math.max(0, incap - 1))} onPlus={() => setIncap(incap + 1)} />
                 <span style={{ ...mu, fontSize: 12, flex: "1 1 160px" }}>For Headhunter: operatives with 5 or fewer wounds count as 0, 6-10 wounds as 1, 11 or more as 2.</span>
               </div>
               <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                 <button onClick={() => { put(cteBattle(c, "win", incap)); setIncap(0); }} style={btn("#5A9C3A")}>Won</button>
                 <button onClick={() => { put(cteBattle(c, "draw", incap)); setIncap(0); }} style={btn("var(--gold)")}>Drew</button>
-                <button onClick={() => { put(cteBattle(c, "loss", incap)); setIncap(0); }} style={btn("#E0664A")}>Lost</button>
+                <button onClick={() => { put(cteBattle(c, "loss", incap)); setIncap(0); }} style={btn("#C9603F")}>Lost</button>
                 {c.mode === "group" && <button onClick={() => put(cteBattle(c, "bye", 0))} style={btn("var(--muted)")}>Bye (no game)</button>}
               </div>
             </div>
@@ -19391,7 +19391,7 @@ function CampaignCard({ c, setC, mobile, f, showToast, playing }) {
                 {hereRule && /Search:/.test(hereRule.text) && <button onClick={startSearch} disabled={!canSearch} style={btn("var(--accent)", canSearch)}>Search {searchCost} SP</button>}
                 {c.camps.length < 2 && <button onClick={() => doEncamp(null)} disabled={!canEncamp} style={btn("var(--accent)", canEncamp)}>Encamp {encampCost} SP</button>}
                 {c.camps.length >= 2 && canEncamp && c.camps.map(n => <button key={n} onClick={() => doEncamp(n)} style={btn("var(--accent)")}>Encamp {encampCost} SP, drop hex {n}</button>)}
-                {demolishable && <button onClick={doDemolish} disabled={c.sp < 3} style={btn("#E0664A", c.sp >= 3)}>Demolish 3 SP</button>}
+                {demolishable && <button onClick={doDemolish} disabled={c.sp < 3} style={btn("#C9603F", c.sp >= 3)}>Demolish 3 SP</button>}
                 <button onClick={() => put(toAction(cteLog(c, "Took no campaign action.")))} style={btn("var(--muted)")}>Skip</button>
               </div>
             </div>
@@ -19402,11 +19402,11 @@ function CampaignCard({ c, setC, mobile, f, showToast, playing }) {
               <div style={{ fontSize: 13, color: "var(--text2)" }}>Searching hex {c.at}. Anything the app didn't do for you, apply with the numbers below.</div>
               {ruleBox(here.loc)}
               {threatAsk && (
-                <div style={{ marginTop: 8, padding: "8px 10px", borderRadius: 6, background: "#E0664A15", border: "1px solid #E0664A50" }}>
+                <div style={{ marginTop: 8, padding: "8px 10px", borderRadius: 6, background: "#C9603F15", border: "1px solid #C9603F50" }}>
                   <div style={{ fontSize: 13, color: "var(--text)" }}>The threat roll was 5+. Spend 1 SP to stop the threat level rising?</div>
                   <div style={{ display: "flex", gap: 6, marginTop: 6 }}>
                     <button onClick={() => { put(cteLog(spend(c, 1), "Spent 1 SP to keep the threat level down.")); setThreatAsk(false); }} disabled={c.sp < 1} style={btn("#5A9C3A", c.sp >= 1)}>Spend 1 SP</button>
-                    <button onClick={() => { put(cteLog({ ...c, threat: Math.min(10, c.threat + 1) }, "Threat level up to " + Math.min(10, c.threat + 1) + ".")); setThreatAsk(false); }} style={btn("#E0664A")}>Let it rise</button>
+                    <button onClick={() => { put(cteLog({ ...c, threat: Math.min(10, c.threat + 1) }, "Threat level up to " + Math.min(10, c.threat + 1) + ".")); setThreatAsk(false); }} style={btn("#C9603F")}>Let it rise</button>
                   </div>
                 </div>
               )}
@@ -19436,7 +19436,7 @@ function CampaignCard({ c, setC, mobile, f, showToast, playing }) {
 
           {c.phase === "over" && (
             <div>
-              <div style={{ fontSize: 16, fontWeight: 700, color: c.mode === "solo" ? (cpTotal >= 10 ? "#5A9C3A" : "#E0664A") : "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>
+              <div style={{ fontSize: 16, fontWeight: 700, color: c.mode === "solo" ? (cpTotal >= 10 ? "#5A9C3A" : "#C9603F") : "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>
                 {c.mode === "solo" ? (cpTotal >= 10 ? "Expedition succeeded with " + cpTotal + " Campaign points." : "The expedition withdrew with " + cpTotal + " Campaign points (10 needed).") : "Campaign over: " + cpTotal + " Campaign points. Compare with your group for Warlord and the other titles."}
               </div>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))", gap: 6, marginTop: 8 }}>
@@ -19457,7 +19457,7 @@ function CampaignCard({ c, setC, mobile, f, showToast, playing }) {
               <span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" style={{ verticalAlign: "-1px" }}><circle cx="5" cy="5" r="4.5" fill="#5A9C3A" /></svg> You</span>
               <span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" style={{ verticalAlign: "-1px" }}><path d="M1 10V0l8 3-8 3" fill="var(--gold)" /></svg> Base</span>
               <span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" style={{ verticalAlign: "-1px" }}><path d="M1 10V0l8 3-8 3" fill="var(--accent)" /></svg> Camp</span>
-              {c.mode === "group" && <span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" style={{ verticalAlign: "-1px" }}><circle cx="5" cy="5" r="4.5" fill="#E0664A" /></svg> Others</span>}
+              {c.mode === "group" && <span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" style={{ verticalAlign: "-1px" }}><circle cx="5" cy="5" r="4.5" fill="#C9603F" /></svg> Others</span>}
             </div>
           </div>
 
@@ -19489,9 +19489,9 @@ function CampaignCard({ c, setC, mobile, f, showToast, playing }) {
                     {Object.keys(CTE_RULES).filter(k => k[1] === "C" && k[0] === (kind === "tomb" ? "T" : "S")).map(k => <option key={k} value={k}>{CTE_RULES[k].name}</option>)}
                   </select>
                   {sel !== c.at && <button onClick={() => put(cteLog({ ...c, at: sel }, "Moved the kill team to hex " + sel + " by hand."))} style={btn("var(--muted)")}>Put my kill team here</button>}
-                  {c.camps.includes(sel) && <button onClick={() => put(cteLog({ ...c, camps: c.camps.filter(n => n !== sel) }, "Removed the camp in hex " + sel + "."))} style={btn("#E0664A")}>Remove my camp</button>}
+                  {c.camps.includes(sel) && <button onClick={() => put(cteLog({ ...c, camps: c.camps.filter(n => n !== sel) }, "Removed the camp in hex " + sel + "."))} style={btn("#C9603F")}>Remove my camp</button>}
                   {!m.blocked.includes(sel) && <button onClick={() => put({ ...c, hexes: { ...c.hexes, [sel]: { ...hex, blocked: !hex.blocked } } })} style={btn("var(--muted)")}>{hex.blocked ? "Unblock" : "Block"}</button>}
-                  {c.mode === "group" && ["base", "camp", "team"].map(k => { const on = !!(hex.opp || {})[k]; return <button key={k} onClick={() => put({ ...c, hexes: { ...c.hexes, [sel]: { ...hex, opp: { ...(hex.opp || {}), [k]: !on } } } })} style={{ ...btn(on ? "#E0664A" : "var(--muted)"), background: on ? "#E0664A20" : "transparent" }}>{on ? "Remove " : "Mark "}opponent {k === "team" ? "kill team" : k}</button>; })}
+                  {c.mode === "group" && ["base", "camp", "team"].map(k => { const on = !!(hex.opp || {})[k]; return <button key={k} onClick={() => put({ ...c, hexes: { ...c.hexes, [sel]: { ...hex, opp: { ...(hex.opp || {}), [k]: !on } } } })} style={{ ...btn(on ? "#C9603F" : "var(--muted)"), background: on ? "#C9603F20" : "transparent" }}>{on ? "Remove " : "Mark "}opponent {k === "team" ? "kill team" : k}</button>; })}
                 </div>
               )}
             </div>
@@ -19506,14 +19506,14 @@ function CampaignCard({ c, setC, mobile, f, showToast, playing }) {
               <div style={{ display: "flex", flexWrap: "wrap", gap: 14 }}>
                 <Stepper label="Campaign points" value={c.cp} color="#5A9C3A" onMinus={() => put({ ...c, cp: Math.max(0, c.cp - 1) })} onPlus={() => put({ ...c, cp: c.cp + 1 })} />
                 <Stepper label="Supply" value={c.sp} color="var(--gold)" onMinus={() => put({ ...c, sp: Math.max(0, c.sp - 1) })} onPlus={() => put({ ...c, sp: Math.min(10, c.sp + 1) })} />
-                <Stepper label="Threat" value={c.threat} color="#E0664A" onMinus={() => put({ ...c, threat: Math.max(0, c.threat - 1) })} onPlus={() => put({ ...c, threat: Math.min(c.maxThreat, c.threat + 1) })} />
+                <Stepper label="Threat" value={c.threat} color="#C9603F" onMinus={() => put({ ...c, threat: Math.max(0, c.threat - 1) })} onPlus={() => put({ ...c, threat: Math.min(c.maxThreat, c.threat + 1) })} />
                 <Stepper label="Enemies taken out" value={c.stats.incap} color="var(--muted)" onMinus={() => put({ ...c, stats: { ...c.stats, incap: Math.max(0, c.stats.incap - 1) } })} onPlus={() => put({ ...c, stats: { ...c.stats, incap: c.stats.incap + 1 } })} />
               </div>
               {cteCampCp(c) > 0 && <div style={{ ...mu, fontSize: 12, marginTop: 6 }}>Your camps add {cteCampCp(c)} Campaign point{cteCampCp(c) === 1 ? "" : "s"} on top of these while you hold them.</div>}
               <div style={{ ...h3, margin: "10px 0 4px" }}>Go to phase</div>
               <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                 {phases.map(([id, label]) => <button key={id} onClick={() => { put({ ...c, phase: id }); setPendingSearch(null); setMode(null); }} style={btn(c.phase === id ? "var(--blue)" : "var(--muted)")}>{label}</button>)}
-                <button onClick={() => put(cteLog({ ...c, phase: "over" }, "Ended the campaign by hand."))} style={btn("#E0664A")}>End campaign</button>
+                <button onClick={() => put(cteLog({ ...c, phase: "over" }, "Ended the campaign by hand."))} style={btn("#C9603F")}>End campaign</button>
               </div>
             </div>
           )}
@@ -19621,7 +19621,7 @@ function FeatureHint({ k, text, style }) {
 
 function Switch({ on, onChange, label }) {
   return (
-    <button role="switch" aria-checked={on} aria-label={label} onClick={() => onChange(!on)} style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "6px 12px", borderRadius: 6, cursor: "pointer", flexShrink: 0, border: "1px solid " + (on ? "#5A9C3A" : "var(--line)"), background: on ? "#5A9C3A20" : "transparent", color: on ? "#7CC05C" : "var(--muted)", fontSize: 13, fontWeight: 600 }}>
+    <button role="switch" aria-checked={on} aria-label={label} onClick={() => onChange(!on)} style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "6px 12px", borderRadius: 6, cursor: "pointer", flexShrink: 0, border: "1px solid " + (on ? "#5A9C3A" : "var(--line)"), background: on ? "#5A9C3A20" : "transparent", color: on ? "#8DAA5E" : "var(--muted)", fontSize: 13, fontWeight: 600 }}>
       <span style={{ width: 30, height: 16, borderRadius: 8, background: on ? "#5A9C3A" : "var(--line)", position: "relative", display: "inline-block" }}><span style={{ position: "absolute", top: 2, left: on ? 16 : 2, width: 12, height: 12, borderRadius: "50%", background: "var(--text)", transition: "left 0.15s" }} /></span>
       {on ? "On" : "Off"}
     </button>
@@ -19814,6 +19814,7 @@ const CHANGELOG = [
     ["new", "Prefer the old slate and orange? Pick Slate in Settings, under Appearance."],
     ["better", "Your rosters, Missions, Rules and Campaign match the new look too."],
     ["better", "During a game, each operative's wounds show as a row of pips, one per wound."],
+    ["better", "Calmer colors to match: notices and the Log button in brass, Conceal and online play in steel blue, Engage in rust, and damage, losses and wins in darker red and green. Dice colors are unchanged."],
     ["better", "About KillSheet at the bottom of each screen starts closed, so short screens show your own things first. Tap it to read it."],
   ] },
   { date: "2026-11-14", items: [
@@ -20125,8 +20126,8 @@ function FeedbackForm({ onClose, tab, error }) {
             <input id="ks-fb-contact" value={contact} maxLength={200} onChange={e => setContact(e.target.value)} placeholder="Email or Reddit name" autoComplete="email" style={field} />
             <input aria-hidden="true" tabIndex={-1} autoComplete="off" value={trap} onChange={e => setTrap(e.target.value)} name="website" style={{ position: "absolute", left: -9999, width: 1, height: 1, opacity: 0 }} />
             <p style={{ ...mu, fontSize: 12, margin: "8px 0 12px" }}>Sent with it: the KillSheet version, your device type and screen size{error ? ", and the error" : ""}. Nothing else.</p>
-            {state === "failed" && <p role="alert" style={{ fontSize: 13, color: "#E0664A", margin: "0 0 10px" }}>Couldn't send it. Check your connection and try again.</p>}
-            {state === "busy" && <p role="alert" style={{ fontSize: 13, color: "#E0664A", margin: "0 0 10px" }}>That's a lot of messages in a short time. Try again in an hour.</p>}
+            {state === "failed" && <p role="alert" style={{ fontSize: 13, color: "#C9603F", margin: "0 0 10px" }}>Couldn't send it. Check your connection and try again.</p>}
+            {state === "busy" && <p role="alert" style={{ fontSize: 13, color: "#C9603F", margin: "0 0 10px" }}>That's a lot of messages in a short time. Try again in an hour.</p>}
             <button onClick={send} disabled={!message.trim() || state === "sending"} style={{ ...bs("var(--accent)"), padding: "10px 18px", fontSize: 14, opacity: !message.trim() || state === "sending" ? 0.5 : 1 }}>{state === "sending" ? "Sending..." : "Send"}</button>
           </>
         )}
@@ -20170,15 +20171,15 @@ function AdminPage({ onClose }) {
         {note && <p role="status" style={{ ...mu, fontSize: 14, margin: "0 0 10px" }}>{note}</p>}
         {items && items.length === 0 && <p style={{ ...mu, fontSize: 14 }}>No messages.</p>}
         {items && items.map(m => (
-          <div key={m.id} data-feedback={m.id} style={{ ...cd, padding: 12, marginBottom: 8, ...tint((m.kind === "problem" || m.kind === "crash" ? "#E0664A" : m.kind === "idea" ? "var(--blue)" : "var(--line)"))}}>
+          <div key={m.id} data-feedback={m.id} style={{ ...cd, padding: 12, marginBottom: 8, ...tint((m.kind === "problem" || m.kind === "crash" ? "#C9603F" : m.kind === "idea" ? "var(--blue)" : "var(--line)"))}}>
             <div style={{ display: "flex", gap: 8, alignItems: "baseline", flexWrap: "wrap" }}>
               <span style={{ fontSize: 12, fontWeight: 700, color: "var(--text2)", textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: "'Barlow Condensed', sans-serif" }}>{kindLabel[m.kind] || m.kind}</span>
               <span style={{ fontSize: 12, color: "var(--muted)", flex: 1 }}>{new Date(m.created_at).toLocaleString()}</span>
-              <button onClick={() => remove(m)} style={{ ...bs("#E0664A"), padding: "4px 10px", fontSize: 12 }}>Delete</button>
+              <button onClick={() => remove(m)} style={{ ...bs("#C9603F"), padding: "4px 10px", fontSize: 12 }}>Delete</button>
             </div>
             <div style={{ fontSize: 15, lineHeight: 1.5, margin: "6px 0", whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{m.message}</div>
             {m.contact && <div style={{ fontSize: 13, color: "var(--text2)", overflowWrap: "anywhere" }}>Reply to: {m.contact}</div>}
-            {m.error && <div style={{ fontSize: 12, color: "#E0664A", marginTop: 4, overflowWrap: "anywhere" }}>Error: {m.error}</div>}
+            {m.error && <div style={{ fontSize: 12, color: "#C9603F", marginTop: 4, overflowWrap: "anywhere" }}>Error: {m.error}</div>}
             <div style={{ fontSize: 12, color: "var(--muted)", marginTop: 4 }}>{[m.device, m.screen, m.tab && "tab: " + m.tab, m.version && "version " + m.version].filter(Boolean).join(" · ")}</div>
           </div>
         ))}
@@ -20379,7 +20380,7 @@ function AccountPanel({ account, setAccount, note, onClose }) {
           <div style={{ flex: 1, fontSize: 21, fontWeight: 700, color: "var(--accent)", fontFamily: TITLE_FONT, letterSpacing: "0.02em" }}>Account</div>
           <button autoFocus onClick={onClose} aria-label="Close" style={{ ...bs("var(--muted)"), padding: "8px 10px", display: "inline-flex" }}><Icon name="x" size={18} /></button>
         </div>
-        {message && <p role={bad ? "alert" : "status"} style={{ fontSize: 14, color: bad ? "#E0664A" : "var(--text2)", margin: "0 0 10px", lineHeight: 1.45 }}>{message}</p>}
+        {message && <p role={bad ? "alert" : "status"} style={{ fontSize: 14, color: bad ? "#C9603F" : "var(--text2)", margin: "0 0 10px", lineHeight: 1.45 }}>{message}</p>}
         {account ? (
           <>
             <div style={{ ...cd, padding: 14 }}>
@@ -20397,11 +20398,11 @@ function AccountPanel({ account, setAccount, note, onClose }) {
                 <>
                   <p style={{ fontSize: 14, color: "var(--text)", margin: "0 0 10px", lineHeight: 1.45 }}>This deletes your account and its cloud backup for good. Other devices will be signed out. What's on this device stays.</p>
                   <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                    <button onClick={deleteIt} disabled={busy} style={{ ...bs("#E0664A"), padding: "10px 14px", fontSize: 13 }}>Delete my account</button>
+                    <button onClick={deleteIt} disabled={busy} style={{ ...bs("#C9603F"), padding: "10px 14px", fontSize: 13 }}>Delete my account</button>
                     <button onClick={() => setConfirmDelete(false)} style={{ ...bs("var(--muted)"), padding: "10px 14px", fontSize: 13 }}>Keep it</button>
                   </div>
                 </>
-              ) : <button onClick={() => setConfirmDelete(true)} style={{ ...bs("#E0664A"), padding: "8px 12px", fontSize: 12 }}>Delete my account</button>}
+              ) : <button onClick={() => setConfirmDelete(true)} style={{ ...bs("#C9603F"), padding: "8px 12px", fontSize: 12 }}>Delete my account</button>}
             </div>
           </>
         ) : (
@@ -22053,12 +22054,12 @@ async function runSelfTest(hooks) {
   window.__ksSelfTest = { passed, failed: results.length - passed, results };
   panel.innerHTML = "";
   const head = document.createElement("div");
-  head.style.cssText = "font:700 16px 'Barlow Condensed',sans-serif;margin-bottom:8px;color:" + (passed === results.length ? "#5A9C3A" : "#E0664A");
+  head.style.cssText = "font:700 16px 'Barlow Condensed',sans-serif;margin-bottom:8px;color:" + (passed === results.length ? "#5A9C3A" : "#C9603F");
   head.textContent = "Self-test: " + passed + " of " + results.length + " passed";
   panel.appendChild(head);
   results.forEach(r => {
     const line = document.createElement("div");
-    line.style.cssText = "padding:4px 0;border-top:1px solid var(--raised);color:" + (r.ok ? "var(--text2)" : "#E0664A");
+    line.style.cssText = "padding:4px 0;border-top:1px solid var(--raised);color:" + (r.ok ? "var(--text2)" : "#C9603F");
     line.textContent = (r.ok ? "PASS  " : "FAIL  ") + r.name + (r.note ? ": " + r.note : "") + " (" + (r.ms / 1000).toFixed(1) + "s)";
     panel.appendChild(line);
   });
@@ -22207,7 +22208,7 @@ function App() {
       {update && update !== laterFor
         ? <NoticeBar color="var(--accent)" text={"A new version of KillSheet is ready." + (mp.status === "connected" ? " Updating reloads the page, so you'll reconnect to your online game." : "")} action="Update" onAction={() => window.location.reload()} onDismiss={() => setLaterFor(update)} dismissLabel="Later" />
         : onOldAddress() && !moveNoteHidden ? <NoticeBar color="var(--accent)" text="KillSheet has a new address: killsheet.app. Your data can come with you." action="Move" onAction={() => setShowMove(true)} onDismiss={() => setMoveNoteHidden(true)} dismissLabel="Dismiss" />
-        : newsSince(seenNews).length > 0 && <NoticeBar color="var(--blue)" text="KillSheet was updated." action="What's new" onAction={openNews} onDismiss={() => setSeenNews(CHANGELOG[0].date)} dismissLabel="Dismiss" />}
+        : newsSince(seenNews).length > 0 && <NoticeBar color="var(--accent)" text="KillSheet was updated." action="What's new" onAction={openNews} onDismiss={() => setSeenNews(CHANGELOG[0].date)} dismissLabel="Dismiss" />}
       {/* NAV */}
       <nav style={{ display: "flex", background: "var(--card)", borderBottom: "1px solid var(--line)", boxShadow: "0 2px 12px rgba(0,0,0,0.5)" }}>
         {!mobile && (

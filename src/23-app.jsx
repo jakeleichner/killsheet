@@ -136,7 +136,7 @@ function App() {
       {update && update !== laterFor
         ? <NoticeBar color="var(--accent)" text={"A new version of KillSheet is ready." + (mp.status === "connected" ? " Updating reloads the page, so you'll reconnect to your online game." : "")} action="Update" onAction={() => window.location.reload()} onDismiss={() => setLaterFor(update)} dismissLabel="Later" />
         : onOldAddress() && !moveNoteHidden ? <NoticeBar color="var(--accent)" text="KillSheet has a new address: killsheet.app. Your data can come with you." action="Move" onAction={() => setShowMove(true)} onDismiss={() => setMoveNoteHidden(true)} dismissLabel="Dismiss" />
-        : newsSince(seenNews).length > 0 && <NoticeBar color="var(--blue)" text="KillSheet was updated." action="What's new" onAction={openNews} onDismiss={() => setSeenNews(CHANGELOG[0].date)} dismissLabel="Dismiss" />}
+        : newsSince(seenNews).length > 0 && <NoticeBar color="var(--accent)" text="KillSheet was updated." action="What's new" onAction={openNews} onDismiss={() => setSeenNews(CHANGELOG[0].date)} dismissLabel="Dismiss" />}
       {/* NAV */}
       <nav style={{ display: "flex", background: "var(--card)", borderBottom: "1px solid var(--line)", boxShadow: "0 2px 12px rgba(0,0,0,0.5)" }}>
         {!mobile && (

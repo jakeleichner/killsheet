@@ -211,7 +211,7 @@ function VsPair({ kind, children }) {
   return (
     <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, marginBottom: 12, position: "relative" }}>
       {children}
-      <span aria-hidden="true" data-vs={kind} style={{ position: "absolute", left: "50%", top: 22, transform: "translate(-50%, -50%)", width: 26, height: 26, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--bg)", border: "1px solid var(--line)", color: kind === "fight" ? "#E0664A" : "var(--accent)", boxShadow: "0 2px 6px rgba(0,0,0,0.5)", zIndex: 2 }}>
+      <span aria-hidden="true" data-vs={kind} style={{ position: "absolute", left: "50%", top: 22, transform: "translate(-50%, -50%)", width: 26, height: 26, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--bg)", border: "1px solid var(--line)", color: kind === "fight" ? "#C9603F" : "var(--accent)", boxShadow: "0 2px 6px rgba(0,0,0,0.5)", zIndex: 2 }}>
         <Icon name={kind === "fight" ? "swords" : "arrowRight"} size={14} />
       </span>
     </div>
@@ -385,7 +385,7 @@ function FightScreen({ fight, dropped, enemies, defWeapons, sideColor, onAct, on
           ? <div style={{ fontSize: 12, color: "var(--muted)", marginTop: 2 }}>{s.weapon.name} {"·"} {s.weapon.atk} {"·"} {s.weapon.hit} {"·"} {s.weapon.dmg}{s.weapon.wr && s.weapon.wr !== "-" ? " · " + s.weapon.wr : ""}{s.op.injured ? " · injured: hits on 1 worse" : ""}</div>
           : <div style={{ fontSize: 12, color: "var(--muted)", marginTop: 2 }}>Picking a weapon</div>}
         {dice(role)}
-        {pop && pop.role === role && <span key={pop.key} className="ks-pop" style={{ position: "absolute", right: 10, top: 8, fontSize: 20, fontWeight: 700, color: "#E0664A", fontFamily: "'Barlow Condensed', sans-serif", pointerEvents: "none", ...(pop.text ? { color: "#9FDCFF", letterSpacing: "0.06em" } : {}) }}>{pop.text ? pop.text.toUpperCase() : "-" + pop.amount}</span>}
+        {pop && pop.role === role && <span key={pop.key} className="ks-pop" style={{ position: "absolute", right: 10, top: 8, fontSize: 20, fontWeight: 700, color: "#C9603F", fontFamily: "'Barlow Condensed', sans-serif", pointerEvents: "none", ...(pop.text ? { color: "#9FDCFF", letterSpacing: "0.06em" } : {}) }}>{pop.text ? pop.text.toUpperCase() : "-" + pop.amount}</span>}
       </div>
     );
   };
@@ -447,7 +447,7 @@ function FightScreen({ fight, dropped, enemies, defWeapons, sideColor, onAct, on
         <div style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif", marginBottom: 2 }}>{f.online ? "Your turn" : name(me) + "'s turn"}: use one success</div>
         <div style={{ fontSize: 12, color: "var(--muted)", marginBottom: 8 }}>Using the {use === "crit" ? "crit" : "normal success"} with the white outline. Tap another of your bright dice to use that instead.</div>
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-          <button onClick={() => onAct({ type: "act", role: me, kind: "strike", i: pick })} style={{ ...bs("#E0664A"), ...big, background: "#B8341C30" }}><Icon name="melee" size={14} /> Strike: {fightDmg(f[me].weapon, use)} damage</button>
+          <button onClick={() => onAct({ type: "act", role: me, kind: "strike", i: pick })} style={{ ...bs("#C9603F"), ...big, background: "#B8341C30" }}><Icon name="melee" size={14} /> Strike: {fightDmg(f[me].weapon, use)} damage</button>
           {blocks.map(b => <button key={b.h} onClick={() => onAct({ type: "act", role: me, kind: "block", i: pick, j: b.j })} style={{ ...bs("var(--blue)"), ...big }}>Block their {fightWords(b.h)}</button>)}
         </div>
         {brutal ? <div style={{ fontSize: 12, color: "var(--muted)", marginTop: 6 }}>Their weapon is Brutal: only crits can block it.</div> : null}
@@ -477,7 +477,7 @@ function FightScreen({ fight, dropped, enemies, defWeapons, sideColor, onAct, on
     <div onClick={outside} style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.6)", zIndex: 10000, display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "40px 12px", overflowY: "auto" }}>
       <div role="dialog" aria-modal="true" aria-label="Fight" style={{ ...cd, width: "100%", maxWidth: 620, padding: 14, borderTop: "3px solid #D0573A" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
-          <div style={{ fontSize: 14, fontWeight: 700, color: "#E0664A", fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.06em", display: "inline-flex", alignItems: "center", gap: 6 }}><Icon name="melee" size={14} /> FIGHT{f.online ? " (ONLINE)" : ""}{helpButton(help, () => setHelp(!help))}</div>
+          <div style={{ fontSize: 14, fontWeight: 700, color: "#C9603F", fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.06em", display: "inline-flex", alignItems: "center", gap: 6 }}><Icon name="melee" size={14} /> FIGHT{f.online ? " (ONLINE)" : ""}{helpButton(help, () => setHelp(!help))}</div>
           {f.stage !== "done" && <button autoFocus onClick={() => onAct({ type: "cancel" })} style={{ ...bs("var(--muted)"), fontSize: 11, padding: "3px 8px" }}><Icon name="x" size={12} /> {live ? "Cancel" : "Stop fight"}</button>}
         </div>
         <AttackHelp kind="fight" open={help} />
@@ -489,7 +489,7 @@ function FightScreen({ fight, dropped, enemies, defWeapons, sideColor, onAct, on
           <div style={{ marginTop: 12, padding: "8px 10px", background: "var(--bg)", borderRadius: 6, border: "1px solid var(--raised)" }}>
             {f.log.map((e, i) => (
               <div key={i} style={{ fontSize: 13, color: "var(--text2)", lineHeight: 1.5 }}>
-                {i + 1}. {who(e.role)} {e.kind === "strike" ? <>struck with a {fightWords(e.use)}: <b style={{ color: "#E0664A" }}>{e.dmg} damage</b>.{e.shock ? " Shock: " + name(otherRole(e.role)) + " loses a " + fightWords(e.shock) + "." : ""}</> : <>blocked {name(otherRole(e.role))}'s {fightWords(e.hit)} with a {fightWords(e.use)}.</>}
+                {i + 1}. {who(e.role)} {e.kind === "strike" ? <>struck with a {fightWords(e.use)}: <b style={{ color: "#C9603F" }}>{e.dmg} damage</b>.{e.shock ? " Shock: " + name(otherRole(e.role)) + " loses a " + fightWords(e.shock) + "." : ""}</> : <>blocked {name(otherRole(e.role))}'s {fightWords(e.hit)} with a {fightWords(e.use)}.</>}
               </div>
             ))}
           </div>

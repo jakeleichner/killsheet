@@ -45,7 +45,7 @@ function Stepper({ label, value, color, onMinus, onPlus, compact, term }) {
     <div style={{ display: "flex", alignItems: "center", gap: compact ? 4 : 6, flexShrink: 0 }}>
       {label && (term ? <Term k={term} style={{ fontSize: 11, fontWeight: 700, color, fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.1em", textTransform: "uppercase" }}>{label}</Term>
         : <span style={{ fontSize: 11, fontWeight: 700, color, fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.1em", textTransform: "uppercase" }}>{label}</span>)}
-      <button className="compact-btn" onClick={onMinus} aria-label={"Lower " + (label || "")} style={{ ...btn, color: "#E0664A" }}>{"−"}</button>
+      <button className="compact-btn" onClick={onMinus} aria-label={"Lower " + (label || "")} style={{ ...btn, color: "#C9603F" }}>{"−"}</button>
       <span style={{ fontSize: "24px", fontWeight: 700, color, fontFamily: "'Barlow Condensed', sans-serif", minWidth: 22, textAlign: "center" }}>{value}</span>
       <button className="compact-btn" onClick={onPlus} aria-label={"Raise " + (label || "")} style={{ ...btn, color: "#5A9C3A" }}>+</button>
     </div>
@@ -63,7 +63,7 @@ function MissionScoring({ mission, numTPs, tp, score, setScore }) {
   const [at, setAt] = useState(tp);
   React.useEffect(() => { setAt(tp); }, [tp]);
   const defs = mission.scoring;
-  const sides = [["you", "You", "#5A9C3A"], ["opp", mission.mode === "Co-op" ? "NPOs" : "Opp", "#E0664A"]];
+  const sides = [["you", "You", "#5A9C3A"], ["opp", mission.mode === "Co-op" ? "NPOs" : "Opp", "#C9603F"]];
   const slot = (d) => d.when === "tp" ? at : d.when;
   const get = (d, side) => (score[slot(d) + "|" + d.key] || {})[side] || 0;
   const put = (d, side, n) => {
@@ -624,7 +624,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
 
     const NumPicker = ({ value, onChange, min, max }) => (
       <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-        <button onClick={() => onChange(Math.max(min, value - 1))} style={{ width: 24, height: 24, border: "1px solid var(--line)", borderRadius: 2, background: "var(--raised)", color: "#E0664A", cursor: "pointer", fontSize: 14, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", padding: 0 }}>{"\u2212"}</button>
+        <button onClick={() => onChange(Math.max(min, value - 1))} style={{ width: 24, height: 24, border: "1px solid var(--line)", borderRadius: 2, background: "var(--raised)", color: "#C9603F", cursor: "pointer", fontSize: 14, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", padding: 0 }}>{"\u2212"}</button>
         <div style={{ fontSize: 16, fontWeight: 700, color: "var(--accent)", fontFamily: "'Barlow Condensed', sans-serif", minWidth: 24, textAlign: "center" }}>{value}</div>
         <button onClick={() => onChange(Math.min(max, value + 1))} style={{ width: 24, height: 24, border: "1px solid var(--line)", borderRadius: 2, background: "var(--raised)", color: "#5A9C3A", cursor: "pointer", fontSize: 14, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", padding: 0 }}>+</button>
       </div>
@@ -1726,7 +1726,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
                   <span style={{ color: "var(--accent)", fontWeight: 700, fontFamily: "monospace", letterSpacing: "0.15em" }}>{mp.roomCode}</span>
                 </div>
               )}
-              {mp.peerError && <div style={{ marginTop: 4, color: "#E0664A", fontSize: 13 }}>{mp.peerError}</div>}
+              {mp.peerError && <div style={{ marginTop: 4, color: "#C9603F", fontSize: 13 }}>{mp.peerError}</div>}
             </div>
 
             {mp.status === "idle" || mp.status === "error" ? (
@@ -1778,7 +1778,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
                       <div style={{ fontSize: 13, color: "var(--muted2)", fontStyle: "italic", textAlign: "center", marginTop: 50 }}>No messages yet.</div>
                     ) : chatHistory.map((m, i) => (
                       <div key={i} style={{ display: "flex", justifyContent: m.from === "me" ? "flex-end" : "flex-start" }}>
-                        <div style={{ maxWidth: "80%", padding: "4px 8px", borderRadius: 6, background: m.from === "me" ? "#3B6FD420" : "#B8341C20", border: "1px solid " + (m.from === "me" ? "#3B6FD440" : "#B8341C40"), fontSize: 13, color: "var(--text)", wordBreak: "break-word" }}>
+                        <div style={{ maxWidth: "80%", padding: "4px 8px", borderRadius: 6, background: m.from === "me" ? "color-mix(in srgb, var(--blue) 13%, transparent)" : "#B8341C20", border: "1px solid " + (m.from === "me" ? "#3B6FD440" : "#B8341C40"), fontSize: 13, color: "var(--text)", wordBreak: "break-word" }}>
                           {m.text}
                         </div>
                       </div>
@@ -1854,7 +1854,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
       )}
 
       {endGame && f && (() => {
-        const res = endGame.you > endGame.them ? ["Win", "#5A9C3A"] : endGame.you < endGame.them ? ["Loss", "#E0664A"] : ["Draw", "var(--gold)"];
+        const res = endGame.you > endGame.them ? ["Win", "#5A9C3A"] : endGame.you < endGame.them ? ["Loss", "#C9603F"] : ["Draw", "var(--gold)"];
         return (
           <div role="dialog" aria-label="End game" className="ks-appear" style={{ ...cd, padding: 14, ...tint("#5A9C3A")}}>
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -1863,7 +1863,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "center", margin: "10px 0" }}>
               <Stepper label="Your VP" value={endGame.you} color="#5A9C3A" onMinus={() => setEndGame({ ...endGame, you: Math.max(0, endGame.you - 1) })} onPlus={() => setEndGame({ ...endGame, you: endGame.you + 1 })} />
-              <Stepper label="Their VP" value={endGame.them} color="#E0664A" onMinus={() => setEndGame({ ...endGame, them: Math.max(0, endGame.them - 1) })} onPlus={() => setEndGame({ ...endGame, them: endGame.them + 1 })} />
+              <Stepper label="Their VP" value={endGame.them} color="#C9603F" onMinus={() => setEndGame({ ...endGame, them: Math.max(0, endGame.them - 1) })} onPlus={() => setEndGame({ ...endGame, them: endGame.them + 1 })} />
             </div>
             <GameRecap recap={gameRecap(battleLog, vpByTp)} />
             <div style={{ height: 10 }} />
@@ -1874,7 +1874,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
             </select>
             {campaign && campaign.phase === "battle" && (
               <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center", marginTop: 10 }}>
-                <Stepper label="Enemies taken out" value={endGame.incap || 0} color="#E0664A" onMinus={() => setEndGame({ ...endGame, incap: Math.max(0, (endGame.incap || 0) - 1) })} onPlus={() => setEndGame({ ...endGame, incap: (endGame.incap || 0) + 1 })} />
+                <Stepper label="Enemies taken out" value={endGame.incap || 0} color="#C9603F" onMinus={() => setEndGame({ ...endGame, incap: Math.max(0, (endGame.incap || 0) - 1) })} onPlus={() => setEndGame({ ...endGame, incap: (endGame.incap || 0) + 1 })} />
                 <span style={{ fontSize: 12, color: "var(--muted)", flex: "1 1 160px" }}>Counts toward your Ctesiphus campaign: 5 or fewer wounds count as 0, 6-10 as 1, 11 or more as 2.</span>
               </div>
             )}
@@ -1882,7 +1882,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
             <div style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.5, marginTop: 10 }}>Saving clears wounds, CP, VP and orders for your next game. Your roster stays. Discard ends the game without recording it and takes you back to picking a team.{campaign && campaign.phase === "battle" ? " It also records the battle in your campaign." : ""}</div>
             <div style={{ display: "flex", gap: 8, marginTop: 10, flexWrap: "wrap" }}>
               <button onClick={saveGame} style={{ ...bs("#5A9C3A"), background: "#5A9C3A20", padding: "10px 18px", fontSize: 14 }}>Save result</button>
-              <button onClick={discardGame} style={{ ...bs("#E0664A"), padding: "10px 16px", fontSize: 13 }}>Discard game</button>
+              <button onClick={discardGame} style={{ ...bs("#C9603F"), padding: "10px 16px", fontSize: 13 }}>Discard game</button>
               <button onClick={() => setEndGame(null)} style={{ ...bs("var(--muted)"), padding: "10px 16px", fontSize: 13 }}>Cancel</button>
             </div>
           </div>
@@ -2044,7 +2044,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
               {!compactBar && <Stepper label="You" term="VP" value={vpYou + computedVpYou} color="#5A9C3A" onMinus={() => setVpYou(v => (v + computedVpYou > 0 ? v - 1 : v))} onPlus={() => setVpYou(vpYou + 1)} />}
               {!compactBar && <Stepper label="Opp" term="VP" value={vpOpp + computedVpOpp} color="#B8341C" onMinus={() => setVpOpp(v => (v + computedVpOpp > 0 ? v - 1 : v))} onPlus={() => setVpOpp(vpOpp + 1)} />}
               {(compactBar || detailScoring) && <button className="compact-btn" onClick={() => setShowScoring(!showScoring)} aria-label={showScoring ? "Hide scoring" : "Show scoring"} style={{ display: "flex", alignItems: "center", gap: 6, height: 38, padding: "0 10px", borderRadius: 6, border: "1px solid " + (showScoring ? "color-mix(in srgb, var(--accent) 38%, transparent)" : "var(--line)"), background: showScoring ? "color-mix(in srgb, var(--accent) 8%, transparent)" : "transparent", cursor: "pointer", flexShrink: 0 }}>
-                {compactBar && <span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, fontSize: "20px" }}><span style={{ color: "#5A9C3A" }}>{vpYou + computedVpYou}</span><span style={{ color: "var(--muted2)" }}>{"–"}</span><span style={{ color: "#E0664A" }}>{vpOpp + computedVpOpp}</span></span>}
+                {compactBar && <span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, fontSize: "20px" }}><span style={{ color: "#5A9C3A" }}>{vpYou + computedVpYou}</span><span style={{ color: "var(--muted2)" }}>{"–"}</span><span style={{ color: "#C9603F" }}>{vpOpp + computedVpOpp}</span></span>}
                 {!tinyBar && <span style={{ fontSize: compactBar ? "11px" : 11, color: "var(--muted)", fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.08em", fontWeight: 700 }}>{compactBar ? "VP" : "SCORING"}</span>}
                 <Arrow open={showScoring} />
               </button>}
@@ -2087,7 +2087,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
 
                 {/* Primary: Opponent */}
                 <div style={{ marginBottom: 8 }}>
-                  <div style={{ fontSize: 11, fontWeight: 700, color: "#E0664A", fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.1em", marginBottom: 4 }}>OPPONENT PRIMARY</div>
+                  <div style={{ fontSize: 11, fontWeight: 700, color: "#C9603F", fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.1em", marginBottom: 4 }}>OPPONENT PRIMARY</div>
                   <div style={{ display: "flex", gap: 4 }}>
                     {Array.from({ length: gc.numTPs }, (_, i) => i).map(tpIdx => (
                       <div key={tpIdx} role="button" tabIndex={0} onClick={() => cyclePrimary(primaryOpp, setPrimaryOpp, tpIdx)} style={{ flex: 1, background: "var(--card)", borderRadius: 2, padding: "4px 2px", border: "1px solid " + (primaryOpp[tpIdx] > 0 ? "#B8341C30" : "var(--raised)"), textAlign: "center", cursor: "pointer" }}>
@@ -2096,8 +2096,8 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
                       </div>
                     ))}
                     <div style={{ width: 36, background: "#B8341C10", borderRadius: 2, padding: "4px 2px", border: "1px solid #B8341C20", textAlign: "center" }}>
-                      <div style={{ fontSize: 11, color: "#E0664A", fontFamily: "'Barlow Condensed', sans-serif" }}>TOTAL</div>
-                      <div style={{ fontSize: 14, fontWeight: 700, color: "#E0664A", fontFamily: "monospace" }}>{primaryOpp.reduce((s, v) => s + v, 0)}</div>
+                      <div style={{ fontSize: 11, color: "#C9603F", fontFamily: "'Barlow Condensed', sans-serif" }}>TOTAL</div>
+                      <div style={{ fontSize: 14, fontWeight: 700, color: "#C9603F", fontFamily: "monospace" }}>{primaryOpp.reduce((s, v) => s + v, 0)}</div>
                     </div>
                   </div>
                 </div>
@@ -2127,7 +2127,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
                     You: {[primarySumYou + (scoreDefs ? " mission" : " primary"), tacOps.length ? tacSum + " tac ops" : null].filter(Boolean).join(" + ")}{vpYou ? (vpYou > 0 ? " + " : " − ") + Math.abs(vpYou) + " by hand" : ""} = <span style={{ color: "#5A9C3A", fontWeight: 700 }}>{vpYou + computedVpYou}VP</span>
                   </div>
                   <div style={{ fontSize: 11, color: "var(--muted)" }}>
-                    {scoreMission && scoreMission.mode === "Co-op" && scoreDefs ? "NPOs" : "Opp"}: {primarySumOpp}{scoreDefs ? " mission" : " primary"}{vpOpp ? (vpOpp > 0 ? " + " : " − ") + Math.abs(vpOpp) + " by hand" : ""} = <span style={{ color: "#E0664A", fontWeight: 700 }}>{vpOpp + computedVpOpp}VP</span>
+                    {scoreMission && scoreMission.mode === "Co-op" && scoreDefs ? "NPOs" : "Opp"}: {primarySumOpp}{scoreDefs ? " mission" : " primary"}{vpOpp ? (vpOpp > 0 ? " + " : " − ") + Math.abs(vpOpp) + " by hand" : ""} = <span style={{ color: "#C9603F", fontWeight: 700 }}>{vpOpp + computedVpOpp}VP</span>
                   </div>
                 </div>
               </div>
@@ -2208,7 +2208,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
                   </div>
                 </div>
                 {v.errors.map((e, i) => (
-                  <div key={"e" + i} style={{ fontSize: 11, color: "#E0664A", paddingLeft: 8, marginBottom: 3, lineHeight: 1.4 }}><Icon name="x" size={12} /> {e}</div>
+                  <div key={"e" + i} style={{ fontSize: 11, color: "#C9603F", paddingLeft: 8, marginBottom: 3, lineHeight: 1.4 }}><Icon name="x" size={12} /> {e}</div>
                 ))}
                 {v.warnings.map((w, i) => (
                   <div key={"w" + i} style={{ fontSize: 11, color: "var(--accent)", paddingLeft: 8, marginBottom: 3, lineHeight: 1.4 }}><Icon name="warning" size={12} /> {w}</div>
@@ -2253,7 +2253,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
                       return (
                         <div key={op.id} style={{ display: "flex", alignItems: "center", gap: mobile ? 10 : 6, padding: mobile ? "6px 2px" : "4px 2px", borderBottom: "1px solid var(--raised)", opacity: !n && blocked ? 0.3 : 1 }}>
                           {nameEl}
-                          <button onClick={() => n && removeOp(op.id)} disabled={!n} aria-label={"Remove " + op.name} style={{ ...btn(!!n), color: "#E0664A" }}>{"\u2212"}</button>
+                          <button onClick={() => n && removeOp(op.id)} disabled={!n} aria-label={"Remove " + op.name} style={{ ...btn(!!n), color: "#C9603F" }}>{"\u2212"}</button>
                           <div style={{ minWidth: 18, textAlign: "center", fontSize: 13, fontWeight: 700, color: n ? f.color : "var(--dim)", fontFamily: "'Barlow Condensed', sans-serif" }}>{n}</div>
                           <button onClick={() => !blocked && addOp(op.id)} disabled={blocked} aria-label={"Add " + op.name} style={{ ...btn(!blocked), color: "#5A9C3A" }}>+</button>
                         </div>
@@ -2312,14 +2312,14 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
                 );
               })}
               <div style={dv} />
-              <div style={{ fontSize: 11, fontWeight: 700, color: "#E0664A", marginBottom: 4, letterSpacing: "0.1em", fontFamily: "'Barlow Condensed', sans-serif" }}>FIREFIGHT (1CP)</div>
+              <div style={{ fontSize: 11, fontWeight: 700, color: "#C9603F", marginBottom: 4, letterSpacing: "0.1em", fontFamily: "'Barlow Condensed', sans-serif" }}>FIREFIGHT (1CP)</div>
               {f.ploys.firefight.map((p, i) => {
                 const used = isPloyUsed("firefight", i);
                 const canUse = used || cp > 0;
                 return (
                   <div key={i} role="button" tabIndex={0} onClick={() => togglePloy("firefight", i)} style={{ marginBottom: 4, padding: "4px 6px", borderRadius: 2, cursor: canUse ? "pointer" : "not-allowed", background: used ? "#B8341C08" : "transparent", border: "1px solid " + (used ? "#B8341C25" : "transparent"), opacity: used ? 0.5 : canUse ? 1 : 0.35 }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                      <div style={{ width: 12, height: 12, borderRadius: 2, border: "1.5px solid " + (used ? "#B8341C" : "var(--raised)"), background: used ? "#B8341C20" : "transparent", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, color: "#E0664A", flexShrink: 0 }}>{used ? <Icon name="check" size={10} /> : ""}</div>
+                      <div style={{ width: 12, height: 12, borderRadius: 2, border: "1.5px solid " + (used ? "#B8341C" : "var(--raised)"), background: used ? "#B8341C20" : "transparent", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, color: "#C9603F", flexShrink: 0 }}>{used ? <Icon name="check" size={10} /> : ""}</div>
                       <div style={{ flex: 1 }}>
                         <div style={{ fontSize: 15, fontWeight: 700, color: used ? "var(--muted)" : "var(--text)", fontFamily: "'Barlow Condensed', sans-serif", textDecoration: used ? "line-through" : "none" }}>{p.name}</div>
                         <div style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.45 }}><RefText text={p.desc} f={f} self={p.name} /></div>
@@ -2337,7 +2337,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
                 <button onClick={() => { if (cp > 0) setCp(cp - 1); }} style={{ ...bs(cp > 0 ? "var(--accent)" : "var(--line)"), fontSize: 11, padding: "2px 6px", opacity: cp > 0 ? 1 : 0.3, cursor: cp > 0 ? "pointer" : "not-allowed" }}>Use (-1CP)</button>
               </div>
               {cp === 0 && (
-                <div style={{ marginTop: 4, fontSize: 11, color: "#E0664A", textAlign: "center", fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.06em" }}><Icon name="warning" size={12} /> No command points left</div>
+                <div style={{ marginTop: 4, fontSize: 11, color: "#C9603F", textAlign: "center", fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.06em" }}><Icon name="warning" size={12} /> No command points left</div>
               )}
             </div>}
 
@@ -2358,7 +2358,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
                   <div>
                     <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
                       <span style={{ fontSize: 11, fontWeight: 600, color: eq[q.id] ? "var(--accent)" : "var(--muted)", fontFamily: "'Barlow Condensed', sans-serif" }}>{q.name}</span>
-                      {q.gw && (<span style={{ fontSize: 11, color: "#E0664A", background: "#B8341C10", padding: "0 4px", borderRadius: 2, border: "1px solid #B8341C20" }}>weapon</span>)}
+                      {q.gw && (<span style={{ fontSize: 11, color: "#C9603F", background: "#B8341C10", padding: "0 4px", borderRadius: 2, border: "1px solid #B8341C20" }}>weapon</span>)}
                     </div>
                     <div style={{ fontSize: 11, color: "var(--muted)", lineHeight: 1.3 }}><RefText text={q.desc} f={f} self={q.name} /></div>
                     {q.gw && <div style={{ fontSize: 12, color: "var(--text2)", lineHeight: 1.4, marginTop: 2, fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 600 }}>{q.gw.name.replace(/ \(equip\)$/, "")}: ATK {q.gw.atk} {"·"} HIT {q.gw.hit} {"·"} DMG {q.gw.dmg}{q.gw.wr && q.gw.wr !== "-" ? " · " + q.gw.wr : ""}</div>}
@@ -2396,7 +2396,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
                         <div style={{ flex: 1 }}>
                           <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
                             <span style={{ fontSize: 11, fontWeight: 600, color: uEq[q.id] ? "var(--text)" : "var(--muted)", fontFamily: "'Barlow Condensed', sans-serif" }}>{q.name}</span>
-                            {q.gw && (<span style={{ fontSize: 11, color: "#E0664A", background: "#B8341C10", padding: "0 4px", borderRadius: 2, border: "1px solid #B8341C20" }}>weapon</span>)}
+                            {q.gw && (<span style={{ fontSize: 11, color: "#C9603F", background: "#B8341C10", padding: "0 4px", borderRadius: 2, border: "1px solid #B8341C20" }}>weapon</span>)}
                           </div>
                           <div style={{ fontSize: 11, color: "var(--muted)", lineHeight: 1.3 }}>{q.desc}</div>
                         </div>
@@ -2505,7 +2505,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
                       {rosterLocked && <button onClick={saveRoster} disabled={!!savedMatch} title={saveTitle} style={{ ...bs(savedMatch ? "#5A9C3A" : "var(--accent)"), fontSize: 11, padding: mobile ? "5px 8px" : "2px 7px", display: "flex", alignItems: "center", gap: 4, opacity: 1, cursor: savedMatch ? "default" : "pointer" }}>
                         {savedMatch ? <Icon name="check" size={11} /> : <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ display: "block" }}><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z" /></svg>}{savedMatch ? "Saved" : editingSaved ? "Save changes" : "Save"}
                       </button>}
-                      {rosterLocked && <button data-logbtn="true" onClick={() => openLog()} aria-label={"Battle log" + (unreadHits ? ", " + unreadHits + " new" : "")} title="Every hit this game" style={{ ...bs("var(--blue)"), fontSize: 11, padding: mobile ? "5px 8px" : "2px 7px", display: "flex", alignItems: "center", gap: 4, position: "relative" }}>
+                      {rosterLocked && <button data-logbtn="true" onClick={() => openLog()} aria-label={"Battle log" + (unreadHits ? ", " + unreadHits + " new" : "")} title="Every hit this game" style={{ ...bs("var(--accent)"), fontSize: 11, padding: mobile ? "5px 8px" : "2px 7px", display: "flex", alignItems: "center", gap: 4, position: "relative" }}>
                         {unreadHits > 0 && <span data-unread={unreadHits} aria-hidden="true" style={{ position: "absolute", top: -7, right: -7, minWidth: 17, height: 17, padding: "0 4px", borderRadius: 9, background: "var(--miss)", color: "#fff", fontSize: 11, fontWeight: 700, lineHeight: "17px", textAlign: "center", fontFamily: "'Barlow Condensed', sans-serif" }}>{unreadHits}</span>}<Icon name="log" size={12} />Log</button>}
                       <div style={{ position: "relative" }}>
                         <button onClick={() => setCardsMenu(!cardsMenu)} aria-label="More roster options" aria-expanded={cardsMenu} style={{ ...bs("var(--muted)"), fontSize: 16, lineHeight: 1, padding: mobile ? "6px 10px" : "2px 8px" }}>{"\u22EF"}</button>
@@ -2557,7 +2557,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
                         }
                       }} style={{ ...bs(importMode === "opponent" ? "#B8341C" : "var(--accent)"), fontSize: 13, padding: "8px 12px" }}>Import</button>
                     </div>
-                    {importError && <div style={{ fontSize: 13, color: "#E0664A", marginTop: 4 }}><Icon name="x" size={12} /> {importError}</div>}
+                    {importError && <div style={{ fontSize: 13, color: "#C9603F", marginTop: 4 }}><Icon name="x" size={12} /> {importError}</div>}
                   </div>
                 )}
                 {[...roster].sort((a, b) => {
@@ -2581,7 +2581,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
                   <div style={{ position: "sticky", top: "calc(" + navH + " + " + barH + "px)", maxHeight: "calc(100vh - " + navH + " - " + (barH + 10) + "px)", overflowY: "auto", overflowX: "hidden" }}>
                     <div style={{ background: "linear-gradient(135deg, " + "#B8341C" + "18, var(--card))", border: "1px solid " + al("#B8341C", "35"), borderRadius: 4, padding: "8px 12px", marginBottom: 6, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                       <div>
-                        <div style={{ fontSize: 14, fontWeight: 700, color: "#E0664A", fontFamily: "'Barlow Condensed', sans-serif" }}>{oppF ? oppF.name : "Opponent"}</div>
+                        <div style={{ fontSize: 14, fontWeight: 700, color: "#C9603F", fontFamily: "'Barlow Condensed', sans-serif" }}>{oppF ? oppF.name : "Opponent"}</div>
                         <div style={{ fontSize: 13, color: "var(--muted)" }}>{oppRoster.operatives.reduce((s, o) => s + getOppWounds(o.id, o.wounds), 0)}W alive {"\u2022"} {oppRoster.operatives.filter(o => getOppWounds(o.id, o.wounds) <= 0).length} dead</div>
                       </div>
                       <div style={{ display: "flex", gap: 4 }}>
@@ -2634,7 +2634,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
                           }
                         }} style={{ ...bs(importMode === "opponent" ? "#B8341C" : "var(--accent)"), fontSize: 13, padding: "8px 12px" }}>Import</button>
                       </div>
-                      {importError && <div style={{ fontSize: 13, color: "#E0664A" }}><Icon name="x" size={12} /> {importError}</div>}
+                      {importError && <div style={{ fontSize: 13, color: "#C9603F" }}><Icon name="x" size={12} /> {importError}</div>}
                     </div>
                   )}
 

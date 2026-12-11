@@ -204,7 +204,7 @@ const SEQ_PHASES = [
     ],
     reminders: ["Initiative decides activation order AND simultaneous effect resolution.", "CP from previous turning points carry over, so count any you didn't spend.", "You must pass when you have no more gambits to use or want to save CP.", "Strategy ploy effects last until end of turning point (unless stated otherwise)."],
   },
-  { id: "firefight", name: "Firefight Phase", color: "#E0664A", icon: "\uD83D\uDD25",
+  { id: "firefight", name: "Firefight Phase", color: "#C9603F", icon: "\uD83D\uDD25",
     checks: [
       { text: "Initiative player activates a Ready operative first", detail: "Select one Ready friendly operative to activate." },
       { text: "Determine order: Engage or Conceal", detail: "Engage: can Shoot, Charge, counteract, but targetable. Conceal: not a valid target in cover, but can't Shoot, Charge, or counteract." },
@@ -225,7 +225,7 @@ const SEQ_PHASES = [
       { name: "Place Marker", ap: 1, summary: "Place carried marker within control range." },
     ],
   },
-  { id: "shooting", name: "Shooting (reference)", color: "#E0664A", icon: "\uD83C\uDFAF", isRef: true,
+  { id: "shooting", name: "Shooting (reference)", color: "#C9603F", icon: "\uD83C\uDFAF", isRef: true,
     steps: [
       "SELECT WEAPON: Choose one ranged weapon, collect ATK dice.",
       "SELECT TARGET: Valid target, no friendlies in its control range. Engage = visible. Conceal = visible + not in cover.",
@@ -235,7 +235,7 @@ const SEQ_PHASES = [
       "RESOLVE ATTACK: Unblocked normal = Normal Dmg. Unblocked crit = Critical Dmg.",
     ],
   },
-  { id: "fighting", name: "Fighting (reference)", color: "#E0664A", icon: "\u2620", isRef: true,
+  { id: "fighting", name: "Fighting (reference)", color: "#C9603F", icon: "\u2620", isRef: true,
     steps: [
       "SELECT ENEMY: Choose enemy in control range. They retaliate.",
       "SELECT WEAPONS: Both players pick melee weapon, collect ATK dice.",

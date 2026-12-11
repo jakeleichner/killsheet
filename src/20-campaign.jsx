@@ -173,8 +173,8 @@ function CampaignMap({ c, selected, onTap, labels }) {
             {label && <text x={x} y={y + 7} textAnchor="middle" fontSize="11" fontWeight="700" fill="#FFB627" fontFamily="'Barlow Condensed', sans-serif">{label}</text>}
             {n === c.base && <path d={`M${x - 23} ${y + 5}v-12l9 3-9 3`} fill="#FFB627" stroke="#FFB627" strokeWidth="1.5" strokeLinejoin="round" />}
             {c.camps.includes(n) && <path d={`M${x - 23} ${y + 5}v-12l9 3-9 3`} fill="var(--accent)" stroke="var(--accent)" strokeWidth="1.5" strokeLinejoin="round" />}
-            {(opp.base || opp.camp) && <path d={`M${x + 14} ${y + 5}v-12l9 3-9 3`} fill="#E0664A" stroke="#E0664A" strokeWidth="1.5" strokeLinejoin="round" />}
-            {opp.team && <circle cx={x + 19} cy={y + 9} r="4.5" fill="#E0664A" />}
+            {(opp.base || opp.camp) && <path d={`M${x + 14} ${y + 5}v-12l9 3-9 3`} fill="#C9603F" stroke="#C9603F" strokeWidth="1.5" strokeLinejoin="round" />}
+            {opp.team && <circle cx={x + 19} cy={y + 9} r="4.5" fill="#C9603F" />}
             {n === c.at && <circle cx={x} cy={y + 11} r="6.5" fill="#5A9C3A" stroke="var(--bg)" strokeWidth="1.5" />}
           </g>
         );
@@ -191,7 +191,7 @@ class CampaignBoundary extends React.Component {
   render() {
     if (!this.state.failed) return this.props.children;
     return (
-      <div className="ks-plate" style={{ ...cd, padding: 14, ...tint("#E0664A")}}>
+      <div className="ks-plate" style={{ ...cd, padding: 14, ...tint("#C9603F")}}>
         <div style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>The campaign card hit a problem</div>
         <div style={{ ...mu, fontSize: 13, marginTop: 4 }}>Your campaign is still saved. Try again, and if it keeps happening, back up from the ⋯ menu and let us know.</div>
         <button onClick={() => this.setState({ failed: false })} style={{ ...bs("var(--muted)"), marginTop: 8, padding: "8px 14px", fontSize: 13 }}>Try again</button>
@@ -348,7 +348,7 @@ function CampaignCard({ c, setC, mobile, f, showToast, playing }) {
           <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 4 }}>
             <span style={chip}>{cpTotal} CP</span>
             <span style={chip}>{c.sp}/10 SP</span>
-            <span style={{ ...chip, color: c.threat >= c.maxThreat - 2 ? "#E0664A" : "var(--text2)" }}>Threat {c.threat}/{c.maxThreat}</span>
+            <span style={{ ...chip, color: c.threat >= c.maxThreat - 2 ? "#C9603F" : "var(--text2)" }}>Threat {c.threat}/{c.maxThreat}</span>
           </div>
           {!open && c.phase === "battle" && here.cond && <div style={{ fontSize: 13, color: "var(--text2)", marginTop: 6 }}>Battle condition: <span style={{ color: "var(--text)", fontWeight: 600 }}>{CTE_RULES[here.cond].name}</span>. {CTE_RULES[here.cond].text}</div>}
         </div>
@@ -380,13 +380,13 @@ function CampaignCard({ c, setC, mobile, f, showToast, playing }) {
               {c.mode === "group" && <div style={{ ...mu, fontSize: 12, marginTop: 4 }}>If you and your opponent are in different hexes, use the hex of whoever doesn't have initiative during set up.</div>}
               <div style={{ fontSize: 13, color: "var(--text2)", marginTop: 10 }}>Record the result with End game (in the ⋯ menu) to save it to your history too, or here:</div>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center", margin: "8px 0" }}>
-                <Stepper label="Enemies taken out" value={incap} color="#E0664A" onMinus={() => setIncap(Math.max(0, incap - 1))} onPlus={() => setIncap(incap + 1)} />
+                <Stepper label="Enemies taken out" value={incap} color="#C9603F" onMinus={() => setIncap(Math.max(0, incap - 1))} onPlus={() => setIncap(incap + 1)} />
                 <span style={{ ...mu, fontSize: 12, flex: "1 1 160px" }}>For Headhunter: operatives with 5 or fewer wounds count as 0, 6-10 wounds as 1, 11 or more as 2.</span>
               </div>
               <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                 <button onClick={() => { put(cteBattle(c, "win", incap)); setIncap(0); }} style={btn("#5A9C3A")}>Won</button>
                 <button onClick={() => { put(cteBattle(c, "draw", incap)); setIncap(0); }} style={btn("var(--gold)")}>Drew</button>
-                <button onClick={() => { put(cteBattle(c, "loss", incap)); setIncap(0); }} style={btn("#E0664A")}>Lost</button>
+                <button onClick={() => { put(cteBattle(c, "loss", incap)); setIncap(0); }} style={btn("#C9603F")}>Lost</button>
                 {c.mode === "group" && <button onClick={() => put(cteBattle(c, "bye", 0))} style={btn("var(--muted)")}>Bye (no game)</button>}
               </div>
             </div>
@@ -403,7 +403,7 @@ function CampaignCard({ c, setC, mobile, f, showToast, playing }) {
                 {hereRule && /Search:/.test(hereRule.text) && <button onClick={startSearch} disabled={!canSearch} style={btn("var(--accent)", canSearch)}>Search {searchCost} SP</button>}
                 {c.camps.length < 2 && <button onClick={() => doEncamp(null)} disabled={!canEncamp} style={btn("var(--accent)", canEncamp)}>Encamp {encampCost} SP</button>}
                 {c.camps.length >= 2 && canEncamp && c.camps.map(n => <button key={n} onClick={() => doEncamp(n)} style={btn("var(--accent)")}>Encamp {encampCost} SP, drop hex {n}</button>)}
-                {demolishable && <button onClick={doDemolish} disabled={c.sp < 3} style={btn("#E0664A", c.sp >= 3)}>Demolish 3 SP</button>}
+                {demolishable && <button onClick={doDemolish} disabled={c.sp < 3} style={btn("#C9603F", c.sp >= 3)}>Demolish 3 SP</button>}
                 <button onClick={() => put(toAction(cteLog(c, "Took no campaign action.")))} style={btn("var(--muted)")}>Skip</button>
               </div>
             </div>
@@ -414,11 +414,11 @@ function CampaignCard({ c, setC, mobile, f, showToast, playing }) {
               <div style={{ fontSize: 13, color: "var(--text2)" }}>Searching hex {c.at}. Anything the app didn't do for you, apply with the numbers below.</div>
               {ruleBox(here.loc)}
               {threatAsk && (
-                <div style={{ marginTop: 8, padding: "8px 10px", borderRadius: 6, background: "#E0664A15", border: "1px solid #E0664A50" }}>
+                <div style={{ marginTop: 8, padding: "8px 10px", borderRadius: 6, background: "#C9603F15", border: "1px solid #C9603F50" }}>
                   <div style={{ fontSize: 13, color: "var(--text)" }}>The threat roll was 5+. Spend 1 SP to stop the threat level rising?</div>
                   <div style={{ display: "flex", gap: 6, marginTop: 6 }}>
                     <button onClick={() => { put(cteLog(spend(c, 1), "Spent 1 SP to keep the threat level down.")); setThreatAsk(false); }} disabled={c.sp < 1} style={btn("#5A9C3A", c.sp >= 1)}>Spend 1 SP</button>
-                    <button onClick={() => { put(cteLog({ ...c, threat: Math.min(10, c.threat + 1) }, "Threat level up to " + Math.min(10, c.threat + 1) + ".")); setThreatAsk(false); }} style={btn("#E0664A")}>Let it rise</button>
+                    <button onClick={() => { put(cteLog({ ...c, threat: Math.min(10, c.threat + 1) }, "Threat level up to " + Math.min(10, c.threat + 1) + ".")); setThreatAsk(false); }} style={btn("#C9603F")}>Let it rise</button>
                   </div>
                 </div>
               )}
@@ -448,7 +448,7 @@ function CampaignCard({ c, setC, mobile, f, showToast, playing }) {
 
           {c.phase === "over" && (
             <div>
-              <div style={{ fontSize: 16, fontWeight: 700, color: c.mode === "solo" ? (cpTotal >= 10 ? "#5A9C3A" : "#E0664A") : "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>
+              <div style={{ fontSize: 16, fontWeight: 700, color: c.mode === "solo" ? (cpTotal >= 10 ? "#5A9C3A" : "#C9603F") : "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>
                 {c.mode === "solo" ? (cpTotal >= 10 ? "Expedition succeeded with " + cpTotal + " Campaign points." : "The expedition withdrew with " + cpTotal + " Campaign points (10 needed).") : "Campaign over: " + cpTotal + " Campaign points. Compare with your group for Warlord and the other titles."}
               </div>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))", gap: 6, marginTop: 8 }}>
@@ -469,7 +469,7 @@ function CampaignCard({ c, setC, mobile, f, showToast, playing }) {
               <span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" style={{ verticalAlign: "-1px" }}><circle cx="5" cy="5" r="4.5" fill="#5A9C3A" /></svg> You</span>
               <span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" style={{ verticalAlign: "-1px" }}><path d="M1 10V0l8 3-8 3" fill="var(--gold)" /></svg> Base</span>
               <span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" style={{ verticalAlign: "-1px" }}><path d="M1 10V0l8 3-8 3" fill="var(--accent)" /></svg> Camp</span>
-              {c.mode === "group" && <span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" style={{ verticalAlign: "-1px" }}><circle cx="5" cy="5" r="4.5" fill="#E0664A" /></svg> Others</span>}
+              {c.mode === "group" && <span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" style={{ verticalAlign: "-1px" }}><circle cx="5" cy="5" r="4.5" fill="#C9603F" /></svg> Others</span>}
             </div>
           </div>
 
@@ -501,9 +501,9 @@ function CampaignCard({ c, setC, mobile, f, showToast, playing }) {
                     {Object.keys(CTE_RULES).filter(k => k[1] === "C" && k[0] === (kind === "tomb" ? "T" : "S")).map(k => <option key={k} value={k}>{CTE_RULES[k].name}</option>)}
                   </select>
                   {sel !== c.at && <button onClick={() => put(cteLog({ ...c, at: sel }, "Moved the kill team to hex " + sel + " by hand."))} style={btn("var(--muted)")}>Put my kill team here</button>}
-                  {c.camps.includes(sel) && <button onClick={() => put(cteLog({ ...c, camps: c.camps.filter(n => n !== sel) }, "Removed the camp in hex " + sel + "."))} style={btn("#E0664A")}>Remove my camp</button>}
+                  {c.camps.includes(sel) && <button onClick={() => put(cteLog({ ...c, camps: c.camps.filter(n => n !== sel) }, "Removed the camp in hex " + sel + "."))} style={btn("#C9603F")}>Remove my camp</button>}
                   {!m.blocked.includes(sel) && <button onClick={() => put({ ...c, hexes: { ...c.hexes, [sel]: { ...hex, blocked: !hex.blocked } } })} style={btn("var(--muted)")}>{hex.blocked ? "Unblock" : "Block"}</button>}
-                  {c.mode === "group" && ["base", "camp", "team"].map(k => { const on = !!(hex.opp || {})[k]; return <button key={k} onClick={() => put({ ...c, hexes: { ...c.hexes, [sel]: { ...hex, opp: { ...(hex.opp || {}), [k]: !on } } } })} style={{ ...btn(on ? "#E0664A" : "var(--muted)"), background: on ? "#E0664A20" : "transparent" }}>{on ? "Remove " : "Mark "}opponent {k === "team" ? "kill team" : k}</button>; })}
+                  {c.mode === "group" && ["base", "camp", "team"].map(k => { const on = !!(hex.opp || {})[k]; return <button key={k} onClick={() => put({ ...c, hexes: { ...c.hexes, [sel]: { ...hex, opp: { ...(hex.opp || {}), [k]: !on } } } })} style={{ ...btn(on ? "#C9603F" : "var(--muted)"), background: on ? "#C9603F20" : "transparent" }}>{on ? "Remove " : "Mark "}opponent {k === "team" ? "kill team" : k}</button>; })}
                 </div>
               )}
             </div>
@@ -518,14 +518,14 @@ function CampaignCard({ c, setC, mobile, f, showToast, playing }) {
               <div style={{ display: "flex", flexWrap: "wrap", gap: 14 }}>
                 <Stepper label="Campaign points" value={c.cp} color="#5A9C3A" onMinus={() => put({ ...c, cp: Math.max(0, c.cp - 1) })} onPlus={() => put({ ...c, cp: c.cp + 1 })} />
                 <Stepper label="Supply" value={c.sp} color="var(--gold)" onMinus={() => put({ ...c, sp: Math.max(0, c.sp - 1) })} onPlus={() => put({ ...c, sp: Math.min(10, c.sp + 1) })} />
-                <Stepper label="Threat" value={c.threat} color="#E0664A" onMinus={() => put({ ...c, threat: Math.max(0, c.threat - 1) })} onPlus={() => put({ ...c, threat: Math.min(c.maxThreat, c.threat + 1) })} />
+                <Stepper label="Threat" value={c.threat} color="#C9603F" onMinus={() => put({ ...c, threat: Math.max(0, c.threat - 1) })} onPlus={() => put({ ...c, threat: Math.min(c.maxThreat, c.threat + 1) })} />
                 <Stepper label="Enemies taken out" value={c.stats.incap} color="var(--muted)" onMinus={() => put({ ...c, stats: { ...c.stats, incap: Math.max(0, c.stats.incap - 1) } })} onPlus={() => put({ ...c, stats: { ...c.stats, incap: c.stats.incap + 1 } })} />
               </div>
               {cteCampCp(c) > 0 && <div style={{ ...mu, fontSize: 12, marginTop: 6 }}>Your camps add {cteCampCp(c)} Campaign point{cteCampCp(c) === 1 ? "" : "s"} on top of these while you hold them.</div>}
               <div style={{ ...h3, margin: "10px 0 4px" }}>Go to phase</div>
               <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
                 {phases.map(([id, label]) => <button key={id} onClick={() => { put({ ...c, phase: id }); setPendingSearch(null); setMode(null); }} style={btn(c.phase === id ? "var(--blue)" : "var(--muted)")}>{label}</button>)}
-                <button onClick={() => put(cteLog({ ...c, phase: "over" }, "Ended the campaign by hand."))} style={btn("#E0664A")}>End campaign</button>
+                <button onClick={() => put(cteLog({ ...c, phase: "over" }, "Ended the campaign by hand."))} style={btn("#C9603F")}>End campaign</button>
               </div>
             </div>
           )}

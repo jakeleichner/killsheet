@@ -627,7 +627,7 @@ function playHotFx(card, fromEl) {
   const ms = fxMs, r = card.getBoundingClientRect(), o = (fromEl || card).getBoundingClientRect();
   const glow = document.createElement("div");
   glow.setAttribute("data-fx", "hot");
-  glow.style.cssText = "position:fixed;left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px;border-radius:6px;opacity:0;pointer-events:none;z-index:10001;background:#B8341C30;box-shadow:inset 0 0 28px #E0664A, 0 0 18px #B8341C";
+  glow.style.cssText = "position:fixed;left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px;border-radius:6px;opacity:0;pointer-events:none;z-index:10001;background:#B8341C30;box-shadow:inset 0 0 28px #C9603F, 0 0 18px #B8341C";
   document.body.appendChild(glow);
   glow.animate([{ opacity: 0 }, { opacity: 1, offset: 0.2 }, { opacity: 0.7, offset: 0.6 }, { opacity: 0 }], { duration: ms(800), fill: "forwards" });
   setTimeout(() => glow.remove(), ms(900));
