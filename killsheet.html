@@ -85,10 +85,17 @@
     .km-tile > svg { display: block; width: 100%; height: auto; }
     .km-fit > svg { display: block; width: 100%; height: 100%; }
     /* About KillSheet: plain text under the app, for search engines and anyone who scrolls to the very bottom. */
-    #ks-about { max-width: 720px; margin: 0 auto; padding: 28px 16px 40px; color: var(--muted); font: 13px/1.55 'Barlow', sans-serif; border-top: 1px solid var(--line); }
+    #ks-about { max-width: 720px; margin: 0 auto; padding: 16px 16px 32px; color: var(--muted); font: 13px/1.55 'Barlow', sans-serif; border-top: 1px solid var(--line); }
     #ks-about h2 { font: 700 15px 'Barlow Condensed', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text2); margin-bottom: 6px; }
     #ks-about ul { margin: 6px 0 10px 18px; }
     #ks-about summary { cursor: pointer; color: var(--text2); margin: 4px 0; }
+    /* The closed About row: the heading is the tap target, with an arrow that turns when open. */
+    #ks-about-more > summary { list-style: none; display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; }
+    #ks-about-more > summary::-webkit-details-marker { display: none; }
+    #ks-about-more > summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); margin-top: -4px; transition: transform 0.15s; }
+    #ks-about-more[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
+    #ks-about-more > summary h2 { margin: 0; }
+
     #ks-about .fine { color: var(--dim); font-size: 12px; margin-top: 10px; }
     #ks-about a { color: var(--accent); }
     @media print { #ks-about { display: none; } }
@@ -19807,6 +19814,7 @@ const CHANGELOG = [
     ["new", "Prefer the old slate and orange? Pick Slate in Settings, under Appearance."],
     ["better", "Your rosters, Missions, Rules and Campaign match the new look too."],
     ["better", "During a game, each operative's wounds show as a row of pips, one per wound."],
+    ["better", "About KillSheet at the bottom of each screen starts closed, so short screens show your own things first. Tap it to read it."],
   ] },
   { date: "2026-11-14", items: [
     ["new", "Each saved roster shows its record from the games you've finished with it. Tap the record to see those games."],
@@ -22307,9 +22315,10 @@ if (/[?&]selftest\b/.test(window.location.search)) { window.__ksSaved = cutShort
 else if (cutShort) { restoreKillSheetStorage(cutShort); selfTestBackup(null); }
 root.render(React.createElement(ErrorBoundary, null, React.createElement(/[?&]maps\b/.test(window.location.search) ? MapCompare : App)));
   </script>
-  <!-- About KillSheet: what the app is, in plain text that search engines can read. tools/check.py checks every team is listed. -->
+  <!-- About KillSheet: what the app is, in plain text that search engines can read (they read it closed too). Closed until tapped, so it does not crowd short screens; the links and the unofficial notice stay visible. tools/check.py checks every team is listed. -->
   <footer id="ks-about">
-    <h2>About KillSheet</h2>
+    <details id="ks-about-more">
+    <summary><h2>About KillSheet</h2></summary>
     <p>KillSheet is a free companion app for Kill Team, on your phone or computer.</p>
     <ul>
       <li>Build a roster for any of the 48 teams, with the team's limits checked.</li>
@@ -22324,6 +22333,7 @@ root.render(React.createElement(ErrorBoundary, null, React.createElement(/[?&]ma
     <details>
       <summary>Teams in KillSheet</summary>
       <p>Angels of Death, Battleclade, Blades of Khaine, Blooded, Brood Brothers, Canoptek Circle, Celestian Insidiants, Chaos Cult, Corsair Voidscarred, Death Korps, Deathwatch, Elucidian Starstriders, Exaction Squad, Exodite Dragon Masters, Farstalker Kinband, Fellgor Ravagers, Gellerpox Infected, Goremongers, Hand of the Archon, Hearthkyn Salvagers, Hernkyn Yaegirs, Hierotek Circle, Hunter Clade, Imperial Navy Breachers, Inquisitorial Agents, Kasrkin, Legionaries, Mandrakes, Murderwing, Nemesis Claw, Novitiates, Ork Kommandos, Pathfinders, Phobos Strike Team, Plague Marines, Ratlings, Raveners, Sanctifiers, Scout Squad, Spectre Squad, Tempestus Aquilons, Vespid Stingwings, Void-dancer Troupe, Warpcoven, Wolf Scouts, Wrecka Krew, Wyrmblade, XV26 Stealth Battlesuits.</p>
+    </details>
     </details>
     <p class="fine"><a href="/privacy">Privacy Policy</a> &middot; <a href="/terms">Terms</a></p>
     <p class="fine">KillSheet is unofficial and fan-made. It isn't affiliated with or endorsed by Games Workshop. Rules are condensed from Games Workshop's free downloads. Kill Team and Warhammer are trademarks of Games Workshop Ltd.</p>
