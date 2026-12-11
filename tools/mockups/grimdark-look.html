@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KillSheet look mockup</title>
+<meta name="claude:search" content="A design mockup of a tabletop wargame companion app restyled in a dark gothic look. Two phone screens side by side: a team picker grid and an operative datacard with stats and weapon rows. Soot black, bone text, brass accents and cut-corner panels.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0b0a08; --iron: #15130f; --iron2: #1c1914; --rim: #3b3226; --rim2: #574a35;
+    --bone: #e6ddc9; --dust: #988e7c; --brass: #c9a14a; --brass2: #e0bd6c; --blood: #a3301f;
+    --parch: #d8cbaa; --parch-ink: #2b2216;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");
+    --cut: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #2a2825; color: var(--bone); font: 15px/1.4 Barlow, system-ui, sans-serif; }
+  .page { max-width: 900px; margin: 0 auto; padding: 20px 16px 40px; }
+  .page > h1 { font: 600 20px Barlow, sans-serif; color: #eee; margin: 0 0 4px; }
+  .page > p { color: #bbb; margin: 0 0 18px; font-size: 14px; }
+  .phones { display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; }
+  .cap { font: 600 13px Barlow, sans-serif; color: #ccc; text-align: center; margin: 0 0 8px; }
+  .phone { width: 360px; max-width: 100%; height: 760px; border-radius: 34px; padding: 10px; background: #050505; box-shadow: 0 0 0 2px #444; }
+  .screen { height: 100%; border-radius: 26px; overflow: hidden; background: var(--ink) var(--grain); display: flex; flex-direction: column; }
+  .status { height: 30px; flex: none; }
+
+  .nav { flex: none; display: flex; align-items: center; height: 46px; background: var(--iron) var(--grain); border-bottom: 1px solid var(--rim); padding: 0 8px; }
+  .logo { font: 700 13px Cinzel, serif; letter-spacing: .06em; color: var(--bone); margin-right: auto; }
+  .logo b { color: var(--brass); }
+  .tab { font: 600 12px 'Barlow Condensed', sans-serif; letter-spacing: .04em; text-transform: uppercase; color: var(--dust); padding: 14px 5px 12px; white-space: nowrap; border-bottom: 2px solid transparent; }
+  .tab.on { color: var(--brass2); border-bottom-color: var(--brass); }
+  .cog { flex: none; width: 24px; height: 26px; display: grid; place-items: center; color: var(--dust); font-size: 17px; }
+
+  .body { flex: 1; overflow: hidden; padding: 14px 12px; }
+  h2.title { font: 700 21px Cinzel, serif; letter-spacing: .03em; color: var(--bone); margin: 0 0 12px; }
+
+  .note { display: flex; gap: 12px; align-items: center; background: var(--parch) var(--grain); color: var(--parch-ink); padding: 10px 12px; clip-path: var(--cut); margin-bottom: 12px; }
+  .seal { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--blood); color: #f1d9c8; display: grid; place-items: center; font: 700 17px Cinzel, serif; box-shadow: inset 0 0 0 3px #7e2216, inset 0 0 0 5px #b8412e; }
+  .note strong { display: block; font: 700 15px Cinzel, serif; }
+  .note span { font-size: 13px; }
+  .note .go { margin-left: auto; flex: none; font: 700 12px 'Barlow Condensed', sans-serif; letter-spacing: .1em; text-transform: uppercase; background: var(--parch-ink); color: var(--parch); padding: 8px 10px; clip-path: var(--cut); }
+
+  .seg { display: flex; background: var(--iron2); border: 1px solid var(--rim); margin-bottom: 10px; }
+  .seg div { flex: 1; text-align: center; padding: 8px 0; font: 600 13px 'Barlow Condensed', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--dust); }
+  .seg div + div { border-left: 1px solid var(--rim); }
+  .seg div.on { background: #2a2217; color: var(--brass2); }
+  .seg small { color: #6f6655; margin-left: 3px; }
+  .search { background: var(--iron2); border: 1px solid var(--rim); padding: 9px 10px; color: #6f6655; font-size: 14px; margin-bottom: 12px; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .plate { background: var(--rim); padding: 1px; clip-path: var(--cut); }
+  .plate > .in { background: var(--iron) var(--grain); clip-path: var(--cut); height: 100%; }
+  .team .in { padding: 9px 10px 10px; }
+  .fac { display: flex; align-items: center; gap: 6px; font: 600 11px 'Barlow Condensed', sans-serif; letter-spacing: .08em; white-space: nowrap; overflow: hidden; text-transform: uppercase; color: var(--dust); }
+  .fac i { width: 7px; height: 7px; transform: rotate(45deg); background: var(--c); flex: none; }
+  .team b { display: block; margin-top: 5px; font: 700 14px Cinzel, serif; color: var(--bone); line-height: 1.2; }
+  .team.sel { background: var(--brass); }
+  .team.sel .in { background: #221c13 var(--grain); }
+
+  .op-head { position: relative; padding: 12px 14px 12px; background: linear-gradient(#231e16, #16130e); border: 1px solid var(--rim2); clip-path: var(--cut); margin-bottom: 8px; }
+  .op-head::before, .op-head::after { content: ""; position: absolute; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: #6d5c3f; box-shadow: 0 1px 0 #000 inset; }
+  .op-head::before { left: 16px; display: none; }
+  .op-head::after { right: 8px; }
+  .op-head h3 { margin: 0; font: 700 20px Cinzel, serif; color: var(--bone); }
+  .op-head .kw { margin-top: 2px; font: 600 12px 'Barlow Condensed', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--brass); }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+  .stat { background: var(--rim); padding: 1px; clip-path: var(--cut); }
+  .stat > div { background: var(--iron2) var(--grain); clip-path: var(--cut); text-align: center; padding: 7px 0 6px; }
+  .stat b { display: block; font: 700 28px/1 'Barlow Condensed', sans-serif; color: var(--bone); }
+  .stat span { font: 600 11px 'Barlow Condensed', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--dust); }
+  .stat.w b { color: var(--bone); }
+  .pips { display: flex; gap: 3px; justify-content: center; margin-top: 4px; }
+  .pips i { width: 4px; height: 7px; background: var(--blood); }
+  .pips i.gone { background: #3a2a24; }
+
+  .wband { display: flex; align-items: center; justify-content: space-between; background: #1f1a12; border-top: 1px solid var(--rim2); border-bottom: 1px solid var(--rim2); padding: 6px 10px; font: 600 12px 'Barlow Condensed', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--brass); }
+  .wband .cols { display: flex; gap: 0; color: var(--dust); }
+  .wband .cols span, .wrow .nums span { width: 40px; text-align: center; }
+  .wrow { padding: 8px 10px 7px; border-bottom: 1px solid #262119; }
+  .wrow:nth-child(odd) { background: #12100c; }
+  .wtop { display: flex; align-items: center; justify-content: space-between; }
+  .wname { font: 600 15px Barlow, sans-serif; color: var(--bone); }
+  .nums { display: flex; font: 700 18px 'Barlow Condensed', sans-serif; color: var(--bone); }
+  .rules { margin-top: 2px; font: 500 12px 'Barlow Condensed', sans-serif; letter-spacing: .06em; color: var(--brass); }
+
+  .bar { flex: none; display: flex; gap: 8px; padding: 10px 12px 16px; background: var(--iron) var(--grain); border-top: 1px solid var(--rim); }
+  .btn { flex: 1; text-align: center; padding: 11px 0; font: 700 14px 'Barlow Condensed', sans-serif; letter-spacing: .12em; text-transform: uppercase; clip-path: var(--cut); }
+  .btn.main { background: var(--brass); color: #1b150b; }
+  .btn.alt { background: var(--iron2); color: var(--bone); box-shadow: inset 0 0 0 1px var(--rim2); }
+
+  .legend { max-width: 760px; margin: 22px auto 0; color: #c9c4ba; font-size: 14px; }
+  .legend li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>KillSheet look: grimdark mockup</h1>
+  <p>Same screens, same layout and buttons in the same places. Only the look changes. Phone size.</p>
+
+  <div class="phones">
+    <div>
+      <p class="cap">Pick a team</p>
+      <div class="phone"><div class="screen">
+        <div class="status"></div>
+        <div class="nav">
+          <span class="logo">KILL<b>SHEET</b></span>
+          <span class="tab">Rules</span><span class="tab">Missions</span><span class="tab on">Rosters</span><span class="tab">Battle</span>
+          <span class="cog">&#9881;</span>
+        </div>
+        <div class="body">
+          <h2 class="title">Pick a team</h2>
+          <div class="note">
+            <div class="seal">?</div>
+            <div><strong>First game?</strong><span>Learn the basics in a 5-minute tutorial.</span></div>
+            <div class="go">Try it</div>
+          </div>
+          <div class="seg"><div class="on">Imperium<small>19</small></div><div>Chaos<small>13</small></div><div>Xenos<small>16</small></div></div>
+          <div class="search">Search teams or factions</div>
+          <div class="grid">
+            <div class="plate team"><div class="in"><div class="fac" style="--c:#4e6fa3"><i></i>Adeptus Astartes</div><b>Angels of Death</b></div></div>
+            <div class="plate team"><div class="in"><div class="fac" style="--c:#a3402e"><i></i>Adeptus Mechanicus</div><b>Battleclade</b></div></div>
+            <div class="plate team"><div class="in"><div class="fac" style="--c:#b8b2a2"><i></i>Adepta Sororitas</div><b>Celestian Insidiants</b></div></div>
+            <div class="plate team"><div class="in"><div class="fac" style="--c:#6f7f4f"><i></i>Astra Militarum</div><b>Death Korps</b></div></div>
+            <div class="plate team"><div class="in"><div class="fac" style="--c:#4e6fa3"><i></i>Adeptus Astartes</div><b>Deathwatch</b></div></div>
+            <div class="plate team"><div class="in"><div class="fac" style="--c:#c9a14a"><i></i>Rogue Trader</div><b>Elucidian Starstriders</b></div></div>
+            <div class="plate team"><div class="in"><div class="fac" style="--c:#6a6f7a"><i></i>Adeptus Arbites</div><b>Exaction Squad</b></div></div>
+            <div class="plate team"><div class="in"><div class="fac" style="--c:#a3402e"><i></i>Adeptus Mechanicus</div><b>Hunter Clade</b></div></div>
+            <div class="plate team"><div class="in"><div class="fac" style="--c:#5f7b8c"><i></i>Imperial Navy</div><b>Imperial Navy Breachers</b></div></div>
+            <div class="plate team"><div class="in"><div class="fac" style="--c:#7d3b5c"><i></i>Inquisition</div><b>Inquisitorial Agents</b></div></div>
+            <div class="plate team sel"><div class="in"><div class="fac" style="--c:#6f7f4f"><i></i>Astra Militarum</div><b>Kasrkin</b></div></div>
+            <div class="plate team"><div class="in"><div class="fac" style="--c:#b8b2a2"><i></i>Adepta Sororitas</div><b>Novitiates</b></div></div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+
+    <div>
+      <p class="cap">An operative's datacard, mid-game</p>
+      <div class="phone"><div class="screen">
+        <div class="status"></div>
+        <div class="nav">
+          <span class="logo">KILL<b>SHEET</b></span>
+          <span class="tab">Rules</span><span class="tab">Missions</span><span class="tab">Rosters</span><span class="tab on">Battle</span>
+          <span class="cog">&#9881;</span>
+        </div>
+        <div class="body">
+          <div class="op-head">
+            <h3>Kasrkin Sergeant</h3>
+            <div class="kw">Leader &middot; Sergeant</div>
+          </div>
+          <div class="stats">
+            <div class="stat"><div><b>3</b><span>APL</span></div></div>
+            <div class="stat"><div><b>6"</b><span>Move</span></div></div>
+            <div class="stat"><div><b>4+</b><span>Save</span></div></div>
+            <div class="stat w"><div><b>7<small style="font-size:15px;color:var(--dust)">/9</small></b><span>Wounds</span><div class="pips"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="gone"></i><i class="gone"></i></div></div></div>
+          </div>
+          <div class="wband"><span>Ranged weapons</span><span class="cols"><span>Atk</span><span>Hit</span><span>Dmg</span></span></div>
+          <div>
+            <div class="wrow"><div class="wtop"><span class="wname">Bolt pistol</span><span class="nums"><span>4</span><span>3+</span><span>3/4</span></span></div><div class="rules">Range 8"</div></div>
+            <div class="wrow"><div class="wtop"><span class="wname">Hot-shot lasgun</span><span class="nums"><span>4</span><span>3+</span><span>3/4</span></span></div></div>
+            <div class="wrow"><div class="wtop"><span class="wname">Hot-shot laspistol</span><span class="nums"><span>4</span><span>3+</span><span>3/4</span></span></div><div class="rules">Range 8"</div></div>
+            <div class="wrow"><div class="wtop"><span class="wname">Plasma pistol (standard)</span><span class="nums"><span>4</span><span>3+</span><span>3/5</span></span></div><div class="rules">Range 8" &middot; Piercing 1</div></div>
+          </div>
+          <div class="wband" style="margin-top:10px"><span>Melee weapons</span><span class="cols"><span>Atk</span><span>Hit</span><span>Dmg</span></span></div>
+          <div>
+            <div class="wrow"><div class="wtop"><span class="wname">Chainsword</span><span class="nums"><span>4</span><span>3+</span><span>4/5</span></span></div></div>
+          </div>
+        </div>
+        <div class="bar"><div class="btn alt">Ploys &amp; rules</div><div class="btn main">Next turning point</div></div>
+      </div></div>
+    </div>
+  </div>
+
+  <ul class="legend">
+    <li>Colors: bone text on soot black, brass instead of orange, blood red for wounds and the seal.</li>
+    <li>Fonts: carved Roman capitals for names and titles, condensed stencil-style numbers, a plain readable font for everything else.</li>
+    <li>Panels: cut corners like armor plates, faint grain like worn metal. No outlined pills and no orange side lines.</li>
+    <li>Faction labels: a small colored diamond instead of an outlined pill. Faction filters: one iron bar instead of three pills.</li>
+    <li>First game: a parchment note with a wax seal.</li>
+    <li>Datacard: a dark header plate, stamped stat boxes, wound pips in red, weapon rows striped like a printed datasheet.</li>
+  </ul>
+</div>
+</body>
+</html>
