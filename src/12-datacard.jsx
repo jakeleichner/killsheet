@@ -71,16 +71,16 @@ const abilityText = (a, f) => {
   const m = a.match(/^([^:.]{2,40}):\s(.*)$/s);
   return m ? <React.Fragment><strong style={{ color: "var(--text)", fontWeight: 700 }}>{m[1]}:</strong> <RefText text={m[2]} f={f} self={m[1].replace(/\s*\([^)]*\)\s*$/, "")} /></React.Fragment> : <RefText text={a} f={f} />;
 };
-// The datacard's health bar: a tick per wound, a brighter tick at the injured line, and a pale trail that shrinks a
+// The datacard's health bar: a pip per wound (up to 30; more than that is a plain bar), a brighter tick at the injured line, and a pale trail that shrinks a
 // moment after a hit so you can see the wounds just lost.
 function HealthBar({ cw, maxW, color }) {
   const pct = maxW > 0 ? Math.max(0, Math.min(100, (cw / maxW) * 100)) : 0, line = maxW > 0 ? (Math.ceil(maxW / 2) / maxW) * 100 : 50;
   return (
     <div data-health={Math.round(pct)} role="meter" aria-label="Wounds" aria-valuemin={0} aria-valuemax={maxW} aria-valuenow={Math.max(0, cw)} style={{ height: 3, position: "relative" }}>
-      <div style={{ position: "absolute", left: 6, right: 6, top: -3, height: 6, borderRadius: 3, background: DS.bgBase, boxShadow: "inset 0 1px 2px rgba(0,0,0,0.6)", overflow: "hidden" }}>
+      <div style={{ position: "absolute", left: 6, right: 6, top: -3, height: 6, borderRadius: 1, background: DS.bgBase, boxShadow: "inset 0 1px 2px rgba(0,0,0,0.6)", overflow: "hidden" }}>
         <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: pct + "%", background: "#E9E2D3", opacity: 0.5, transition: "width 0.6s ease 0.45s" }} />
-        <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: pct + "%", background: "linear-gradient(180deg, color-mix(in srgb, " + color + " 70%, white), " + color + " 60%)", boxShadow: "0 0 6px " + al(color, "80"), transition: "width 0.25s ease-out, background 0.3s" }} />
-        {maxW <= 30 && <div style={{ position: "absolute", inset: 0, backgroundImage: "repeating-linear-gradient(90deg, transparent 0, transparent calc(" + (100 / maxW) + "% - 1px), rgba(0,0,0,0.45) calc(" + (100 / maxW) + "% - 1px), rgba(0,0,0,0.45) " + (100 / maxW) + "%)" }} />}
+        <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: pct + "%", background: color, transition: "width 0.25s ease-out, background 0.3s" }} />
+        {maxW <= 30 && <div style={{ position: "absolute", inset: 0, backgroundImage: "repeating-linear-gradient(90deg, transparent 0, transparent calc(" + (100 / maxW) + "% - 2px), " + DS.bgBase + " calc(" + (100 / maxW) + "% - 2px), " + DS.bgBase + " " + (100 / maxW) + "%)" }} />}
         <div style={{ position: "absolute", left: "calc(" + line + "% - 1px)", top: 0, bottom: 0, width: 2, background: "rgba(255,255,255,0.55)" }} />
       </div>
     </div>
@@ -179,7 +179,7 @@ function HitBubble({ n, tail, animate, onOpen, onDismiss }) {
   }, []);
   return (
     <div ref={ref} data-hit-note={n.id} role="button" tabIndex={0} aria-label={n.text + ". Open the battle log"} onClick={() => onOpen(n.id)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onOpen(n.id); } }}
-      style={{ pointerEvents: "auto", position: "relative", width: "100%", transformOrigin: "top right", opacity: n.leaving ? 0 : 1, transition: "opacity 0.3s", cursor: "pointer", fontFamily: "'Barlow', sans-serif", background: "var(--card)", border: "1px solid var(--line)", borderLeft: "3px solid var(--miss)", borderRadius: 8, padding: "8px 34px 8px 10px", boxShadow: "0 6px 18px rgba(0,0,0,0.45)" }}>
+      style={{ pointerEvents: "auto", position: "relative", width: "100%", transformOrigin: "top right", opacity: n.leaving ? 0 : 1, transition: "opacity 0.3s", cursor: "pointer", fontFamily: "'Barlow', sans-serif", background: "var(--card)", border: "1px solid var(--line)", ...tint("var(--miss)", "var(--card)"), borderRadius: 8, padding: "8px 34px 8px 10px", boxShadow: "0 6px 18px rgba(0,0,0,0.45)" }}>
       {tail != null && <span aria-hidden="true" style={{ position: "absolute", top: -6, right: tail, width: 10, height: 10, background: "var(--card)", borderTop: "1px solid var(--line)", borderLeft: "1px solid var(--line)", transform: "rotate(45deg)" }} />}
       <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text)", lineHeight: 1.35 }}>{n.text}</div>
       <div style={{ fontSize: 12, color: "var(--muted)", marginTop: 2 }}>{n.sub}</div>
@@ -266,7 +266,7 @@ function Datacard({ side, op, preview, onRename, photo, onPhoto, onRemovePhoto, 
   );
 
   return (
-    <div className="datacard-print" data-side={side || "mine"} style={{ background: DS.bgCard, border: "1px solid " + DS.divider, borderRadius: 3, marginBottom: collapsed ? 8 : 12, boxShadow: "0 4px 16px rgba(0,0,0,0.35)", overflow: "hidden", opacity: cardOpacity, position: "relative", display: "flex", fontFamily: DS.fontBody }}>
+    <div className="datacard-print" data-side={side || "mine"} style={{ background: "var(--grain), " + DS.bgCard, border: "1px solid " + DS.divider, borderRadius: 3, marginBottom: collapsed ? 8 : 12, boxShadow: "0 4px 16px rgba(0,0,0,0.35)", overflow: "hidden", opacity: cardOpacity, position: "relative", display: "flex", fontFamily: DS.fontBody }}>
       {/* Battle damage (Attack animations): marks from hits until it's back to full wounds, and a bandage while injured. */}
       {/* The marks sit behind the text and buttons, faint; the full-strength ones play on the attack screen. */}
       {feat.fx && cw < maxW && (scars || []).length > 0 && (

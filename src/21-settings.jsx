@@ -148,7 +148,7 @@ function AppearancePicker() {
             <button key={k} role="radio" aria-checked={on} aria-label={t.name} onClick={() => pick(k)} style={{ textAlign: "left", padding: 6, borderRadius: 8, cursor: "pointer", background: "var(--card)", border: "2px solid " + (on ? "var(--accent)" : "var(--line)") }}>
               <div aria-hidden="true" style={{ background: v.bg, border: "1px solid " + v.line, borderRadius: 5, padding: 6 }}>
                 <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, fontSize: 12, letterSpacing: "0.06em", color: v.text }}>KILL<span style={{ color: v.accent }}>SHEET</span></div>
-                <div style={{ background: v.card, border: "1px solid " + v.line, borderLeft: "3px solid #3B6FD4", borderRadius: 3, padding: "4px 6px", marginTop: 4, display: "flex", alignItems: "center", gap: 6 }}>
+                <div style={{ background: v.card, border: "1px solid " + v.line, ...tint("#3B6FD4", v.card), borderRadius: 3, padding: "4px 6px", marginTop: 4, display: "flex", alignItems: "center", gap: 6 }}>
                   <span style={{ flex: 1, height: 4, borderRadius: 2, background: v.muted, opacity: 0.6 }} />
                   <span style={{ fontSize: 9, fontWeight: 700, color: v.accent, border: "1px solid " + v.accent, borderRadius: 3, padding: "0 4px", fontFamily: "'Barlow Condensed', sans-serif" }}>ROLL</span>
                 </div>
@@ -228,7 +228,7 @@ function FeaturesPage({ onClose, focus, onNews, onFeedback, account, onAccount }
           <Switch on={on} onChange={set} label={name} />
         </div>
         {ex && explain[key] && (
-          <div className="ks-appear" style={{ marginTop: 8, padding: "10px 12px", background: "var(--card)", borderRadius: 6, borderLeft: "3px solid var(--accent)", fontSize: 13, color: "var(--text2)", lineHeight: 1.5 }}>
+          <div className="ks-appear" style={{ marginTop: 8, padding: "10px 12px", background: "var(--card)", borderRadius: 6, ...tint("var(--accent)", "var(--card)"), fontSize: 13, color: "var(--text2)", lineHeight: 1.5 }}>
             {[["What it is", ex.what], ["What you need", ex.need], ["How it changes your game", ex.changes]].map(([h, t]) => (
               <p key={h} style={{ margin: "0 0 6px" }}><strong style={{ color: "var(--text)" }}>{h}:</strong> {t}</p>
             ))}

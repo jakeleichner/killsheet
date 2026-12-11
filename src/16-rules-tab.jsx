@@ -41,7 +41,7 @@ function RuleItem({ item, open, onToggle }) {
   const more = !!(item.detail || item.stats);
   const lines = [].concat(item.detail || []);
   return (
-    <div role={more ? "button" : undefined} tabIndex={more ? 0 : undefined} aria-expanded={more ? open : undefined} onClick={more ? onToggle : undefined} style={{ ...cd, padding: 12, marginBottom: 8, cursor: more ? "pointer" : "default", borderLeft: "3px solid " + (open ? "var(--accent)" : "var(--line)") }}>
+    <div role={more ? "button" : undefined} tabIndex={more ? 0 : undefined} aria-expanded={more ? open : undefined} onClick={more ? onToggle : undefined} className="ks-plate" style={{ ...cd, padding: 12, marginBottom: 8, cursor: more ? "pointer" : "default", ...tint((open ? "var(--accent)" : "var(--line)"))}}>
       <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
         {item.swatch && <div style={{ width: 10, height: 10, borderRadius: 2, background: item.swatch, flexShrink: 0 }} />}
         <span style={{ flex: 1, minWidth: 0, fontSize: 15, fontWeight: 700, fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.03em", color: open ? "var(--accent)" : "var(--text)" }}>{item.name}</span>
@@ -51,7 +51,7 @@ function RuleItem({ item, open, onToggle }) {
       {item.summary && <div style={{ ...mu, marginTop: 4 }}><RefText text={item.summary} self={item.name} /></div>}
       {item.steps && <StepList items={item.steps} />}
       {more && open && (
-        <div style={{ marginTop: 8, paddingLeft: 10, borderLeft: "2px solid color-mix(in srgb, var(--accent) 25%, transparent)" }}>
+        <div style={{ marginTop: 8, paddingLeft: 10}}>
           {item.visual && RULE_DIAGRAMS[item.visual] && React.createElement(RULE_DIAGRAMS[item.visual])}
           {lines.map((l, i) => <div key={i} style={{ ...mu, color: "var(--text2)", marginBottom: 4 }}>{lines.length > 1 ? "• " : ""}<RefText text={l} self={item.name} /></div>)}
           {item.stats && (
@@ -119,7 +119,7 @@ function Rules({ search, tutorialOpen, openTutorial, closeTutorial }) {
       <div style={{ fontSize: 20, fontWeight: 700, color: "var(--accent)", fontFamily: TITLE_FONT, marginBottom: 4, letterSpacing: "0.04em" }}>Rules Reference</div>
       <p style={mu}>Cards with an arrow open for more detail.</p>
       {sec === "play" && !q && (
-        <button onClick={openTutorial} style={{ ...cd, width: "100%", display: "flex", alignItems: "center", gap: 12, padding: "12px 14px", margin: "12px 0 0", cursor: "pointer", textAlign: "left", borderLeft: "3px solid var(--gold)" }}>
+        <button onClick={openTutorial} style={{ ...cd, width: "100%", display: "flex", alignItems: "center", gap: 12, padding: "12px 14px", margin: "12px 0 0", cursor: "pointer", textAlign: "left", ...tint("var(--gold)")}}>
           <span style={{ color: "var(--gold)", display: "inline-flex" }}><Icon name="play" size={20} /></span>
           <span style={{ flex: 1, minWidth: 0 }}>
             <span style={{ display: "block", fontSize: 16, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>New to Kill Team? Play the tutorial</span>

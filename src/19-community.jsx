@@ -20,7 +20,7 @@ function CommunityRosters() {
       <div style={{ fontSize: 20, fontWeight: 700, color: "var(--accent)", fontFamily: TITLE_FONT, letterSpacing: "0.02em", marginBottom: 4 }}>Community Rosters</div>
       <p style={mu}>A shared board where players post rosters, browse by team, and vote for the ones that work.</p>
 
-      <div style={{ ...cd, padding: 14, marginTop: 14, borderLeft: "3px solid var(--gold)" }}>
+      <div style={{ ...cd, padding: 14, marginTop: 14, ...tint("var(--gold)")}}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
           <span style={bg("var(--gold)")}>Coming soon</span>
         </div>
@@ -56,7 +56,7 @@ function CommunityRosters() {
         {COMMUNITY_EXAMPLES.map((r, i) => {
           const f = FACTIONS[r.faction];
           return (
-            <div key={i} style={{ ...cd, padding: 0, marginBottom: 8, display: "flex", overflow: "hidden", borderLeft: "3px solid " + f.color }}>
+            <div key={i} style={{ ...cd, padding: 0, marginBottom: 8, display: "flex", overflow: "hidden", ...tint(f.color)}}>
               <div style={{ width: 52, flexShrink: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", background: "var(--bg)", color: "var(--muted)", padding: "10px 0" }}>
                 <Icon name="chevronUp" size={18} />
                 <span style={{ fontSize: 17, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>{r.votes}</span>

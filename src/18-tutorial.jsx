@@ -238,7 +238,7 @@ function Tutorial({ onExit }) {
     const col = u.side === "you" ? "#5A9C3A" : "#D0573A";
     const pct = Math.max(0, w) / u.wounds * 100;
     return (
-      <div style={{ ...cd, padding: "10px 12px", marginBottom: 8, borderLeft: "3px solid " + col, opacity: w <= 0 ? 0.5 : 1 }}>
+      <div style={{ ...cd, padding: "10px 12px", marginBottom: 8, ...tint(col), opacity: w <= 0 ? 0.5 : 1 }}>
         <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
           <span style={{ flex: 1, minWidth: 0, fontSize: 15, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif", textDecoration: w <= 0 ? "line-through" : "none" }}>{u.name}</span>
           <span style={{ fontSize: 15, fontWeight: 700, color: w <= 0 ? "#B8341C" : w < u.wounds / 2 ? "var(--gold)" : col, fontFamily: "'Barlow Condensed', sans-serif" }}>{Math.max(0, w)}/{u.wounds}W</span>

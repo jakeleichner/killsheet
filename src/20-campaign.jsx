@@ -191,7 +191,7 @@ class CampaignBoundary extends React.Component {
   render() {
     if (!this.state.failed) return this.props.children;
     return (
-      <div style={{ ...cd, padding: 14, borderLeft: "3px solid #E0664A" }}>
+      <div className="ks-plate" style={{ ...cd, padding: 14, ...tint("#E0664A")}}>
         <div style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>The campaign card hit a problem</div>
         <div style={{ ...mu, fontSize: 13, marginTop: 4 }}>Your campaign is still saved. Try again, and if it keeps happening, back up from the ⋯ menu and let us know.</div>
         <button onClick={() => this.setState({ failed: false })} style={{ ...bs("var(--muted)"), marginTop: 8, padding: "8px 14px", fontSize: 13 }}>Try again</button>
@@ -223,7 +223,7 @@ function CampaignCard({ c, setC, mobile, f, showToast, playing }) {
   const chip = { fontSize: 13, padding: "4px 10px", borderRadius: 6, background: "var(--raised)", color: "var(--text2)", fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700 };
   const btn = (color, on = true) => ({ ...bs(color), padding: "8px 12px", fontSize: 13, opacity: on ? 1 : 0.4, cursor: on ? "pointer" : "not-allowed" });
   const ruleBox = (code) => code && CTE_RULES[code] ? (
-    <div style={{ marginTop: 6, padding: "8px 10px", borderRadius: 6, background: "var(--bg)", borderLeft: "3px solid " + (code[1] === "C" ? "var(--blue)" : "var(--accent)") }}>
+    <div style={{ marginTop: 6, padding: "8px 10px", borderRadius: 6, background: "var(--bg)", ...tint((code[1] === "C" ? "var(--blue)" : "var(--accent)"), "var(--bg)")}}>
       <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>{CTE_RULES[code].name}</div>
       <div style={{ fontSize: 13, color: "var(--text2)", lineHeight: 1.5 }}>{CTE_RULES[code].text}</div>
     </div>
@@ -312,7 +312,7 @@ function CampaignCard({ c, setC, mobile, f, showToast, playing }) {
   // ---- Setup ----
   if (c.phase === "setup") {
     return (
-      <div className="ks-appear" style={{ ...cd, padding: 14, borderLeft: "3px solid var(--blue)" }}>
+      <div className="ks-appear ks-plate" style={{ ...cd, padding: 14, ...tint("var(--blue)")}}>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <div style={{ flex: 1, fontSize: 18, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>New Ctesiphus Expedition</div>
           <button onClick={() => setC(null)} style={btn("var(--muted)")}>Cancel</button>
@@ -341,7 +341,7 @@ function CampaignCard({ c, setC, mobile, f, showToast, playing }) {
 
   const cpTotal = cteCp(c);
   return (
-    <div className="ks-appear" style={{ ...cd, padding: 0, overflow: "hidden", borderLeft: "3px solid var(--blue)" }}>
+    <div className="ks-appear ks-plate" style={{ ...cd, padding: 0, overflow: "hidden", ...tint("var(--blue)")}}>
       <div role="button" tabIndex={0} aria-expanded={open} onClick={() => setOpen(!open)} style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 12px", cursor: "pointer" }}>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>Ctesiphus Expedition {c.phase === "over" ? "· finished" : "· round " + c.round + " · " + (phases.find(p => p[0] === c.phase) || ["", ""])[1]}</div>

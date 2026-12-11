@@ -123,7 +123,7 @@ function AddTheirTeam({ onAdd, onClose }) {
             <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search teams" aria-label="Search teams" style={{ width: "100%", background: "var(--bg)", border: "1px solid var(--line)", borderRadius: 6, color: "var(--text)", padding: "8px 10px", fontSize: 14, marginBottom: 8 }} />
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: 6, maxHeight: "55vh", overflowY: "auto" }}>
               {teams.map(x => (
-                <button key={x.id} onClick={() => { setFidPick(x.id); setCounts({}); }} style={{ ...cd, marginBottom: 0, padding: "8px 10px", textAlign: "left", cursor: "pointer", borderLeft: "3px solid " + x.color }}>
+                <button key={x.id} onClick={() => { setFidPick(x.id); setCounts({}); }} style={{ ...cd, marginBottom: 0, padding: "8px 10px", textAlign: "left", cursor: "pointer", ...tint(x.color)}}>
                   <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.08em", color: x.color, fontFamily: "'Barlow Condensed', sans-serif" }}>{x.badge}</div>
                   <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>{x.name}</div>
                 </button>
@@ -403,7 +403,7 @@ function FightScreen({ fight, dropped, enemies, defWeapons, sideColor, onAct, on
         <div style={{ ...mu, fontSize: 14, marginBottom: 8 }}>Who is {name("atk")} fighting? It has to be within 1" (control range).</div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: 6 }}>
           {enemies.map(e => (
-            <button key={e.op.id} onClick={() => onAct({ type: "target", def: newFightSide(e.side, e.info) })} style={{ ...cd, marginBottom: 0, padding: "8px 10px", textAlign: "left", cursor: "pointer", borderLeft: "3px solid " + sideColor(e.side), display: "flex", alignItems: "baseline", gap: 6 }}>
+            <button key={e.op.id} onClick={() => onAct({ type: "target", def: newFightSide(e.side, e.info) })} style={{ ...cd, marginBottom: 0, padding: "8px 10px", textAlign: "left", cursor: "pointer", ...tint(sideColor(e.side)), display: "flex", alignItems: "baseline", gap: 6 }}>
               <span style={{ flex: 1, minWidth: 0, fontSize: 14, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>{opLabel(e.op)}</span>
               <span style={{ fontSize: 13, color: "var(--muted)" }}>{e.info.start}/{e.info.max}</span>
             </button>

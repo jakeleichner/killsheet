@@ -6,6 +6,8 @@ const CHANGELOG = [
     ["new", "A new look: soot black, bone and brass, carved titles, and datacards laid out like printed datasheets. Buttons and screens are where they were."],
     ["better", "Team cards show each faction with a small colored mark, and the Imperium, Chaos and Xenos filter is one bar."],
     ["new", "Prefer the old slate and orange? Pick Slate in Settings, under Appearance."],
+    ["better", "Your rosters, Missions, Rules and Campaign match the new look too."],
+    ["better", "During a game, each operative's wounds show as a row of pips, one per wound."],
   ] },
   { date: "2026-11-14", items: [
     ["new", "Each saved roster shows its record from the games you've finished with it. Tap the record to see those games."],

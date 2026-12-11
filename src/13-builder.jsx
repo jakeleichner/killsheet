@@ -158,7 +158,7 @@ function TurnGuide({ tp, numTPs, setTp, hasInitiative, onInitiative, cp, f, rost
   );
   const phaseHead = (text, color) => <div style={{ ...h3, color, margin: "12px 0 2px" }}>{text}</div>;
   return (
-    <div style={{ ...cd, padding: 12, marginBottom: 10, borderLeft: "3px solid var(--gold)" }}>
+    <div style={{ ...cd, padding: 12, marginBottom: 10, ...tint("var(--gold)")}}>
       <button onClick={() => setOpen(!open)} style={{ width: "100%", background: "none", border: "none", padding: 0, cursor: "pointer", display: "flex", alignItems: "center", gap: 8, textAlign: "left" }}>
         <Arrow open={open} />
         <span style={{ flex: 1, fontSize: 15, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>Turning point guide</span>
@@ -1597,7 +1597,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
     : iosSafari && !installed && !homeTipSeen ? "home"
     : (!lastBackup || Date.now() - lastBackup > MONTH) && (!backupNudgeAt || Date.now() - backupNudgeAt > MONTH) ? "backup" : null;
   const noteCard = (title, text, buttons) => (
-    <div role="note" style={{ ...cd, display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", padding: "10px 12px 10px 14px", borderLeft: "3px solid var(--accent)" }}>
+    <div role="note" style={{ ...cd, display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", padding: "10px 12px 10px 14px", ...tint("var(--accent)")}}>
       <div style={{ flex: "1 1 220px", minWidth: 0 }}>
         <div style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>{title}</div>
         <div style={{ fontSize: 13, color: "var(--text2)", lineHeight: 1.45 }}>{text}</div>
@@ -1840,7 +1840,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
       {viewing && <RosterViewer entry={viewing} onClose={() => setViewing(null)} />}
       <input ref={photoInput} data-photo-input="true" type="file" accept="image/*" style={{ display: "none" }} onChange={e => takePhoto(e.target.files[0])} />
       {pendingRestore && (
-        <div role="alertdialog" aria-label="Restore backup" className="ks-appear" style={{ ...cd, padding: 14, borderLeft: "3px solid var(--gold)" }}>
+        <div role="alertdialog" aria-label="Restore backup" className="ks-appear" style={{ ...cd, padding: 14, ...tint("var(--gold)")}}>
           <div style={{ fontSize: 16, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>{pendingRestore.moved ? "Bring over your data from the old address?" : "Restore this backup?"}</div>
           <div style={{ fontSize: 13, color: "var(--text2)", lineHeight: 1.5, marginTop: 4 }}>
             {pendingRestore.moved ? "Sent from killsheet.pages.dev" : "Saved"} {pendingRestore.savedAt ? new Date(pendingRestore.savedAt).toLocaleString() : "at an unknown time"}, with {pendingRestore.rosters} saved roster{pendingRestore.rosters === 1 ? "" : "s"}. It replaces the rosters, game and settings on this device. To keep what's here, back it up first.
@@ -1856,7 +1856,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
       {endGame && f && (() => {
         const res = endGame.you > endGame.them ? ["Win", "#5A9C3A"] : endGame.you < endGame.them ? ["Loss", "#E0664A"] : ["Draw", "var(--gold)"];
         return (
-          <div role="dialog" aria-label="End game" className="ks-appear" style={{ ...cd, padding: 14, borderLeft: "3px solid #5A9C3A" }}>
+          <div role="dialog" aria-label="End game" className="ks-appear" style={{ ...cd, padding: 14, ...tint("#5A9C3A")}}>
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
               <div style={{ flex: 1, fontSize: 18, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>End game</div>
               <span style={bg(res[1])}>{res[0]}</span>
@@ -1947,7 +1947,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
                 ))}
               </div>
               {open && (
-                <div className="ks-appear" ref={el => { const k = fc.id + "|" + peekRule; if (el && peekRuleScrolled.current !== k) { peekRuleScrolled.current = k; el.scrollIntoView({ block: "nearest", behavior: "smooth" }); } }} style={{ marginTop: 8, padding: "10px 12px", borderRadius: 6, background: "var(--bg)", borderLeft: "3px solid " + (open.list ? "var(--muted)" : fc.color), fontSize: 13, color: "var(--text2)", lineHeight: 1.55 }}>
+                <div className="ks-appear" ref={el => { const k = fc.id + "|" + peekRule; if (el && peekRuleScrolled.current !== k) { peekRuleScrolled.current = k; el.scrollIntoView({ block: "nearest", behavior: "smooth" }); } }} style={{ marginTop: 8, padding: "10px 12px", borderRadius: 6, background: "var(--bg)", ...tint((open.list ? "var(--muted)" : fc.color), "var(--bg)"), fontSize: 13, color: "var(--text2)", lineHeight: 1.55 }}>
                   {open.list ? open.list.map((t, i) => <div key={i} style={{ marginBottom: i < open.list.length - 1 ? 4 : 0 }}><RefText text={t} f={fc} /></div>) : <RefText text={open.desc} f={fc} self={open.name} />}
                 </div>
               )}
@@ -2186,7 +2186,7 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
                   <div style={{ marginTop: 8 }}>
                     <div style={dv} />
                     {f.composition.rules.map((r, i) => (
-                      <div key={i} style={{ fontSize: 11, color: "var(--muted)", paddingLeft: 8, borderLeft: "2px solid " + al(f.color, "25"), marginBottom: 4, lineHeight: 1.4 }}>{r}</div>
+                      <div key={i} style={{ fontSize: 11, color: "var(--muted)", paddingLeft: 8, marginBottom: 4, lineHeight: 1.4 }}>{r}</div>
                     ))}
                     {f.composition.cost && Object.keys(f.composition.cost).length > 0 && (
                       <div style={{ fontSize: 11, color: "var(--accent)", background: "color-mix(in srgb, var(--accent) 3%, transparent)", padding: "4px 6px", borderRadius: 2, marginTop: 6, border: "1px solid color-mix(in srgb, var(--accent) 8%, transparent)" }}>
@@ -2208,13 +2208,13 @@ function Builder({ tp, setTp, mp, mpHandlerRef, showMP, setShowMP, tutorialSeen,
                   </div>
                 </div>
                 {v.errors.map((e, i) => (
-                  <div key={"e" + i} style={{ fontSize: 11, color: "#E0664A", paddingLeft: 8, borderLeft: "2px solid #B8341C40", marginBottom: 3, lineHeight: 1.4 }}><Icon name="x" size={12} /> {e}</div>
+                  <div key={"e" + i} style={{ fontSize: 11, color: "#E0664A", paddingLeft: 8, marginBottom: 3, lineHeight: 1.4 }}><Icon name="x" size={12} /> {e}</div>
                 ))}
                 {v.warnings.map((w, i) => (
-                  <div key={"w" + i} style={{ fontSize: 11, color: "var(--accent)", paddingLeft: 8, borderLeft: "2px solid color-mix(in srgb, var(--accent) 25%, transparent)", marginBottom: 3, lineHeight: 1.4 }}><Icon name="warning" size={12} /> {w}</div>
+                  <div key={"w" + i} style={{ fontSize: 11, color: "var(--accent)", paddingLeft: 8, marginBottom: 3, lineHeight: 1.4 }}><Icon name="warning" size={12} /> {w}</div>
                 ))}
                 {v.equipCount !== undefined && (
-                  <div style={{ fontSize: 11, color: v.equipCount > gc.equipSlots ? "var(--accent)" : "var(--muted)", paddingLeft: 8, borderLeft: "2px solid color-mix(in srgb, var(--muted) 25%, transparent)", marginTop: 4, lineHeight: 1.4 }}>
+                  <div style={{ fontSize: 11, color: v.equipCount > gc.equipSlots ? "var(--accent)" : "var(--muted)", paddingLeft: 8, marginTop: 4, lineHeight: 1.4 }}>
                     Equipment: {v.equipCount}/{gc.equipSlots} selections {v.equipCount > gc.equipSlots ? "(exceeds limit)" : ""}
                   </div>
                 )}

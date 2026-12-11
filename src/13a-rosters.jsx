@@ -18,10 +18,10 @@ function SavedRosterLibrary({ rosters, games, menuId, setMenuId, onPlay, onEdit,
         const rec = played.reduce((t, g) => ({ ...t, [g.result]: (t[g.result] || 0) + 1 }), { win: 0, loss: 0, draw: 0 });
         const open = gamesOf === r.id;
         return (
-          <div key={r.id} data-saved-roster={r.id} style={{ ...cd, padding: "8px 10px", marginBottom: 6, borderLeft: "3px solid " + (fc ? fc.color : "var(--line)") }}>
+          <div key={r.id} data-saved-roster={r.id} className="ks-plate" style={{ ...cd, padding: "8px 10px", marginBottom: 6, ...tint((fc ? fc.color : "var(--line)"))}}>
             <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
               <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif", overflowWrap: "anywhere" }}>{r.name}</div>
+                <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text)", fontFamily: TITLE_FONT, overflowWrap: "anywhere" }}>{r.name}</div>
                 <div style={{ fontSize: 12, color: "var(--muted)" }}>{fc ? fc.name : "Unknown team"} {"\u00b7"} {r.o.length} operative{r.o.length === 1 ? "" : "s"} {"\u00b7"} {new Date(r.savedAt).toLocaleDateString()}</div>
                 {played.length > 0 && <button data-roster-record={r.id} onClick={() => setGamesOf(open ? null : r.id)} aria-expanded={open} className="link-btn" style={{ background: "none", border: "none", padding: 0, marginTop: 2, cursor: "pointer", fontSize: 12, color: "var(--text2)", display: "inline-flex", alignItems: "center", gap: 4 }}>
                   {played.length} game{played.length === 1 ? "" : "s"}: <strong style={{ color: "var(--text)" }}>{rec.win}W {rec.loss}L {rec.draw}D</strong> <Arrow open={open} />

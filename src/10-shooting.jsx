@@ -208,7 +208,7 @@ function ShootScreen({ shot, dropped, options, others, sideColor, onAct, onClose
         <div style={{ ...mu, fontSize: 14, marginBottom: 8 }}>Who is {opLabel(s.atk.op)} shooting? Pick a valid target: visible, and not on Conceal in cover.</div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: 6 }}>
           {options.map(o => (
-            <button key={o.key} onClick={() => onAct({ type: "target", target: newShotTarget(o.owner, o.info) })} style={{ ...cd, marginBottom: 0, padding: "8px 10px", textAlign: "left", cursor: "pointer", borderLeft: "3px solid " + sideColor(sideOf(o.owner)), display: "flex", alignItems: "baseline", gap: 6 }}>
+            <button key={o.key} onClick={() => onAct({ type: "target", target: newShotTarget(o.owner, o.info) })} style={{ ...cd, marginBottom: 0, padding: "8px 10px", textAlign: "left", cursor: "pointer", ...tint(sideColor(sideOf(o.owner))), display: "flex", alignItems: "baseline", gap: 6 }}>
               <span style={{ flex: 1, minWidth: 0, fontSize: 14, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>{o.info.name}</span>
               <span style={{ fontSize: 13, color: "var(--muted)" }}>{o.info.start}/{o.info.max}</span>
             </button>

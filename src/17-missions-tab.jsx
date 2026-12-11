@@ -147,7 +147,7 @@ function MapImages({ ids, diagram, mode }) {
 function NpoCard({ npo, open, onToggle }) {
   const stats = [["APL", npo.apl], ["MOVE", npo.move], ["SAVE", npo.save], ["WOUNDS", npo.wounds]];
   return (
-    <div role="button" tabIndex={0} onClick={onToggle} style={{ ...cd, padding: 12, marginBottom: 8, cursor: "pointer", borderLeft: "3px solid " + (open ? "var(--accent)" : "var(--line)") }}>
+    <div role="button" tabIndex={0} onClick={onToggle} className="ks-plate" style={{ ...cd, padding: 12, marginBottom: 8, cursor: "pointer", ...tint((open ? "var(--accent)" : "var(--line)"))}}>
       <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
         <span style={{ flex: 1, minWidth: 0, fontSize: 15, fontWeight: 700, fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.03em", color: open ? "var(--accent)" : "var(--text)" }}>{npo.name}</span>
         {npo.base && <span style={{ fontSize: 11, color: "var(--muted)", fontFamily: "'Barlow Condensed', sans-serif" }}>{npo.base}</span>}
@@ -308,7 +308,7 @@ function MissionPanel({ mref, npoUnits, setNpoUnits }) {
   if (!mission) return null;
   return (
     <div>
-      <div style={{ ...cd, padding: 12, marginBottom: 10, borderLeft: "3px solid " + modeColor(mission.mode) }}>
+      <div className="ks-plate" style={{ ...cd, padding: 12, marginBottom: 10, ...tint(modeColor(mission.mode))}}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontSize: 11, color: "var(--muted)", fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.12em", textTransform: "uppercase" }}>{pack.name} {"·"} {missionLabel(mission)}</div>
@@ -355,7 +355,7 @@ function NpoTracker({ pack, units, setUnits }) {
   const remove = (uid) => setUnits(units.filter(u => u.uid !== uid));
   const small = { ...bs("var(--muted)"), padding: "6px 10px", fontSize: 12 };
   return (
-    <div style={{ ...cd, padding: 12, marginBottom: 10, borderLeft: "3px solid #B8341C" }}>
+    <div className="ks-plate" style={{ ...cd, padding: 12, marginBottom: 10, ...tint("#B8341C")}}>
       <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
         <button onClick={() => setCollapsed(!collapsed)} style={{ flex: 1, minWidth: 0, background: "none", border: "none", padding: 0, cursor: "pointer", textAlign: "left", display: "flex", alignItems: "center", gap: 6 }}>
           <Arrow open={!collapsed} />
@@ -421,7 +421,7 @@ function Missions({ campaign, startCampaign }) {
   const shown = MISSION_PACKS.filter(p => filter === "All" || p.modes.some(m => m.startsWith(filter.slice(0, 5))));
 
   const campaignCard = feat.campaign && (
-    <div style={{ ...cd, padding: 14, borderLeft: "3px solid var(--blue)", display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
+    <div className="ks-plate" style={{ ...cd, padding: 14, ...tint("var(--blue)"), display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
       <div style={{ flex: "1 1 240px", minWidth: 0 }}>
         <div style={{ fontSize: 17, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>Ctesiphus Expedition campaign</div>
         <div style={{ ...mu, fontSize: 13 }}>Link your games into a campaign on a hex map: explore, manage Supply, set up camps and race the threat level. Works solo, co-op or with a group.</div>
@@ -435,7 +435,7 @@ function Missions({ campaign, startCampaign }) {
   if (!feat.missions) return (
     <div style={{ maxWidth: 900, margin: "0 auto", padding: "20px 16px" }}>
       {heading}
-      <div style={{ ...cd, padding: 14, borderLeft: "3px solid var(--accent)", marginTop: 10 }}>
+      <div className="ks-plate" style={{ ...cd, padding: 14, ...tint("var(--accent)"), marginTop: 10 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
           <div style={{ fontSize: 17, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>Mission packs</div>
           <span style={bg("var(--accent)")}>Optional extra</span>
@@ -464,7 +464,7 @@ function Missions({ campaign, startCampaign }) {
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 10 }}>
             {shown.map(p => (
-              <div key={p.id} role="button" tabIndex={0} onClick={() => go(p.id, null)} style={{ ...cd, padding: 14, marginBottom: 0, cursor: "pointer", minWidth: 0 }}>
+              <div key={p.id} role="button" tabIndex={0} onClick={() => go(p.id, null)} className="ks-plate" style={{ ...cd, padding: 14, marginBottom: 0, cursor: "pointer", minWidth: 0 }}>
                 <div style={{ fontSize: 17, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.03em" }}>{p.name}</div>
                 <div style={{ display: "flex", gap: 4, flexWrap: "wrap", margin: "6px 0" }}>
                   {p.modes.map(m => <span key={m} style={bg(modeColor(m))}>{m}</span>)}
@@ -493,7 +493,7 @@ function Missions({ campaign, startCampaign }) {
 
           {pack.missions.length > 0 && sectionHead("Missions")}
           {pack.missions.map((m, i) => (
-            <div key={i} role="button" tabIndex={0} onClick={() => go(pack.id, i)} style={{ ...cd, padding: 12, marginBottom: 8, cursor: "pointer", display: "flex", alignItems: "center", gap: 10 }}>
+            <div key={i} role="button" tabIndex={0} onClick={() => go(pack.id, i)} className="ks-plate" style={{ ...cd, padding: 12, marginBottom: 8, cursor: "pointer", display: "flex", alignItems: "center", gap: 10 }}>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontSize: 11, color: "var(--muted)", fontFamily: "'Barlow Condensed', sans-serif", letterSpacing: "0.12em", textTransform: "uppercase" }}>{missionLabel(m)}</div>
                 <div style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>{m.name}</div>

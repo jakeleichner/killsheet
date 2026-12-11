@@ -1,7 +1,7 @@
 /* ═══ STYLES: V2 DESIGN SYSTEM ═══ */
 // Screen titles: carved Roman capitals. Wider than the label font, so titles are set a little smaller.
 const TITLE_FONT = "'Cinzel', Georgia, serif";
-const cd = { background: "var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: 16, marginBottom: 12, boxShadow: "0 4px 16px rgba(0,0,0,0.35)" };
+const cd = { background: "var(--grain), var(--card)", border: "1px solid var(--line)", borderRadius: 3, padding: 16, marginBottom: 12, boxShadow: "0 4px 16px rgba(0,0,0,0.35)" };
 const mu = { fontSize: 13, color: "var(--muted)", lineHeight: 1.5, fontFamily: "'Barlow', sans-serif" };
 const h3 = { fontSize: 11, fontWeight: 600, color: "var(--muted)", marginBottom: 8, letterSpacing: "0.14em", fontFamily: "'Barlow Condensed', sans-serif", textTransform: "uppercase" };
 const dv = { height: 1, background: "var(--line)", margin: "14px 0" };
@@ -36,6 +36,9 @@ const DS = {
   fontBody: "'Barlow', 'Segoe UI', sans-serif",
 };
 
+// A box that carries a color (a warning, a mode, a team) shows it as a wash from its left edge, not a stripe.
+// base: the box's own background (default the panel color).
+const tint = (c, base) => ({ background: "linear-gradient(90deg, " + al(c, "26") + ", transparent 70%), " + (base || "var(--grain), var(--card)"), borderColor: al(c, "66") });
 // A team's faction: a small diamond in the team color, then the faction name in quiet capitals (no outlined pill).
 function FactionMark({ color, children, style }) {
   return (
@@ -91,6 +94,7 @@ function applyTheme(id) {
   const root = document.documentElement;
   Object.entries(t.vars).forEach(([k, v]) => root.style.setProperty("--" + k, v));
   root.style.colorScheme = t.light ? "light" : "dark";
+  root.setAttribute("data-theme", THEMES[id] ? id : "default"); // picks the grain in 00-head.html
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute("content", t.vars.bg);
 }
@@ -233,7 +237,7 @@ class ErrorBoundary extends React.Component {
     const where = this.props.where;
     return (
       <div role="alert" style={{ maxWidth: 560, margin: "32px auto", padding: "0 16px" }}>
-        <div style={{ ...cd, borderLeft: "3px solid #B8341C", padding: 16 }}>
+        <div style={{ ...cd, ...tint("#B8341C"), padding: 16 }}>
           <div style={{ fontSize: 18, fontWeight: 700, color: "var(--text)", fontFamily: "'Barlow Condensed', sans-serif" }}>Something went wrong</div>
           <p style={{ ...mu, fontSize: 14, margin: "6px 0 12px" }}>{where ? "The " + where + " tab" : "KillSheet"} hit an error. Your rosters and games are still saved on this device. If you're worried, back them up first, then reload.</p>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
