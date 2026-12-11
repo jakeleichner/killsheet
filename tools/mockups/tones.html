@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KillSheet harsher tones</title>
+<meta name="claude:search" content="A design comparison for a dark gothic tabletop wargame companion app. Three columns show the same interface pieces, an update bar, order chips, an online play card, fight damage and a win-loss record, in the current bright colors and two muted palettes. Soot black background with brass, steel blue, oxide red and moss green.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=Cinzel:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0B0A08;--card:#17140F;--raised:#231F18;--line:#3B3226;--text:#E6DDC9;--text2:#CFC5B0;--muted:#A89D88;--accent:#B0834A;--hit:#6AAE45;--miss:#D0573A;--gold:#FFB627}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--bg);color:var(--text);font:15px/1.5 Barlow,sans-serif;padding:20px 16px 40px;overflow-x:clip}
+h1{font:700 26px Cinzel,serif;margin-bottom:6px}
+.lede{color:var(--text2);max-width:760px;margin-bottom:18px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;max-width:1240px}
+.col{background:var(--card);border:1px solid var(--line);padding:14px}
+.col h2{font:700 17px Cinzel,serif;margin-bottom:2px}
+.col .sub{font-size:13px;color:var(--muted);margin-bottom:12px}
+.lab{font:600 11px 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+.bar{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;font-size:13px}
+.bar span{flex:1}
+.btn{font:600 12px 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border:1px solid;border-radius:2px;background:transparent;white-space:nowrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{font:700 11px 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border:1px solid;border-radius:2px}
+.panel{background:var(--raised);padding:10px 12px}
+.pt{font:700 16px Cinzel,serif;margin-bottom:2px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px}
+.pop{font:700 26px 'Barlow Condensed',sans-serif}
+.cond{font-family:'Barlow Condensed',sans-serif;font-weight:700}
+.dice{display:flex;gap:6px}
+.die{width:34px;height:34px;display:flex;align-items:center;justify-content:center;font:700 18px 'Barlow Condensed',sans-serif;background:var(--raised);border:2px solid;border-radius:3px}
+.note{font-size:12px;color:var(--muted);margin-top:4px}
+.keep{max-width:1240px;margin-top:16px;color:var(--text2);font-size:14px}
+.keep b{color:var(--text)}
+</style>
+</head>
+<body>
+<h1>Harsher tones: three options</h1>
+<p class="lede">The same pieces of the app in each column, on the Grimdark panels. Only the colors change. The dice at the bottom stay the same in every option: they are what you read fastest mid-game.</p>
+<div class="cols" id="cols"></div>
+<p class="keep"><b>Stays as it is in every option:</b> the dice colors (hit green, miss red, crit gold), team colors (Angels of Death keep their blue), and the light-blue flash of power weapons in the attack animations.</p>
+<script>
+{
+const opts = [
+  { name: "Now", sub: "Today's colors: clean app blue, bright orange-red, bright green.",
+    info: "#6B9BF7", infoBtn: "#6B9BF7", red: "#E0664A", green: "#7CC05C", win: "#5A9C3A", engage: "#C9772E", conceal: "#6B9BF7", online: "#6B9BF7" },
+  { name: "A. Muted", sub: "Same hues, toned down: steel blue, oxide red, moss green, rust.",
+    info: "#8AA3BE", infoBtn: "#8AA3BE", red: "#C9603F", green: "#8DAA5E", win: "#8DAA5E", engage: "#C4682F", conceal: "#8AA3BE", online: "#8AA3BE" },
+  { name: "B. Brass and steel", sub: "App messages use the brass of the theme; blue is kept only for Conceal and online play.",
+    info: "#B0834A", infoBtn: "#B0834A", red: "#C9603F", green: "#8DAA5E", win: "#8DAA5E", engage: "#C4682F", conceal: "#8AA3BE", online: "#8AA3BE" },
+];
+const mix = (c, p, base) => "color-mix(in srgb, " + c + " " + p + "%, " + (base || "transparent") + ")";
+const col = o => `
+  <div class="col">
+    <h2>${o.name}</h2><div class="sub">${o.sub}</div>
+    <div class="lab">Update bar</div>
+    <div class="bar" style="background:${mix(o.info,14,"var(--card)")};border-bottom:1px solid ${mix(o.info,38)}"><span>KillSheet was updated.</span><button class="btn" style="color:${o.infoBtn};border-color:${mix(o.infoBtn,60)};background:${mix(o.infoBtn,11)}">What's new</button></div>
+    <div class="lab">Orders on a datacard</div>
+    <div class="chips">
+      <span class="chip" style="color:var(--text2);border-color:${mix("var(--muted)",44)}">Ready</span>
+      <span class="chip" style="color:${o.engage};border-color:${mix(o.engage,44)};background:${mix(o.engage,13)}">Engage</span>
+      <span class="chip" style="color:${o.conceal};border-color:${mix(o.conceal,44)};background:${mix(o.conceal,13)}">Conceal</span>
+      <span class="chip" style="color:${o.info};border-color:${mix(o.info,44)};background:${mix(o.info,10)}">Log</span>
+    </div>
+    <div class="lab">Play online</div>
+    <div class="panel" style="border:1px solid ${mix(o.online,40)}">
+      <div class="pt" style="color:${o.online}">Play online</div>
+      <div style="font-size:13px;color:var(--text2);margin-bottom:8px">Link up with a friend on another device.</div>
+      <button class="btn" style="color:${o.online};border-color:${mix(o.online,60)};background:${mix(o.online,13)}">Join a game</button>
+      <div class="note">Their initiative: <span style="color:${o.online};font-weight:600">Opponent goes first</span></div>
+    </div>
+    <div class="lab">Fight result</div>
+    <div class="panel">
+      <div class="row"><span class="cond" style="color:${o.green}">You</span><span class="pop" style="color:${o.red}">-3</span><span class="cond" style="color:${o.red}">Them</span></div>
+      <div style="font-size:13px;color:var(--text2)">Struck with a chainsword: <b style="color:${o.red}">3 damage</b>.</div>
+    </div>
+    <div class="lab">A saved roster's record</div>
+    <div class="cond" style="font-size:16px"><span style="color:${o.win}">3W</span> <span style="color:${o.red}">2L</span> <span style="color:var(--gold)">1D</span></div>
+    <div class="lab">An error</div>
+    <div style="font-size:13px;color:${o.red}">Couldn't send. Check your connection and try again.</div>
+    <div class="lab">Dice (unchanged)</div>
+    <div class="dice"><span class="die" style="color:var(--hit);border-color:var(--hit)">4</span><span class="die" style="color:var(--miss);border-color:var(--miss)">2</span><span class="die" style="color:var(--gold);border-color:var(--gold)">6</span></div>
+  </div>`;
+document.getElementById("cols").innerHTML = opts.map(col).join("");
+}
+</script>
+</body>
+</html>
